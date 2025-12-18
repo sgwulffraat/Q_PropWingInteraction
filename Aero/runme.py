@@ -208,7 +208,7 @@ def load_config(matfile, viscous=False,skinfriction=True, iter_max=1):
 
 def main(matfile='ATR72.mat', alpha=0, viscous=False, skinf=True, iter_max=1, props=[], condition='pullup'):
     fc, ib, wt, wing, options = load_config(matfile, viscous, skinf, iter_max)
-    wing.alpha = alpha
+    # wing.alpha = alpha
 
     # if condition=='pullup':
     #     fc.M = fc.M + 0.04
@@ -254,5 +254,41 @@ def main(matfile='ATR72.mat', alpha=0, viscous=False, skinf=True, iter_max=1, pr
 
 
 if __name__ == '__main__':
-    res = main('Temp/Temp_design.mat', 3, viscous=False, skinf=False, props=[], iter_max=1)
-    # 'Design/Modified/original/TP_tip_high_02_kink0_ATRairfoil__0.200_0.8735_0.25_0.030_.mat'
+    res = main('Temp/Temp_design.mat', 3, viscous=False, skinf=False, props=['ib', 'wt'], iter_max=1)
+    save_dir = '../../propwingaircraftinteraction/APS/Verification/Results/'
+    if not os.path.exists(save_dir):
+        raise Exception(f'Save directory {save_dir} does not exist. Please create it before running the script.')
+    import time
+    start_time = time.time()
+    wingsys, T = main('/Design/Modified/TP_tip_high_02_kink0_ATRairfoil/original/TP_tip_high_02_kink0_ATRairfoil_corrected.mat', 2.68526, viscous=False, skinf=False, props=['ib', 'wt'], iter_max=15)
+    # wingsys, T = main('/Design/Modified/TP_tip_high_02_kink0_ATRairfoil/original/Validation_data.mat', 3.25, viscous=False, skinf=False, props=['wt'], iter_max=15)
+    # Print execution time in minutes, seconds
+    elapsed_time = time.time() - start_time
+    minutes = int(elapsed_time // 60)
+    seconds = elapsed_time % 60
+    print('--- Final Results ---\n')
+    print(f"Execution time: {minutes} minutes, {seconds:.2f} seconds")
+    # Save specific attributes of wingsys
+    
+    strip = wingsys.vlm.Strip
+    wingsys_data = {
+        'CL_wing': wingsys.vlm.res['CL'],
+        'CD_wing': wingsys.vlm.res['CD'],
+        'CDp_wing': wingsys.vlm.res['CDp'],
+        'CDi_wing': wingsys.vlm.res['CDi'],
+        'alpha': wingsys.vlm.res['alpha'],
+        'rho': wingsys.vlm.res['rho'],
+        'S': wingsys.vlm.res['S'],
+        'Vinf': wingsys.vlm.res['Vinf'],
+        'L_wing': wingsys.vlm.res['L'],
+        'D_wing': wingsys.vlm.res['D'],
+        'M_wing': wingsys.vlm.res['M'],
+        'Strip': wingsys.vlm.Strip.to_dict('list'),
+        'y_strip': wingsys.vlm.Strip.index.to_list(),
+        'prop_res': [prop.bem.res.to_dict('list') for prop in wingsys.propellers],
+        'prop_res_sum': [prop.bem.res_sum for prop in wingsys.propellers],
+        'thrust': T,
+        'run_time': elapsed_time,
+    }
+    scipy.io.savemat(save_dir + 'QvL_AP_cruise_corrected.mat', wingsys_data)
+    print(f'Saved wingsys data to {save_dir}QvL_AP_cruise_corrected.mat')
