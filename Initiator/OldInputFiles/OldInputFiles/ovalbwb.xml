@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<initiator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="initiator.xsd">
+  <aircraft>
+    <name>Oval fuselage BWB</name>
+    <type>OvalBlendedWingBody</type>
+    <description>Test aircraft for the initiator</description>
+    <missions default="Primary">
+      <mission name="Primary">
+        <requirement>
+          <name>Pax</name>
+          <value>389</value>
+        </requirement>
+        <requirement>
+          <name>CargoMass</name>
+          <value>32000</value>
+        </requirement>
+        <requirement>
+          <name>NumberOfFlights</name>
+          <value>100000</value>
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.78</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>11280</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <value>5900</value>
+        </requirement>
+        <requirement>
+          <name>TakeOffDistance</name>
+          <value>1960</value>
+        </requirement>
+        <requirement>
+          <name>LandingDistance</name>
+          <value>1491</value>
+        </requirement>
+        <requirement>
+          <name>AirworthinessRegulations</name>
+          <value>FAR-25</value>
+        </requirement>
+      </mission>
+    </missions>
+    <performance>
+      <parameter>
+        <name>LDmax</name>
+        <value>18</value>
+      </parameter>
+      <parameter>
+        <name>SFC</name>
+        <value>0.6</value>
+      </parameter>
+      <parameter>
+        <name>FFStartUp</name>
+        <value>0.995</value>
+      </parameter>
+      <parameter>
+        <name>FFTaxi</name>
+        <value>0.995</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxLanding</name>
+        <value>2.8</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxTakeOff</name>
+        <value>2</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxClean</name>
+        <value>1.4</value>
+      </parameter>
+    </performance>
+    <configuration>
+      <parameter>
+        <name>WingAspectRatio</name>
+        <value>7</value>
+      </parameter>
+      <parameter>
+        <name>WingLocation</name>
+        <value>Middle</value>
+      </parameter>
+      <parameter>
+        <name>TailType</name>
+        <value>Standard</value>
+      </parameter>
+    </configuration>
+    <parts mainPart="Fuselage">
+      <fuselage name="Fuselage" type="Oval">
+        <length>40</length>
+        <cornerWidth mapType="vector">6;14;14</cornerWidth>
+        <cornerLength mapType="vector">0.3</cornerLength>
+        <cabinHeight>2.4</cabinHeight>
+        <floorZPosition>-1.0</floorZPosition>
+        <noseLength>3</noseLength>
+        <aftRatio>1</aftRatio>
+        <heightMargin>0.6</heightMargin>
+        <!-- <EccentricityUpper>.1</EccentricityUpper>-->
+        <!-- <EccentricityLower>0</EccentricityLower>-->
+        <!-- <centerBernstein>
+					<upper mapType="vector"></upper>
+					<lower mapType="vector"></lower>
+				</centerBernstein> -->
+        <!-- <centerAirfoil>wcnc20</centerAirfoil> -->
+        <centerSection mapType="vector">0.3;0.35;6;0.15;0.5</centerSection>
+        <liftingBody>true</liftingBody>
+        <position>
+          <x>0</x>
+          <y>0</y>
+          <z>0</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+      </fuselage>
+      <wing name="RHS Wing" type="MainWing">
+        <sparPositions mapType="vector">0.15;0.75</sparPositions>
+        <span>20</span>
+        <rootChord>20</rootChord>
+        <sections>whitcomb,whitcomb,whitcomb,whitcomb</sections>
+        <sectionPositions mapType="vector">0;0.3;.6;1</sectionPositions>
+        <tapers mapType="vector">0.55; 0.55; 0.55</tapers>
+        <sweeps mapType="vector">32;34;36</sweeps>
+        <twists mapType="vector">0;0;0;0</twists>
+        <dihedrals mapType="vector">4;5;5</dihedrals>
+        <fuelTankSpanPosition mapType="vector">0;0.9</fuelTankSpanPosition>
+        <fuelTank>true</fuelTank>
+        <symmetric>false</symmetric>
+        <mirror>false</mirror>
+        <position>
+          <x>13.29</x>
+          <y>7</y>
+          <z>.2</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+        <tcRatios mapType="vector">0.125;0.0909091;0.0826446;0.0901578</tcRatios>
+      </wing>
+      <wing name="LHS Wing" type="MainWing">
+        <sparPositions mapType="vector">0.15;0.75</sparPositions>
+        <span>20</span>
+        <rootChord>20</rootChord>
+        <sections>whitcomb,whitcomb,whitcomb,whitcomb</sections>
+        <sectionPositions mapType="vector">0;0.3;.6;1</sectionPositions>
+        <tapers mapType="vector">0.55; 0.55; 0.55</tapers>
+        <sweeps mapType="vector">32;34;36</sweeps>
+        <twists mapType="vector">0;0;0;0</twists>
+        <dihedrals mapType="vector">4;5;5</dihedrals>
+        <fuelTankSpanPosition mapType="vector">0;0.9</fuelTankSpanPosition>
+        <fuelTank>true</fuelTank>
+        <symmetric>false</symmetric>
+        <mirror>true</mirror>
+        <position>
+          <x>13.29</x>
+          <y>-7</y>
+          <z>.2</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+        <tcRatios mapType="vector">0.125;0.0909091;0.0826446;0.0901578</tcRatios>
+      </wing>
+      <wing name="RHS VerticalTail" type="VerticalTail">
+        <sparPositions mapType="vector">0.15;0.75</sparPositions>
+        <span>7</span>
+        <rootChord>6</rootChord>
+        <sections>N0012,N0012</sections>
+        <sectionPositions mapType="vector">0;1</sectionPositions>
+        <tapers mapType="vector">0.35</tapers>
+        <sweeps mapType="vector">39.247</sweeps>
+        <twists mapType="vector">0;0</twists>
+        <dihedrals mapType="vector">0</dihedrals>
+        <symmetric>false</symmetric>
+        <position>
+          <x>34</x>
+          <y>7</y>
+          <z>-0.05</z>
+        </position>
+        <orientation>
+          <phi>80</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+        <tcRatios mapType="vector">0.124814;0.124814</tcRatios>
+      </wing>
+      <wing name="LHS VerticalTail" type="VerticalTail">
+        <sparPositions mapType="vector">0.15;0.60</sparPositions>
+        <span>7</span>
+        <rootChord>6</rootChord>
+        <sections>N0012,N0012</sections>
+        <sectionPositions mapType="vector">0;1</sectionPositions>
+        <tapers mapType="vector">0.35</tapers>
+        <sweeps mapType="vector">39.247</sweeps>
+        <twists mapType="vector">0;0</twists>
+        <dihedrals mapType="vector">0</dihedrals>
+        <symmetric>false</symmetric>
+        <position>
+          <x>34</x>
+          <y>-7</y>
+          <z>-0.05</z>
+        </position>
+        <orientation>
+          <phi>100</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+        <tcRatios mapType="vector">0.124814;0.124814</tcRatios>
+      </wing>
+      <engine name="GE90-115B1-1" type="TurboFan">
+		<bypassRatio>9</bypassRatio>
+        <location>LHS Wing</location>
+        <length>5.12</length>
+        <diameter>3</diameter>
+        <thrust>514e3</thrust>
+        <position>
+          <x>17.5</x>
+          <y>-15</y>
+          <z>-1.6</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+      </engine>
+      <engine name="GE90-115B1-2" type="TurboFan">
+		<bypassRatio>9</bypassRatio>
+        <location>RHS Wing</location>
+        <length>5.12</length>
+        <diameter>3</diameter>
+        <thrust>514e3</thrust>
+        <position>
+          <x>17.5</x>
+          <y>15</y>
+          <z>-1.6</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+      </engine>
+    </parts>
+  </aircraft>
+  <moduleInputs>
+    <input module="PlotTool">
+      <plotModules>Geometry</plotModules>
+    </input>
+  </moduleInputs>
+  <runList>CabinDesign,PlotTool</runList>
+  <moduleResults>
+    <result module="PreliminarySizing">
+      <ready>yes</ready>
+    </result>
+  </moduleResults>
+  <settings source="settings.xml">
+    <setting>
+      <name>AVLSymmetricRun</name>
+      <value>false</value>
+    </setting>
+  </settings>
+</initiator>

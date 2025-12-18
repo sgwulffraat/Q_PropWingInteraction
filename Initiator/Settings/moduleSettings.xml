@@ -1,0 +1,1308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<settings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="settings.xsd">
+  <!-- Module selectors -->
+  <setting>
+    <name>DragMethod</name>
+    <value>Parasite</value>
+  </setting>
+  <setting>
+    <name>UseMIMEmodel</name>
+    <value>false</value>
+  </setting>
+  <setting>
+    <name>EnableFWE</name>
+    <value>true</value>
+  </setting>
+  
+  <!-- hybridClass 1 settings -->
+  <setting>
+	<name>GTpowerDensity</name>	<!-- can be used to increase power/thrust density of gasturbine engines by a factor, also persisted in class 2-->
+    <value>1.0</value>
+  </setting>	
+  <setting>
+    <name>AeroPropModel</name>    <!-- will be considered in engine geometry to take care of BLI fans, default to none -->
+    <value>none</value> <!-- % Aero-propulsive interaction model: 'none','LEDP','OTW','BLI','LLM'   -->
+  </setting>
+  <setting>
+	<name>AeroPropEffectPropulsionSystem</name>
+	<value>2</value>
+  </setting>
+  <setting>
+	<name>DistPropSpacingFraction</name>
+	<value>0.01</value>
+  </setting>
+  
+  <!-- FEM Wing Weight -->
+  <setting>
+    <name>UseFemWingWeight</name>
+    <value>true</value>
+  </setting>
+  <setting>
+    <name>FemWingWeightCorrectionFactor</name>
+    <value>1.63</value>
+  </setting>
+  <setting>
+    <name>FemWingWeightMaxIter</name>
+    <value>150</value>
+  </setting>
+  <setting>
+    <name>FemWingWeightMaxDeviations</name>
+    <value>0.02</value> <!-- % of overstressed elements allowed -->
+  </setting>
+  <setting>
+    <name>FemWingWeightMaxAbsChange</name>
+    <value>1e-3</value>
+  </setting>
+  <setting>
+    <name>FemWingWeightDamping</name>
+    <value>0.5</value> <!-- Damping on trimming step -->
+  </setting>
+  <setting>
+    <name>FemWingWeightTrimmingFactorTreshold</name>
+    <value>1.2</value> <!-- Reserve factor to trigger trimming -->
+  </setting>
+  <setting>
+    <name>FemWingWeightShowIterations</name>
+    <value>true</value>
+  </setting>
+  <setting>
+    <name>FemWingWeightShowPlots</name>
+    <value>false</value>
+  </setting>
+
+<!-- FEM Duct Weight -->
+  <setting>
+    <name>UseFemDuctWeight</name>
+    <value>true</value>
+  </setting>
+  <setting>
+      <name>FemDuctWeightMethod</name>
+      <value>twopass</value>
+  </setting>
+  <setting>
+    <name>FemDuctWeightCorrectionFactor</name>
+    <value>1.63</value>
+  </setting>
+  <setting>
+    <name>FemDuctWeightMaxIter</name>
+    <value>150</value>
+  </setting>
+  <setting>
+    <name>FemDuctWeightMaxDeviations</name>
+    <value>0.02</value> <!-- % of overstressed elements allowed -->
+  </setting>
+  <setting>
+    <name>FemDuctWeightMaxAbsChange</name>
+    <value>1e-3</value>
+  </setting>
+  <setting>
+    <name>FemDuctWeightDamping</name>
+    <value>0.5</value> <!-- Damping on trimming step -->
+  </setting>
+  <setting>
+    <name>FemDuctWeightTrimmingFactorTreshold</name>
+    <value>1.2</value> <!-- Reserve factor to trigger trimming -->
+  </setting>
+  <setting>
+    <name>FemDuctWeightShowIterations</name>
+    <value>true</value>
+  </setting>
+  <setting>
+    <name>FemDuctWeightShowPlots</name>
+    <value>false</value>
+  </setting>
+  
+  
+  <setting>
+    <name>UseAnalyticalWaveDrag</name>
+    <value>true</value>
+  </setting>
+
+  <!-- DesignConvergence settings -->
+  <setting>
+    <name>DCmaxIterations</name>
+    <value>50</value>
+  </setting>
+  <setting>
+    <name>DCtolerances</name>
+    <!-- Class 2, MissionAnalysis and Class 2.5-->
+    <value mapType="vector">0.001;0.001;0.001</value>
+  </setting>
+  <setting>
+    <!-- Number of iterations in convergence plot-->
+    <name>DCshowIterations</name>
+    <value>15</value>
+  </setting>
+
+  <!-- Class1WeightEstimation fuel fractions (Roskam)-->
+  <setting>
+    <name>FFStartUp</name>
+    <value>0.990</value>
+  </setting>
+  <setting>
+    <name>FFTaxi</name>
+    <value>0.990</value>
+  </setting>
+  <!-- Conventional: 0.990, Bizjet: 0.995 -->
+  <setting>
+    <name>FFTakeoff</name>
+    <value>0.995</value>
+  </setting>
+  <setting>
+    <name>FFClimb</name>
+    <value>0.98</value>
+  </setting>
+  <setting>
+    <name>FFDescent</name>
+    <value>0.99</value>
+  </setting>
+
+  <!-- WingThrustLoading settings -->
+  <setting>
+    <name>NumberReferenceAC</name>
+    <!-- # of reference aircraft in T/W - W/S diagram -->
+    <value>10</value>
+  </setting>
+  <setting>
+    <name>ShowReferenceACNames</name>
+    <!-- Show names of reference aircraft in plot.. -->
+    <value>false</value>
+    <!-- true/false -->
+  </setting>
+  <setting>
+    <name>plotWSmin</name>
+    <!-- Min value of W/S in plot -->
+    <value>50</value>
+  </setting>
+  <setting>
+    <name>plotWSstep</name>
+    <!-- Step size of W/S for plot -->
+    <value>25</value>
+  </setting>
+  <setting>
+    <name>DefaultCruisePowerSetting</name>
+    <value>0.8</value>
+  </setting>
+  <setting>
+    <name>MaxContPowerSetting</name>
+    <!-- T_MaxCont / T_TO -->
+    <value>0.95</value>
+  </setting>
+  <setting>
+    <name>CruiseReqMTOM</name>
+    <!-- Fraction of MTOM at which cruise requirements (speed, buffet onset,..) should be met -->
+    <value>0.85</value>
+  </setting>
+  <setting>
+    <name>MaxCLmaxLanding</name>
+    <!-- Max allowable value for CLmax in landing configuration -->
+    <value>4.0</value>
+  </setting>
+  <setting>
+    <name>CD0increment_LandingGear</name>
+    <value>0.0200</value>
+  </setting>
+  <setting>
+    <name>CD0increment_LandingFlaps</name>
+    <value>0.0650</value>
+  </setting>
+  <setting>
+    <name>CD0increment_TakeOffFlaps</name>
+    <value>0.0150</value>
+  </setting>
+  <setting>
+    <name>SpanEfficiencyEstimate_Clean</name>
+    <value>0.85</value>
+  </setting>
+  <setting>
+    <name>SpanEfficiencyIncrement_LandingFlaps</name>
+    <value>0.10</value>
+  </setting>
+  <setting>
+    <name>SpanEfficiencyIncrement_TakeOffFlaps</name>
+    <value>0.05</value>
+  </setting>
+  <setting>
+    <name>CD0increment_Compressibility</name>
+    <value>0.0005</value>
+  </setting>
+  <!-- Required Climb Rate at Airplace Ceilings [source: Roskam (part I, Section 3.4.10.2] -->
+  <setting>
+    <name>CD0increment_excrescences</name>
+    <value>0.001</value>
+  </setting>
+  <setting>
+    <name>CD0_unaccounted</name>
+    <value>2</value>
+  </setting>
+  <setting>
+    <name>DefaultAbsoluteCeilingTurboFan</name>
+    <!-- Absolute Ceiling (h_abs), turbofan -->
+    <value>13500</value>
+    <!-- [meter] -->
+  </setting>
+  <setting>
+    <name>DefaultAbsoluteCeilingTurboProp</name>
+    <!-- Absolute Ceiling (h_abs), turboprop -->
+    <value>11500</value>
+    <!-- [meter] -->
+  </setting>
+  <setting>
+    <name>DefaultServiceCeilingTurboFan</name>
+    <!-- Absolute Ceiling (h_abs), turbofan -->
+    <value>12500</value>
+    <!-- [meter] -->
+  </setting>
+  <setting>
+    <name>DefaultServiceCeilingTurboProp</name>
+    <!-- Absolute Ceiling (h_abs), turboprop -->
+    <value>8000</value>
+    <!-- [meter] -->
+  </setting>  
+  <setting>
+    <!-- Required Climb Rate at Airplace Ceilings [source: Roskam (part I, Section 3.4.10.2] -->
+    <name>ServiceCeilingRoC_Jet</name>
+    <value>500</value>
+    <!-- [fpm] or	<value>150</value>	[m/s] -->
+  </setting>
+  <setting>
+    <name>ServiceCeilingRoC_Prop</name>
+    <value>100</value>
+    <!-- [fpm] -->
+  </setting>
+  <setting>
+    <name>MaxWingSpanDefault</name>
+    <value>80</value>
+  </setting>
+
+  <!-- Fuselage configurator -->
+  <setting>
+    <name>DesignMethod</name>
+    <value>inside-out</value>
+  </setting>
+  <setting>
+    <name>HeadRoom</name>
+    <value>1.65</value>
+  </setting>
+  <setting>
+    <name>FuselageFrameSpacing</name>
+    <!-- used by cabin analysis and fuselage weight estimation -->
+    <value>0.5</value>
+  </setting>
+  <setting>
+    <name>BulkMargin</name>
+    <!-- Cross-sectional area below cabin floor required before bulk is placed (m^2)-->
+    <value>0.4</value>
+    <!-- based on G650 sizing -->
+  </setting>
+  <setting>
+    <name>CargobayMargin</name>
+    <!-- Margin between the floor and the cargobay -->
+    <value>0.10</value>
+  </setting>
+  <setting>
+    <name>FreightPackingEfficiency</name>
+    <!-- Factor between used volume and available fuselage volume -->
+    <value>0.5</value>
+  </setting>
+  <setting>
+    <name>galley_area_per_passenger</name>
+    <!-- Vector containing galley statistics of specific class-->
+    <value>
+      <r>
+        <c>0.11</c>
+        <!-- galley_area_per_FC_passnger -->
+        <c>0.09</c>
+        <!-- galley_area_per_BC_passnger-->
+        <c>0.06</c>
+        <!-- galley_area_per_ECP_passnger-->
+        <c>0.04</c>
+        <!-- galley_area_per_EC_passnger -->
+      </r>
+    </value>
+  </setting>
+  <setting>
+    <name>lavatory_per_passenger</name>
+    <!-- Vector containing lavatory statistics of specific class-->
+    <value>
+      <r>
+        <c>0.0417</c>
+        <!-- lavatory_per_passenger_FC -->
+        <c>0.0588</c>
+        <!-- lavatory_per_passenger_BC -->
+        <c>0.0333</c>
+        <!-- lavatory_per_passenger_ECP -->
+        <c>0.0167</c>
+        <!-- lavatory_per_passenger_EC -->
+      </r>
+    </value>
+  </setting>
+  <setting>
+    <name>average_lavatory_area</name>
+    <value>1</value>
+  </setting>
+  <!-- Cabinconfigurator sizing module settings - aisle width settings -->
+  <setting>
+    <name>aisle_widths</name>
+    <!-- Vector containing aisle widths of specific class-->
+    <value>
+      <r>
+        <c>0.765</c>
+        <!-- aisle width FC class -->
+        <c>0.57</c>
+        <!-- aisle width BC class-->
+        <c>0.53</c>
+        <!-- aisle width ECP class-->
+        <c>0.51</c>
+        <!-- aisle width EC class -->
+      </r>
+    </value>
+  </setting>
+  <setting>
+    <name>InsideOutMargin</name>
+    <!-- Convergence of fuselage length: (FL-FL_old)/FL-->
+    <value>0.001</value>
+  </setting>
+  <setting>
+    <name>PaxPerArea</name>
+    <value>1.29</value>
+    <!-- Three class:1.09	Two class: 1.29	All Economy: 1.50 Bizjet 0.5 pax/m2 -->
+  </setting>
+  <setting>
+    <name>NumberOfCargodoors</name>
+    <value>3</value>
+    <!-- [-] -->
+  </setting>
+  <setting>
+    <name>AisleHeight</name>
+    <value>1.93</value>
+  </setting>
+
+  <!-- Class 2 WeightEstimation -->
+  <setting>
+    <name>C2WeightMethod</name>
+    <value>Torenbeek</value>
+  </setting>
+  <setting>
+    <name>CargoDensity</name>
+    <value>423.2</value>
+    <!-- kg/m3 -->
+  </setting>
+  <setting>
+    <name>NumberOfCrew</name>
+    <value>7</value>
+    <!-- bizjet: 2 -->
+  </setting>
+  <setting>
+    <name>ScrapeAngleLOF</name>
+    <value>12</value>
+  </setting>
+  <setting>
+    <name>UsableFuelVolume</name>
+    <!-- Fraction of fuel tank volume usable for fuel storage -->
+    <value>1.0</value>
+  </setting>
+  <setting>
+    <name>OperationalLimits</name>
+    <!-- Limit the flying c.g. range to minimize tail sizing (binary true/false) -->
+    <value>0</value>
+  </setting>
+  <!-- AVL -->
+  <setting>
+    <name>AVLIncludeFuselage</name>
+    <value>false</value>
+  </setting>
+  <setting>
+    <name>AVLSymmetricRun</name>
+    <value>true</value>
+  </setting>
+  <setting>
+    <name>AVLChordwisePanels</name>
+    <value>12</value>
+  </setting>
+  <setting>
+    <name>AVLSpanwisePanels</name>
+    <value>20</value>
+  </setting>
+  <setting>
+    <name>AVLFuselagePanels</name>
+    <value>20</value>
+  </setting>
+  <setting>
+    <name>AVLWingControlLocation</name>
+    <value>0.75</value>
+  </setting>
+  <setting>
+    <name>AVLFuselageControlLocation</name>
+    <value>0.75</value>
+  </setting>
+  <setting>
+    <name>AVLCanardControlLocation</name>
+    <value>0.75</value>
+  </setting>
+  <setting>
+    <name>AVLHTControlLocation</name>
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>AVLTrimControls</name>
+    <value>elevator</value>
+  </setting>
+
+  <!-- MissionAnalysis module-->
+  <setting>
+    <name>MissionAnalysisDetail</name>
+    <value>1</value>
+    <!-- def: 2 -->
+    <!-- 1: basic -->
+    <!-- 2: detailed (SFC-altitude-M variations) -->
+  </setting>
+  <setting>
+    <name>MissionCruiseScenario</name>
+    <value>1</value>
+    <!-- def: 3 -->
+    <!-- 1: constant altitude -->
+    <!-- 2: cruise climb -->
+    <!-- 3: step climb -->
+  </setting>
+  <setting>
+    <name>retriminterval</name>
+    <!-- In minutes -->
+    <value>10</value>
+  </setting>
+  <setting>
+    <name>MissionStepClimbSize</name>
+    <value>2000</value>
+    <!-- in feet, 1000, 2000 or 4000 ft -->
+  </setting>
+  <!-- in feet -->
+  <setting>
+    <name>AltitudeLoiter</name>
+    <value>4500</value>
+  </setting>
+  <!-- in m -->
+  <setting>
+    <name>MissionDiversionAltitude</name>
+    <value>5000</value>
+  </setting>
+  <setting>
+    <name>thetarotation</name>
+    <value>0.008</value>
+    <!-- typical q*b/(2*V)~0.008, calculate q from this in code -->
+  </setting>
+  <setting>
+    <name>groundfrictioncoefficient</name>
+    <value>0.02</value>
+  </setting>
+  <setting>
+    <name>brakecoefficient</name>
+    <value>0.5</value>
+  </setting>
+  <setting>
+    <name>dCDengineinoperative</name>
+    <value>0.00271</value>
+  </setting>
+  <setting>
+    <name>dCDasymmetric</name>
+    <value>0.01</value>
+  </setting>
+  <setting>
+    <name>dCDlandinggear</name>
+    <value>0.04</value>
+  </setting>
+  <setting>
+    <name>climbthrustfactor</name>
+    <value>1</value>
+  </setting>
+  <setting>
+    <name>climbpowerfactor</name>
+    <value>0.7</value>
+  </setting>
+  <setting>
+    <name>idlethrustfactor</name>
+    <value>0.036</value>
+  </setting>
+  <setting>
+    <name>descentpowerfactor</name>
+    <value>0.5</value>
+  </setting>
+  <setting>
+    <name>reversethrustfactor</name>
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>dCLspoiler</name>
+    <value>-0.3</value>
+  </setting>
+  <setting>
+    <name>dCDspoiler</name>
+    <value>0.0264</value>
+  </setting>
+  <setting>
+    <name>stepclimbrate</name>
+    <value>600</value>
+  </setting>
+  <setting>
+    <name>MotorPowerMethod</name>
+    <!-- Raymer/LookUpTable -->
+    <value>LookUpTable</value>
+  </setting>
+
+  <!-- EMWET -->
+  <setting>
+    <name>EMWETUpperPanelMaterial</name>
+    <value>al7075t6</value>
+  </setting>
+  <setting>
+    <name>EMWETLowerPanelMaterial</name>
+    <value>al7075t6</value>
+  </setting>
+  <setting>
+    <name>EMWETFrontSparMaterial</name>
+    <value>al7075t6</value>
+  </setting>
+  <setting>
+    <name>EMWETRearSparMaterial</name>
+    <value>al7075t6</value>
+  </setting>
+  <setting>
+    <name>EMWETStiffenedPanelEfficiencyFactor</name>
+    <value>0.96</value>
+  </setting>
+  <setting>
+    <name>EMWETRibPitch</name>
+    <value>0.5</value>
+  </setting>
+  <setting>
+    <name>EMWETSpanwiseDataPoints</name>
+    <value>15</value>
+  </setting>
+
+  <!-- Fuselage Weight Estimation (FWE) -->
+  <setting>
+    <name>FWESkinMaterial</name>
+    <value>al2024t3</value>
+    <!-- material tag -->
+  </setting>
+  <setting>
+    <name>FWEFrameMaterial</name>
+    <value>al7075t6</value>
+    <!-- material tag -->
+  </setting>
+  <setting>
+    <name>FWEFacingMaterial</name>
+    <value>al2024t3</value>
+    <!-- material tag -->
+  </setting>
+  <setting>
+    <name>FWECoreMaterial</name>
+    <value>honeycomb</value>
+    <!-- material tag -->
+  </setting>
+  <setting>
+    <name>FWECargoFloorMaterial</name>
+    <value>al2024t3</value>
+    <!-- material tag -->
+  </setting>
+  <setting>
+    <name>FWEMinimumGageThickness</name>
+    <value>0.00012</value>
+    <!-- [m] -->
+  </setting>
+  <setting>
+    <name>FWEPaxTransverseLoad</name>
+    <value>17000</value>
+    <!-- [N/m2] ; % 21.5 kN/m2 Niu - Airframe Structural Design p394; 17kN/m2 used in Mukhopadhyay - Hybrid Wing-Body (HWB) Pressurized Fuselage Modeling, Analysis, and Design for Weight Reduction -->
+  </setting>
+  <setting>
+    <name>FWECargoTransverseLoad</name>
+    <value>26942</value>
+    <!-- [N/m2] not used at the moment-->
+  </setting>
+  <setting>
+    <name>FWEBurstPressureSafetyFactor</name>
+    <value>2.0</value>
+    <!-- [-] -->
+  </setting>
+  <setting>
+    <name>FWEUseCabinAltitude</name>
+    <value>true</value>
+    <!-- true or false -->
+  </setting>
+  <setting>
+    <name>FWEMinimumCabinAltitude</name>
+    <!-- at cruise -->
+    <value>2000</value>
+    <!-- [m] -->
+  </setting>
+  <setting>
+    <name>FWEMaximumCabinDifferentialPressure</name>
+    <value>8.6</value>
+    <!-- [psi] -->
+  </setting>
+  <setting>
+    <name>FWEMinimumCabinDifferentialPressure</name>
+    <value>0.11</value>
+    <!-- [psi] -->
+  </setting>
+  <setting>
+    <name>FWELandingLoadFactor</name>
+    <value>2.5</value>
+    <!-- [-] -->
+  </setting>
+  <setting>
+    <name>FWELandingGearLoadFraction</name>
+    <value>0.5</value>
+    <!-- [-] percentage of the weight carried by the landing gear during landing -->
+  </setting>
+  <setting>
+    <name>FWENumberOfBarrels</name>
+    <value>-1</value>
+    <!-- [-] -->
+  </setting>
+  <setting>
+    <name>FWEStiffenerType</name>
+    <value>z-simple-optim</value>
+    <!-- stiffener type name, currently also available: z, hat, z-simple, z-simple-optim -->
+  </setting>
+  <setting>
+    <name>FWEMinimumFuelFraction</name>
+    <value>0.02</value>
+    <!-- trapped MainWing fuel as a percentage of the total MainWing fuel -->
+  </setting>
+  <setting>
+    <name>FWETrapezoidalEffectiveLength</name>
+    <value>1</value>
+    <!-- effective length used in the global buckling of the trapezoidal members; 1 equals simply supported -->
+  </setting>
+  <setting>
+    <name>PanelTypeFloor</name>
+    <value>sandwich</value>
+  </setting>
+  <setting>
+    <name>PanelTypeCeiling</name>
+    <value>sandwich</value>
+  </setting>
+  <setting>
+    <name>PanelTypeWall</name>
+    <value>sandwich</value>
+  </setting>
+
+  <!-- PositionLandingGear -->
+  <setting>
+    <name>GearPositioningWarnings</name>
+    <value>false</value>
+  </setting>
+  <setting>
+    <name>PlotRetractedGear</name>
+    <value>false</value>
+  </setting>
+  <setting>
+    <name>MinSelectedAirportFlex</name>
+    <value>Rotterdam Zestienhoven</value>
+  </setting>
+  <setting>
+    <name>MinSelectedAirportRigid</name>
+    <value>London Luton</value>
+  </setting>
+  <setting>
+    <name>HeatsinkMaterial</name>
+    <value>Carbon</value>
+  </setting>
+  <setting>
+    <name>GabrielConcept</name>
+    <value>false</value>
+  </setting>
+  <setting>
+    <name>NumStruts</name>
+    <value>2</value>
+  </setting>
+  <setting>
+    <name>MainGearStowage</name>
+    <!-- Fuselage length fraction -->
+    <value mapType="vector">0.3;0.7</value>
+  </setting>
+  <setting>
+    <name>MainGearStowageWidth</name>
+    <!-- Fuselage width fraction -->
+    <value>1</value>
+  </setting>
+  <setting>
+    <name>FuselageFairingHeight</name>
+    <!-- [meter] -->
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>NoseGearStowage</name>
+    <value mapType="vector">0.01;0.25</value>
+  </setting>
+  <setting>
+    <name>MinNoseGearLoad</name>
+    <value>0.05</value>
+  </setting>
+  <setting>
+    <name>MaxNoseGearLoad</name>
+    <value>0.2</value>
+  </setting>
+  <setting>
+    <name>TyreLoadSF</name>
+    <value>1.25</value>
+  </setting>
+
+  <!-- Parasite Drag Estimation -->
+  <setting>
+    <!-- 0: Use ReTransition setting (independent setting). 1: use Xfoil (~10 seconds total) -->
+    <name>PDEdetail</name>
+    <value mapType="vector">0;0;0;0</value>    <!-- wing / horizontal tail / vertical tail / engine nacelles-->
+  </setting>
+  <setting>
+    <!-- Default Reynolds number at which transition occurs (any mechanism) -->
+    <name>ReTransition</name>
+    <value>1000000</value>
+  </setting>
+  <setting>
+    <!-- sweep angle [degrees] after which transition due to CF occurs (Braslow) -->
+    <name>CrossFlowSweepAngle</name>
+    <value>18</value>
+  </setting>
+  <setting>
+    <!-- Turbulence of freestream (u'/U), used to set the Ncrit value -->
+    <name>FreestreamTurbulence</name>
+    <value>7e-4</value>    <!-- 7e-4 ~ Ncrit=9 -->
+  </setting>
+  <!-- Reduction in Weight due to composites  -->
+  <setting>
+    <name>CompositeCorrection</name>
+    <!-- Fuselage,Wing,Empennage-->
+    <value mapType="vector">0.85;0.75;0.75</value>
+    <!-- [-] -->
+  </setting>
+
+  <!-- Horizontal stability analysis -->
+  <setting>
+    <name>StaticMargin</name>
+    <!-- Static stability margin for HSE-->
+    <value>0.05</value>
+  </setting>
+
+  <!-- WaveDragEstimation Module -->
+  <setting>
+    <!-- available methods: Delta, Delta+ESDU, McDevitt, McDevitt+Torenbeek, Korn+Lock4, SCCorrelations -->
+    <name>WingWaveDragEstimationMethodSC</name>
+    <!-- When detecting supercritical airfoils -->
+    <value>Delta</value>
+  </setting>
+  <setting>
+    <name>WingWaveDragEstimationMethodNonSC</name>
+    <!-- When detecting non supercritical airfoils -->
+    <value>Delta</value>
+  </setting>
+  <setting>
+    <!-- available methods: dCDdM, DeltaCDw -->
+    <name>DragRiseBoundaryMethod</name>
+    <value>dCDdM</value>
+  </setting>
+  <setting>
+    <name>DragRiseBoundaryValue</name>
+    <value>0.1</value>
+  </setting>
+  <setting>
+    <!-- Area distribution number of sections -->
+    <name>AreaDistributionSections</name>
+    <value>501</value>
+  </setting>
+  <setting>
+    <name>FairingProportions</name>
+    <value mapType="vector">6.25;11;6.25;0.16</value>
+  </setting>
+  <setting>
+    <name>EngineLengthPylonMaxLength</name>
+    <value>0.75</value>
+  </setting>
+  <setting>
+    <name>PylonTanLambda</name>
+    <value>1</value>
+  </setting>
+  <setting>
+    <name>PylonIntoFuselage</name>
+    <value>0.05</value>
+  </setting>
+
+  <!-- CLMax -->
+  <setting>
+    <name>CLmaxLEtype</name>
+    <!-- type of leading edge, possible values: 'smooth' and 'rough' -->
+    <value>smooth</value>
+  </setting>
+  <setting>
+    <name>CLmaxNsubSections</name>
+    <!-- number of subsections made between every section -->
+    <value>10</value>
+  </setting>
+
+  <!-- EngineModel module -->
+  <setting>
+    <name>EngineFPRC</name>
+    <!-- Fan core pressure ratio -->
+    <value>1.65</value>
+  </setting>
+  <setting>
+    <name>EngineFPRD</name>
+    <!-- Fan duct pressure ratio -->
+    <value>1.65</value>
+  </setting>
+  <setting>
+    <name>EngineLPCPR</name>
+    <!-- Low pressure compressor ratio -->
+    <value>1.53</value>
+  </setting>
+  <setting>
+    <name>EngineHPCPR</name>
+    <!-- High pressure compressor ratio -->
+    <value>12.4</value>
+    <!-- def 12.4 -->
+  </setting>
+  <setting>
+    <name>EngineTT4</name>
+    <!-- turbine inlet temperature -->
+    <value>1187.25</value>
+  </setting>
+  <setting>
+    <name>EngineCCPR</name>
+    <!-- combustor pressure ratio -->
+    <value>0.96</value>
+  </setting>
+  <setting>
+    <name>EngineHPTStages</name>
+    <!-- number of high pressure turbine stages -->
+    <value>2</value>
+    <!-- def 10 -->
+  </setting>
+  <setting>
+    <name>EngineLPTStages</name>
+    <!-- number of low pressure turbine stages -->
+    <value>5</value>
+    <!-- def 10 -->
+  </setting>
+
+  <!-- HandlingQualitiesOptimization Module -->
+  <setting>
+    <!-- 1: Unaugmented Method 2: Augmented CCD 3: Augmented LQR -->
+    <name>HQMethod</name>
+    <value>1</value>
+  </setting>
+  <setting>
+    <name>CAP</name>
+    <value>0.3</value>
+  </setting>
+  <setting>
+    <name>DampingRatio</name>
+    <value>0.55</value>
+  </setting>
+
+  <!-- DirectionalStabilityEstimation module settings-->
+  <!-- General settings -->
+  <setting>
+    <name>minimumSideslip</name>
+    <value>15</value>
+    <!-- value from CS-25: AMC 25.177(c) -->
+  </setting>
+  <setting>
+    <name>ElevatorSpanCoeff</name>
+    <value>0.9</value>
+  </setting>
+  <setting>
+    <name>ElevatorChordCoeff</name>
+    <value>0.2</value>
+  </setting>
+  <!-- Rudder settings -->
+  <setting>
+    <name>maximumRudderDeflection</name>
+    <value>25</value>
+  </setting>
+  <setting>
+    <!-- rudder chord length divided by vertical tail chord length, value from table in Raymer -->
+    <name>rudderChordCoeff</name>
+    <value>0.32</value>
+  </setting>
+  <setting>
+    <name>rudderSpanCoeff</name>
+    <value>0.95</value>
+  </setting>
+  <setting>
+    <!-- vertical distance of rudder root to VT root, fraction of VT span -->
+    <name>rudderHeightCoeff</name>
+    <value>0.02</value>
+  </setting>
+  <!-- Flap settings -->
+  <setting>
+    <!-- relative span of flaps, estimate based on Obert I-108 -->
+    <name>flapSpanCoeff</name>
+    <value>0.65</value>
+  </setting>
+  <!-- Aileron settings -->
+  <setting>
+    <!-- relative span of ailerons, estimate based on drawings of the Airbus A380 -->
+    <name>aileronSpanCoeff</name>
+    <value>0.23</value>
+  </setting>
+  <setting>
+    <!-- relative chord length of ailerons compared to mean aerodynamic chord, estimate based on drawings of the Airbus A380 -->
+    <name>aileronChordCoeff</name>
+    <value>0.15</value>
+  </setting>
+  <setting>
+    <!-- relative y-position of ailerons, estimate based on drawings of the Airbus A380 -->
+    <name>aileronYpositionCoeff</name>
+    <value>0.37</value>
+  </setting>
+  <!-- Take-off settings -->
+  <setting>
+    <name>flapAngleTakeOff</name>
+    <value>10</value>
+  </setting>
+  <setting>
+    <name>slatAngleTakeOff</name>
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>AoATakeOff</name>
+    <value>11</value>
+  </setting>
+  <!-- Cruise settings -->
+  <setting>
+    <name>flapAngleCruise</name>
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>slatAngleCruise</name>
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>AoACruise</name>
+    <value>0</value>
+  </setting>
+  <!-- Landing settings -->
+  <setting>
+    <name>flapAngleLanding</name>
+    <value>32</value>
+  </setting>
+  <setting>
+    <name>slatAngleLanding</name>
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>AoALanding</name>
+    <value>17</value>
+  </setting>
+  <!-- Dorsal fin geometry parameters -->
+  <setting>
+    <!-- dorsal fin root length as a fraction of vertical tail root chord -->
+    <name>DorsalFinRootLengthFraction</name>
+    <value>1</value>
+  </setting>
+  <setting>
+    <name>DorsalFinLESweep</name>
+    <value>10</value>
+  </setting>
+
+  <!-- CPACSWriter module -->
+  <setting>
+    <name>CPACSFuselageNoseSections</name>
+    <value>10</value>
+  </setting>
+  <setting>
+    <name>CPACSFuselageCenterSections</name>
+    <value>10</value>
+  </setting>
+  <setting>
+    <name>CPACSFuselageAftSections</name>
+    <value>10</value>
+  </setting>
+  <setting>
+    <name>CPACSFuselageNoseCutoff</name>
+    <value>0.005</value>
+  </setting>
+  <setting>
+    <name>CPACSFuselageAftCutoff</name>
+    <value>0.01</value>
+  </setting>
+  <setting>
+      <name>CPACSWriteBoxWingConnector</name>
+      <value>true</value>
+  </setting>
+  <setting>
+      <name>CPACSIncludeEngineSTEP</name>
+      <value>false</value>
+  </setting>
+
+  <!-- Wing Refinement settings -->
+  <setting>
+    <name>WingRootDesign</name>
+    <value>false</value>
+  </setting>
+  <setting>
+    <name>WingRootTcConstant</name>
+    <value>0.0004375</value>
+  </setting>
+  <setting>
+    <name>NoOfPointChord</name>
+    <value>40</value>
+  </setting>
+  <setting>
+    <name>MaxNoOfIter</name>
+    <value>6</value>
+  </setting>
+  <setting>
+    <name>NoOfCSTParam</name>
+    <value>8</value>
+  </setting>
+  <setting>
+    <name>DiffMinChange</name>
+    <value>0.02</value>
+  </setting>
+  <setting>
+    <name>Tolx</name>
+    <value>2e-2</value>
+  </setting>
+
+  <!-- Tornado settings -->
+  <!-- Option for Tornado analysis:
+    'Tornado' = 3-point angle of attack analysis, 
+    'Tornado_fd' = 1-point angle of attack with finite difference.  -->
+  <setting>
+    <name>TornadoAnalysisType</name>
+    <value>Tornado_fd</value>
+  </setting>
+  <!--  Compressibility correction:
+    1 = Prandtl-Glauert Transformation (beta-method, for all aircraft),
+    2 = Empirical correction (kappa-r-method, for conventional/canard/threesurface) -->
+  <setting>
+    <name>TornadoCompressibilityCorrection</name>
+    <value>2</value>
+  </setting>
+  <setting>
+    <name>TornadoWakeRelaxed</name>
+    <value>1</value>
+    <!-- 0 or 1 -->
+  </setting>
+  <!-- Wake element growth rate: multiplier value that defines cell growth rate, must be larger than 1 -->
+  <setting>
+    <name>TornadoWakeGrowthRate</name>
+    <value>1.3</value>
+  </setting>
+  <!-- Relaxed wake length, expressed in terms of reference wing spans -->
+  <setting>
+    <name>TornadoWakeLength</name>
+    <value>1.5</value>
+  </setting>
+  <!-- Relaxed wake element length, size of wake elements,
+  expressed as a fraction of total (0.1 = 10% of length, corresponding to at least 10 wake cells) -->
+  <setting>
+    <name>TornadoWakeElementLength</name>
+    <value>0.1</value>
+  </setting>
+  <!-- Number of feedback loops from wake relaxation on circulation calculation -->
+  <setting>
+    <name>TornadoWakeLoops</name>
+    <value>1</value>
+  </setting>
+  <!-- Default Tornado grid settings -->
+  <setting>
+    <name>TornadoAirfoilPoints</name>
+    <value>200</value>
+  </setting>
+  <!-- Tornado Flight state settings -->
+  <setting>
+    <name>TornadoAngleOfAttackSingle</name>
+    <value>3</value>
+  </setting>
+  <setting>
+    <name>TornadoAngleOfAttackMultiple</name>
+    <value mapType="vector">1;3;5</value>
+  </setting>
+  <setting>
+    <name>TornadoRollRate</name>
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>TornadoPitchRate</name>
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>TornadoYawRate</name>
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>TornadoSideSlip</name>
+    <value>0</value>
+  </setting>
+
+  <!-- Trim with Control Allocation (Crispijn Huijts) -->
+  <setting>
+    <name>CATrim_CruiseTrimPitchCA</name>
+    <!-- determine if CA module should be run, or not -->
+    <value>false</value>
+  </setting>
+  <setting>
+    <name>CATrim_CADefaultMethod</name>
+    <!-- determine which CA method should be run -->
+    <value>da</value>
+    <!-- Options: dc, da, fxp, all -->
+  </setting>
+  <setting>
+    <name>CATrim_MethodOverride</name>
+    <value>Conventional,dc,ThreeSurface,dc</value>
+  </setting>
+  <setting>
+    <name>CATrim_CL_cruise_error</name>
+    <!-- what %-error is allowed for the Lift to be obtained in the CAA methods - no smaller than 0.1% -->
+    <value>0.1</value>
+  </setting>
+  <setting>
+    <name>CATrim_Cm_max_error</name>
+    <!-- [deg] how much degrees of alpha can Cm be off in order to be trimmed - no smaller than 0.1deg -->
+    <value>0.1</value>
+  </setting>
+  <setting>
+    <name>CATrim_e</name>
+    <!-- setting distribution between solving CA problem and keeping u low, fxp_method -->
+    <value>1e-6</value>
+  </setting>
+  <setting>
+    <name>CATrim_J_error</name>
+    <!-- difference between two subsequent J(u) values for FXP to stop -->
+    <value>1e-4</value>
+  </setting>
+  <setting>
+    <name>CATrim_loop_break</name>
+    <!-- when should the loop stop, if no convergence is obtained -->
+    <value>10</value>
+  </setting>
+  <setting>
+    <name>CATrim_CS_min</name>
+    <!-- lower bound of deflection of control surfaces -20 is lowest for drag calculation ESDU80724 -->
+    <value>-20</value>
+  </setting>
+  <setting>
+    <name>CATrim_CS_max</name>
+    <!-- upper bound of deflection of control surfaces 30 is maximum for drag calculation ESDU80724-->
+    <value>30</value>
+  </setting>
+  <setting>
+    <name>CATrim_CD_des</name>
+    <!-- the desired drag coefficient -->
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>CATrim_minWidthElev</name>
+    <!-- minimum width of an elevator, fraction of halfspan, placed at the Main or Box wings -->
+    <value>0.1</value>
+    <!-- as fraction of halfspan!, only 1 decimal -->
+  </setting>
+  <setting>
+    <name>CATrim_elevPositMW</name>
+    <!-- Matrix containing [startpoint endpoint NrOfElevators] from inboard to outboard on Main Wing -->
+    <value>
+      <!-- Rows must be subsequent, with location of most inboard CS first-->
+      <r>
+        <c>0.74</c>
+        <!-- Starting position of elevator default is 0.74 -->
+        <c>0.95</c>
+        <!-- Final position of elevator default is 0.95-->
+        <c>1</c>
+        <!-- Number of elevators between Start and Final default is 1-->
+      </r>
+    </value>
+  </setting>
+  <setting>
+    <name>CATrim_elevPositBW_RW</name>
+    <!-- Matrix containing [startpoint endpoint number of elevators] from inboard to outboard on BoxWing rear -->
+    <value>
+      <r>
+        <c>0</c>
+        <!-- Starting position of elevator default is 0 -->
+        <c>0.5</c>
+        <!-- Final position of elevator default is 0.5-->
+        <c>2</c>
+        <!-- Number of elevators between Start and Final default is 2-->
+      </r>
+    </value>
+  </setting>
+  <setting>
+    <name>CATrim_elevPositBW_FW</name>
+    <!-- Matrix containing [startpoint endpoint number of elevators] from inboard to outboard on BoxWing front -->
+    <value>
+      <r>
+        <c>0</c>
+        <!-- Starting position of elevator default is 0 -->
+        <c>0.5</c>
+        <!-- Final position of elevator default is 0.5-->
+        <c>2</c>
+        <!-- Number of elevators between Start and Final default is 2-->
+      </r>
+    </value>
+  </setting>
+  <!-- Trim drag calculation (added by Crispijn Huijts-->
+  <setting>
+    <name>CATrim_aftsection</name>
+    <!-- chord fraction for which aft camber should be calculated -->
+    <value>0.9</value>
+  </setting>
+
+  <!-- ClosedWingWeight Estimation settings -->
+  <setting>
+    <name>WingBoxMaterial</name>
+    <value>al7075t6</value>
+  </setting>
+  <setting>
+    <name>RibPitch</name>
+    <value>0.5</value>
+  </setting>
+  <setting>
+    <name>BeamElements</name>
+    <value>40</value>
+  </setting>
+  <setting>
+    <name>WingWeightTrim</name>
+    <value>1</value>
+  </setting>
+  <setting>
+    <name>UseTorenbeek</name>
+    <value>0</value>
+  </setting>
+
+  <!-- ParaFuse settings -->
+  <setting>
+    <name>UseParafuse</name>
+    <value>false</value>
+  </setting>
+  <setting>
+    <name>ParafusePath</name>
+    <value>D:\parafuse\parafuse_initiator.py</value>
+  </setting>
+  <setting>
+    <name>PythonBin</name>
+    <value>D:\Python27\python.exe</value>
+  </setting>
+  <setting>
+    <name>ParafuseHost</name>
+    <value>http://localhost:8080</value>
+  </setting>
+  <setting>
+    <name>GalleyVolume</name>
+    <!-- Vector containing galley statistics of specific class-->
+    <value>
+      <r>
+        <c>0.16</c>
+        <!-- galley_area_per_FC_passnger -->
+        <c>0.042</c>
+        <!-- galley_area_per_BC_passnger-->
+        <c>0.03</c>
+        <!-- galley_area_per_ECP_passnger-->
+        <c>0.03</c>
+        <!-- galley_area_per_EC_passnger -->
+      </r>
+    </value>
+  </setting>
+</settings>

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<initiator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="initiator.xsd">
+  <aircraft>
+    <name>Airbus A340-500</name>
+    <description>Test aircraft for the initiator</description>
+    <missions default="primary">
+      <mission name="primary">
+        <requirement>
+          <name>Pax</name>
+          <value>313</value>
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <value>53900</value>
+        </requirement>
+        <requirement>
+          <name>NumberOfFlights</name>
+          <value>100000</value>
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.82</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>11887</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <value>13149</value>
+        </requirement>
+        <requirement>
+          <name>TakeOffDistance</name>
+          <value>3126</value>
+        </requirement>
+        <requirement>
+          <name>LandingDistance</name>
+          <value>2800</value>
+        </requirement>
+        <requirement>
+          <name>AirworthinessRegulations</name>
+          <value>FAR-25</value>
+        </requirement>
+      </mission>
+    </missions>
+    <performance>
+      <parameter>
+        <name>LDmax</name>
+        <value>18</value>
+      </parameter>
+      <parameter>
+        <name>SFC</name>
+        <value>0.52</value>
+      </parameter>
+      <parameter>
+        <name>FFStartUp</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>FFTaxi</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxLanding</name>
+        <value>2.8</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxTakeOff</name>
+        <value>2</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxClean</name>
+        <value>1.4</value>
+      </parameter>
+    </performance>
+    <configuration>
+      <parameter>
+        <name>WingAspectRatio</name>
+        <value>9.2</value>
+      </parameter>
+      <parameter>
+        <name>WingLocation</name>
+        <value>Low</value>
+      </parameter>
+      <parameter>
+        <name>TailType</name>
+        <value>Standard</value>
+      </parameter>
+    </configuration>
+    <parts mainPart="Fuselage">
+      <fuselage name="Fuselage" type="Conventional">
+            </fuselage>
+      <wing name="Main Wing" type="MainWing">
+            </wing>
+      <wing name="Horizontal Stabiliser" type="HorizontalTail">
+            </wing>
+      <wing name="Vertical Stabiliser" type="VerticalTail">
+            </wing>
+      <engine name="Trent 553-61_1" type="TurboFan">
+        <location>Main Wing</location>
+		<bypassRatio>8.5</bypassRatio>
+      </engine>
+      <engine name="Trent 553-61_2" type="TurboFan">
+        <location>Main Wing</location>
+		<bypassRatio>8.5</bypassRatio>
+      </engine>
+      <engine name="Trent 553-61_3" type="TurboFan">
+        <location>Main Wing</location>
+		<bypassRatio>8.5</bypassRatio>
+      </engine>
+      <engine name="Trent 553-61_4" type="TurboFan">
+        <location>Main Wing</location>
+		<bypassRatio>8.5</bypassRatio>
+      </engine>
+    </parts>
+  </aircraft>
+  <moduleInputs>
+    <input module="CabinDesign">
+      <ContainerType>LD3</ContainerType>
+      <AisleHeight>1.93</AisleHeight>
+      <AisleWidth>0.51</AisleWidth>
+      <HeadRoom>1.65</HeadRoom>
+      <WindowSpacing>0.5</WindowSpacing>
+      <WindowHeight>1.0</WindowHeight>
+    </input>
+    <input module="CLmaxEmpirical">
+      <ApproachSpeed>92.6</ApproachSpeed>
+      <TakeOffSpeed>110</TakeOffSpeed>
+      <ApproachAltitude>50</ApproachAltitude>
+    </input>
+    <input module="HighLiftDevicesArea">
+      <ConfigurationHLD>Combined</ConfigurationHLD>
+      <SpanwiseEndTEflaps>0.73</SpanwiseEndTEflaps>
+      <SpanwiseEndLEflaps>0.96</SpanwiseEndLEflaps>
+      <CLmaxSafetyMargin>0.1</CLmaxSafetyMargin>
+    </input>
+    <input module="EMWETWeight">
+      <UpperPanelMaterial>al7075t6alclad</UpperPanelMaterial>
+      <LowerPanelMaterial>al7075t6alclad</LowerPanelMaterial>
+      <FrontSparMaterial>al7075t6alclad</FrontSparMaterial>
+      <RearSparMaterial>al7075t6alclad</RearSparMaterial>
+      <nMax>2.5</nMax>
+      <StiffenedPanelEfficiencyFactor>0.96</StiffenedPanelEfficiencyFactor>
+      <RibPitch>0.5</RibPitch>
+    </input>
+  </moduleInputs>
+  <settings source="settings.xml">
+    </settings>
+</initiator>

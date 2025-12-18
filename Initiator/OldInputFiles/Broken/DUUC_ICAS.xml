@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<initiator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="initiator.xsd">
+  <aircraft>
+    <name>DUUC_ICAS</name>
+    <description>Delft University Unconventional Configuration</description>
+    <missions default="Max payload">
+      <mission name="Max payload">
+        <requirement>
+          <name>Pax</name>
+          <value>68</value>
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <value>7500</value>
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.45</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>7000</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <value>1530</value>
+        </requirement>
+        <requirement>
+          <name>TakeOffDistance</name>
+          <value>1333</value>
+        </requirement>
+        <requirement>
+          <name>LandingDistance</name>
+          <value>915</value>
+        </requirement>
+        <requirement>
+          <name>NumberOfFlights</name>
+          <value>100000</value>
+        </requirement>
+        <requirement>
+          <name>AirworthinessRegulations</name>
+          <value>FAR-25</value>
+        </requirement>
+        <requirement>
+          <name>TimeToClimb</name>
+          <!-- Time to climb to a specified altitude -->
+          <value mapType="vector">17.5;5400</value>
+          <!-- Time [minutes] ; Altitude [meter]     -->
+        </requirement>
+        <requirement>
+          <name>LoiterTime</name>
+          <value>30</value>
+        </requirement>
+        <requirement>
+          <name>DivRange</name>
+          <value>100</value>
+        </requirement>
+        <requirement>
+          <name>AirportClassification</name>
+          <value>FAA-III</value>
+        </requirement>
+      </mission>
+    </missions>
+    <performance>
+      <parameter>
+        <name>LDmax</name>
+        <value>16</value>
+      </parameter>
+      <parameter>
+        <name>CruisePropEfficiency</name>
+        <value>0.8</value>
+      </parameter>
+      <parameter>
+        <name>ClimbPropEfficiency</name>
+        <value>0.75</value>
+      </parameter>
+      <parameter>
+        <name>TakeOffPropEfficiency</name>
+        <value>0.65</value>
+      </parameter>
+      <parameter>
+        <name>BSFC</name>
+        <value>312</value>
+      </parameter>
+      <parameter>
+        <name>SFC</name>
+        <value>0.513</value>
+      </parameter>
+      <parameter>
+        <name>FFStartUp</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>FFTaxi</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxLanding</name>
+        <value>3.2</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxTakeOff</name>
+        <value>2.2</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxClean</name>
+        <value>1.3</value>
+      </parameter>
+    </performance>
+    <configuration>
+      <parameter>
+        <name>WingAspectRatio</name>
+        <value>12</value>
+      </parameter>
+      <parameter>
+        <name>HasKink</name>
+        <value>1</value>
+      </parameter>
+      <parameter>
+        <name>TEinboardSweep</name>
+        <value>0.1</value>
+      </parameter>
+      <parameter>
+        <name>WingLocation</name>
+        <value>Low</value>
+      </parameter>
+      <parameter>
+        <name>TailType</name>
+        <value>DuctedFan</value>
+      </parameter>
+      <parameter>
+        <name>RootAirfoil</name>
+        <value>NACA43018mod</value>
+      </parameter>
+      <parameter>
+        <name>KinkAirfoil</name>
+        <value>NACA43018mod</value>
+      </parameter>
+      <parameter>
+        <name>TipAirfoil</name>
+        <value>NACA43018mod</value>
+      </parameter>
+      <parameter>
+        <name>Freight</name>
+        <value>true</value>
+      </parameter>
+      <parameter>
+        <name>FuselageTank</name>
+        <value>false</value>
+      </parameter>
+      <parameter>
+        <name>CompositeStructures</name>
+        <!-- Fuselage,Wing,Empennage-->
+        <value mapType="vector">0;1;1</value>
+      </parameter>
+    </configuration>
+    <parts mainPart="Fuselage">
+      <fuselage name="Fuselage" type="Conventional">
+        <paxDivision mapType="vector">1</paxDivision>
+        <!-- should sum to 1 -->
+        <!-- Dimensions: Seat width, arm rest width, seat pitch, seatbackspace, legspace (last 2 unused) -->
+        <cabins>
+          <cabin name="Cabin1">
+            <class>
+              <name>EC</name>
+              <seatingArr mapType="vector">2;2</seatingArr>
+              <seatingDim mapType="vector">0.43;0.05;0.66;0.25;0.3</seatingDim>
+            </class>
+            <classDistribution mapType="vector">0;0;0;1</classDistribution>
+          </cabin>
+        </cabins>
+      </fuselage>
+      <wing name="Main Wing" type="MainWing">
+            </wing>
+      <engine name="Engine-1" type="TurboProp">
+        <location>Fuselage</location>
+        <LocationFracs mapType="vector">0.839;0.35;0;0.8</LocationFracs>
+        <!-- engine x location, fraction of fuselage length for fuselage mounted; spanwise fraction for wing/tail mounted, negative for other wing; offset from wing in x fraction of engine length;offset in z  fraction of engine diameter-->
+        <Ducted>true</Ducted>
+        <!-- Fan (for turbofan,turboprop,ducted fan, etc.) -->
+        <Motor name="Turbine-1" type="Turbine">
+          <RPM>1500</RPM>
+        </Motor>
+        <fan name="Prop-1" type="Propeller">
+          <!-- Make sure that the geometry of the fan is defined in the PropellerDB -->
+          <bladeName>F568</bladeName>
+          <NoBlades>8</NoBlades>
+          <RPM>1500</RPM>
+        </fan>
+      </engine>
+      <engine name="Engine-2" type="TurboProp">
+        <location>Fuselage</location>
+        <LocationFracs mapType="vector">0.839;-0.35;0;0.8</LocationFracs>
+        <!-- engine x location, fraction of fuselage length for fuselage mounted; spanwise fraction for wing/tail mounted, negative for other wing; offset from wing in x fraction of engine length;offset in z  fraction of engine diameter-->
+        <Ducted>true</Ducted>
+        <!-- Fan (for turbofan,turboprop,ducted fan, etc.) -->
+        <Motor name="Turbine-2" type="Turbine">
+          <RPM>1500</RPM>
+        </Motor>
+        <fan name="Prop-2" type="Propeller">
+          <!-- Make sure that the geometry of the fan is defined in the PropellerDB -->
+          <bladeName>F568</bladeName>
+          <NoBlades>8</NoBlades>
+          <RPM>1500</RPM>
+        </fan>
+      </engine>
+    </parts>
+  </aircraft>
+  <runList>DesignConvergence,ReportWriter,PlotTool</runList>
+  <settings source="settings_DUUC_ICAS.xml">
+    </settings>
+  <moduleInputs>
+    <input module="PlotTool">
+      <plotModules>Geometry,DesignConvergence</plotModules>
+    </input>
+    <input module="GeometryEstimation">
+      <WingTcRatios mapType="vector">0.18;0.16;0.13</WingTcRatios>
+    </input>
+    <input module="FuselageConfigurator">
+      <Circularity>0.80</Circularity>
+    </input>
+  </moduleInputs>
+</initiator>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<settings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="settings.xsd">
+  <setting>
+    <name>ConnectorFilletRatio</name>
+    <!-- Connector radius = ratio * tip chord -->
+    <value>1.5</value>
+  </setting>
+  <setting>
+    <name>elevPositBWRW</name>
+    <value mapType="vector">0;0.5</value>
+  </setting>
+  <setting>
+    <name>elevPositBWFW</name>
+    <value mapType="vector">0;0.5</value>
+  </setting>
+  <setting>
+    <name>elevGainBWRW</name>
+    <value>1</value>
+  </setting>
+  <setting>
+    <name>elevGainBWFW</name>
+    <value>-0.1</value>
+  </setting>
+  <setting>
+    <name>TrimAVL</name>
+    <value>1</value>
+  </setting>
+  <setting>
+    <name>MainWingXPosition</name>
+    <!-- MainPart fraction -->
+    <value>0.267</value>
+  </setting>
+  <setting>
+    <name>RearWingPosition</name>
+    <value>VerticalTail</value>
+    <!-- "VerticalTail" or "Fuselage" -->
+  </setting>
+  <setting>
+    <name>VerticalTailAspectRatio</name>
+    <value>1.05</value>
+  </setting>
+  <setting>
+    <name>VerticalTailTaper</name>
+    <value>0.4</value>
+  </setting>
+  <setting>
+    <name>CLhmax</name>
+    <value>-1.0</value>
+  </setting>
+  <setting>
+    <name>UseAnalyticalWaveDrag</name>
+    <value>true</value>
+  </setting>
+    <setting>
+        <name>BoxWingWingDistanceOffset</name>
+        <value mapType="vector">1.1;0;0</value>
+    </setting>
+</settings>

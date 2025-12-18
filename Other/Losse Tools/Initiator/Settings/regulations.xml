@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<regulations xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="regulations.xsd">
+<!-- FAA Airport Classifications -->
+  <regulation>
+    <name>AirportClassFAA-I-maxwingspan</name>
+    <value>15</value>
+  </regulation>
+  <regulation>
+    <name>AirportClassFAA-II-maxwingspan</name>
+    <value>24</value>
+  </regulation>
+  <regulation>
+    <name>AirportClassFAA-III-maxwingspan</name>
+    <value>36</value>
+  </regulation>
+  <regulation>
+    <name>AirportClassFAA-IV-maxwingspan</name>
+    <value>52</value>
+  </regulation>
+  <regulation>
+    <name>AirportClassFAA-V-maxwingspan</name>
+    <value>65</value>
+  </regulation>
+  <regulation>
+    <name>AirportClassFAA-VI-maxwingspan</name>
+    <value>80</value>
+  </regulation>
+  <!-- ICAO Airport Classifications -->
+  <regulation>
+    <name>AirportClassICAO-A-maxwingspan</name>
+    <value>15</value>
+  </regulation>
+  <regulation>
+    <name>AirportClassICAO-B-maxwingspan</name>
+    <value>24</value>
+  </regulation>
+  <regulation>
+    <name>AirportClassICAO-C-maxwingspan</name>
+    <value>36</value>
+  </regulation>
+  <regulation>
+    <name>AirportClassICAO-D-maxwingspan</name>
+    <value>52</value>
+  </regulation>
+  <regulation>
+    <name>AirportClassICAO-E-maxwingspan</name>
+    <value>65</value>
+  </regulation>
+  <regulation>
+    <name>AirportClassICAO-F-maxwingspan</name>
+    <value>80</value>
+  </regulation>
+  <!-- FAR-25 Airworthiness Requirements -->
+  <!-- Init. Climb Segm: FAR 25.111(c) -->
+  <regulation>
+    <name>FAR25.111c-ClimbGradOEI-2eng</name>
+    <value>0.012</value>
+  </regulation>
+  <regulation>
+    <name>FAR25.111c-ClimbGradOEI-3eng</name>
+    <value>0.015</value>
+  </regulation>
+  <regulation>
+    <name>FAR25.111c-ClimbGradOEI-4eng</name>
+    <value>0.017</value>
+  </regulation>
+  <!-- Transition Climb Segment: FAR 25.121(a) -->
+  <regulation>
+    <name>FAR25.121a-ClimbGradOEI-2eng</name>
+    <value>0</value>
+  </regulation>
+  <regulation>
+    <name>FAR25.121a-ClimbGradOEI-3eng</name>
+    <value>0.003</value>
+  </regulation>
+  <regulation>
+    <name>FAR25.121a-ClimbGradOEI-4eng</name>
+    <value>0.005</value>
+  </regulation>
+  <!-- Second Segment Climb: FAR 25.121(b) -->
+  <regulation>
+    <name>FAR25.121b-ClimbGradOEI-2eng</name>
+    <value>0.024</value>
+  </regulation>
+  <regulation>
+    <name>FAR25.121b-ClimbGradOEI-3eng</name>
+    <value>0.027</value>
+  </regulation>
+  <regulation>
+    <name>FAR25.121b-ClimbGradOEI-4eng</name>
+    <value>0.030</value>
+  </regulation>
+  <!-- En Route: FAR 25.121(c) -->
+  <regulation>
+    <name>FAR25.121c-ClimbGradOEI-2eng</name>
+    <value>0.012</value>
+  </regulation>
+  <regulation>
+    <name>FAR25.121c-ClimbGradOEI-3eng</name>
+    <value>0.015</value>
+  </regulation>
+  <regulation>
+    <name>FAR25.121c-ClimbGradOEI-4eng</name>
+    <value>0.017</value>
+  </regulation>
+  <!-- Balked Landing, All Engines Operative: FAR 25.119 -->
+  <regulation>
+    <name>FAR25.119-ClimbGradAEO</name>
+    <value>0.032</value>
+  </regulation>
+  <!-- Balked Landing, crit. engine inoperative: FAR 25.121(d) -->
+  <regulation>
+    <name>FAR25.121d-ClimbGradOEI-2eng</name>
+    <value>0.021</value>
+  </regulation>
+  <regulation>
+    <name>FAR25.121d-ClimbGradOEI-3eng</name>
+    <value>0.024</value>
+  </regulation>
+  <regulation>
+    <name>FAR25.121d-ClimbGradOEI-4eng</name>
+    <value>0.027</value>
+  </regulation>
+  <!-- FAR-23 Airworthiness Requirements -->
+  <regulation>
+    <name>FAR23-StallSpeed</name>
+    <!-- Stall speed required under FAR-23 for certain cases (1 engine or MTOM < 6000 lbs) -->
+    <value>61</value>
+    <!-- [knots] -->
+  </regulation>
+  <!-- Emergency exit requirement -->
+  <regulation>
+	<name>adjacent_exit_distance</name>
+	<value>18.3</value>
+	<!-- meters -->
+  </regulation>
+</regulations>

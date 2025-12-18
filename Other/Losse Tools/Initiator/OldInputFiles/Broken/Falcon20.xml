@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<initiator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="initiator.xsd">
+  <aircraft>
+    <name>Falcon20</name> 
+    <description>Empty Initiator file based on Dassault Falcon 20</description>
+    <missions default="High speed">
+      <mission name="High speed"> <!-- Based on Roux: 725kg payload over 3570 km -->
+		<requirement>
+          <name>Pax</name>
+          <value>6</value>
+          <!-- 8+2 normal flight -->
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <value>725</value>
+        </requirement>
+		<requirement>
+          <name>CargoMass</name>
+          <value>0</value>
+        </requirement>
+	    <requirement>
+          <name>CruiseMach</name>
+          <value>0.865</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>6100</value>
+        </requirement>
+		<requirement>
+          <name>Range</name>
+          <value>3570</value>
+        </requirement>
+        <requirement>
+          <name>TakeOffDistance</name>
+          <value>1420</value>
+        </requirement>
+        <requirement>
+          <name>LandingDistance</name>
+          <value>1100</value>
+        </requirement>
+        <requirement>
+          <name>NumberOfFlights</name>
+          <value>100000</value>
+        </requirement>
+        <requirement>
+          <name>AirworthinessRegulations</name>
+          <value>FAR-25</value>
+        </requirement>
+        <requirement>
+          <name>TimeToClimb</name>
+          <!-- Time to climb to a specified altitude -->
+          <value mapType="vector">10;4000</value>
+          <!-- Time [minutes] ; Altitude [meter]     -->
+        </requirement>
+        <requirement>
+          <name>LoiterTime</name>
+          <value>45</value>
+        </requirement>
+        <requirement>
+          <name>DivRange</name>
+          <!-- cruise speed x loiter time = 778*.75-->
+          <value>584</value>
+        </requirement>
+        <requirement>
+          <name>AirportClassification</name>
+          <value>FAA-VI</value>
+        </requirement>
+      </mission>
+	  <mission name="Max Payload"> <!-- Based on Janes -->	
+		<requirement>
+          <name>Pax</name>
+          <value>8</value>
+          <!-- 8+2 normal flight -->
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <!-- max payload -->
+          <value>1265</value>
+        </requirement>
+        <requirement>
+          <name>CargoMass</name>
+          <value>0</value>
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.74</value>
+          <!-- 0.865 @ 6100m altitude, or 0.74 @ 12200 -->
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>12200</value>
+          <!-- 6100m @ Mach 0.865, or 12200 @ 0.74-->
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <value>4600</value>
+          <!-- maximum 4648km -->
+        </requirement>
+	  </mission>
+    </missions>
+    <performance>
+      <parameter>
+        <name>LDmax</name>
+        <!-- assumed value of 16 -->
+        <value>16</value>
+      </parameter>
+      <parameter>
+        <name>SFC</name>
+        <!-- Honeywell ATF3-6: 0.806, works at 0.65 -->
+        <value>0.806</value>
+      </parameter>
+      <parameter>
+        <name>FFStartUp</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>FFTaxi</name>
+        <value>0.995</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxLanding</name>
+        <!-- 2.49 based on V_landing=40 m/s, W_ZF=10200, S=41 -->
+        <value>2.2</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxTakeOff</name>
+        <!-- 2.27 based on V_takeoff=50m/s W_TO=10200-->
+        <value>2.0</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxClean</name>
+        <value>1.2</value>
+      </parameter>
+    </performance>
+    <configuration>
+      <parameter>
+        <name>WingAspectRatio</name>
+        <value>6.5</value>
+      </parameter>
+      <parameter>
+        <name>WingLocation</name>
+        <value>Low</value>
+      </parameter>
+      <parameter>
+        <name>TailType</name>
+        <value>Cruciform</value>
+      </parameter>
+      <parameter>
+        <name>RootAirfoil</name>
+        <value>boeing-b</value>
+      </parameter>
+      <parameter>
+        <name>KinkAirfoil</name>
+        <value>boeing-b</value>
+      </parameter>
+      <parameter>
+        <name>TipAirfoil</name>
+        <value>boeing-c</value>
+      </parameter>
+      <parameter>
+        <name>SupercriticalAirfoil</name>
+        <value>1.0</value>
+      </parameter>
+      <parameter>
+        <name>HasKink</name>
+        <value>False</value>
+      </parameter>
+      <parameter>
+        <name>Freight</name>
+        <value>True</value>
+      </parameter>
+      <parameter>
+        <name>FuselageTank</name>
+        <value>true</value>
+      </parameter>
+	  <parameter>
+		<name>CompositeStructures</name>
+		<!-- Fuselage,Wing,Empennage-->
+		<value mapType="vector">0;0;0</value>
+	  </parameter>
+    </configuration>
+    <parts mainPart="Fuselage">
+      <fuselage name="Fuselage" type="Conventional">
+        <paxDivision mapType="vector">1</paxDivision>
+        <cabins>
+          <cabin name="Cabin1">
+            <class>
+              <name>EC</name>
+              <seatingArr mapType="vector">1;1</seatingArr>
+              <!-- Dimensions: Seat width, arm rest width, seat pitch, seatbackspace, legspace (last 2 unused) -->
+              <seatingDim mapType="vector">0.54;0.06;0.86;0.25;0.3</seatingDim>
+            </class>
+            <classDistribution mapType="vector">0;0;0;1</classDistribution>
+            <!-- FC;BC;ECP;EC -->
+          </cabin>
+        </cabins>
+      </fuselage>
+      <wing name="Main Wing" type="MainWing">
+            </wing>
+      <wing name="Horizontal Stabiliser" type="HorizontalTail">
+            </wing>
+      <wing name="Vertical Stabiliser" type="VerticalTail">
+            </wing>
+      <engine name="Engine-1" type="TurboFan">
+        <!-- Based on ATF-3 -->
+        <location>Fuselage</location>
+        <bypassRatio>2.8</bypassRatio>
+      </engine>
+      <engine name="Engine-2" type="TurboFan">
+        <location>Fuselage</location>
+        <bypassRatio>2.8</bypassRatio>
+      </engine>
+    </parts>
+  </aircraft>
+  <runList>DesignConvergence,ReportWriter,PlotTool</runList>
+  <settings source="settings_Falcon20.xml">
+    </settings>
+  <moduleInputs>
+    <input module="PlotTool">
+      <plotModules>Geometry,DesignConvergence</plotModules>
+    </input>
+    <input module="GeometryEstimation">
+	  <VTSweep>60</VTSweep>
+      <WingTaper>0.336</WingTaper> <!-- Roux -->
+	  <WingTcRatios mapType="vector">0.105;0.08</WingTcRatios> <!-- Janes -->
+    </input>
+	<!-- <input module="EngineModel"> <SFC>0.806</SFC>   </input> -->
+	<!-- <input module="HorizontalStabilityEstimation">      <MainWingXPosition>0.38</MainWingXPosition>    </input> -->
+  </moduleInputs>
+</initiator>

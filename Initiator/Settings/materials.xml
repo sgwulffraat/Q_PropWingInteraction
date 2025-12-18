@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<materials>
+	<material tag="al7075t6">
+		<name>Aluminium 7075-T6</name>
+		<density>2800</density>
+		<poissonRatio>0.33</poissonRatio>
+		<youngModulus>72.5e9</youngModulus>
+		<tensileYieldStrength>503e6</tensileYieldStrength>
+		<tensileUltimateStrength>572e6</tensileUltimateStrength>
+		<compressiveYieldStrength>505e6</compressiveYieldStrength>
+		<shearModulus>26.9e9</shearModulus>
+		<shearStrength>331e6</shearStrength>
+        <fatigueCycles mapType="vector">1e4;5e4;1e5;1e6;1e7</fatigueCycles>
+        <fatigueStrength mapType="vector">490.3e6;324.9e6;285.7e6;246.5e6;239.0e6</fatigueStrength>
+	</material>
+	<material tag="al2024t3">
+		<name>Aluminium 2024-T3</name>
+		<density>2765</density>
+		<poissonRatio>0.33</poissonRatio>
+		<youngModulus>73.9e9</youngModulus>
+		<tensileYieldStrength>345e6</tensileYieldStrength>
+		<tensileUltimateStrength>483e6</tensileUltimateStrength>
+		<compressiveYieldStrength>345e6</compressiveYieldStrength>
+		<shearModulus>28.7e9</shearModulus>
+		<shearStrength>283e6</shearStrength>
+        <fatigueCycles mapType="vector">1e4;5e4;1e5;1e6;1e7</fatigueCycles>
+        <fatigueStrength mapType="vector">473.2e6;327.6e6;265.5e6;151.0e6;126.3e6</fatigueStrength>
+	</material>
+	<material tag="cfrp">
+		<name>Carbon-fiber-reinforced polymer</name>
+		<density>1609</density>
+		<poissonRatio>0.29</poissonRatio>
+		<youngModulus>137.9e9</youngModulus>
+		<tensileYieldStrength>2068e6</tensileYieldStrength> <!-- 1378e6*.8*.65*.6 Worst envir. (ETW), BVID effect, material scatter -->
+		<compressiveYieldStrength>1723e6</compressiveYieldStrength>
+		<shearModulus>4.82e9</shearModulus>
+		<shearStrength>124e6</shearStrength>
+	</material>
+	<material tag="honeycomb">
+		<name>THPP80FN</name>
+		<density>80</density>
+		<youngModulus>40e6</youngModulus>
+		<compressiveStrength>1.2e6</compressiveStrength>
+		<shearModulus>15e6</shearModulus>
+		<shearStrength>0.5e6</shearStrength>
+		<cellSize>8e-3</cellSize>
+	</material>
+	<material tag="foam">
+		<name>ROHACELL 200 WF</name>
+		<density>205</density>
+		<youngModulus>350e6</youngModulus>
+		<tensileStrength>6.8e6</tensileStrength>
+		<compressiveStrength>9.0e6</compressiveStrength>
+		<shearModulus>150e6</shearModulus>
+		<shearStrength>5.0e6</shearStrength>
+		<cellSize>0</cellSize>
+	</material>
+	<material tag = "kevlar49">
+		<name>Kevlar 49 yarns</name>
+		<density>1440</density>
+		<poissonratio>0.36</poissonratio>
+		<youngModulus>112.4e9</youngModulus>
+		<tensileYieldStrength>3.6e9</tensileYieldStrength>
+	</material>
+	<material tag="ti4">
+		<name>Titanium Grade 4 Annealed</name>
+		<density>1440</density>
+		<poissonratio>0.34</poissonratio>
+		<youngModulus>105e9</youngModulus>
+		<tensileStrength>590e6</tensileStrength>	
+		<tensileUltimateStrength>660e6</tensileUltimateStrength>
+		<shearModulus>39e9</shearModulus>
+		<compressiveYieldStrength>110e9</compressiveYieldStrength>
+	</material>
+</materials>

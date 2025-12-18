@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exits>	
+	<exit>
+		<Type>A</Type>
+		<Width>42</Width>
+		<Height>72</Height>
+		<Pax>110</Pax>
+	</exit>
+    <exit>
+		<Type>B</Type>
+		<Width>32</Width>
+		<Height>72</Height>
+		<Pax>75</Pax>
+	</exit>
+    <exit>
+		<Type>C</Type>
+		<Width>30</Width>
+		<Height>48</Height>
+		<Pax>55</Pax>
+	</exit>
+    <exit>
+		<Type>I</Type>
+		<Width>24</Width>
+		<Height>48</Height>
+		<Pax>45</Pax>
+	</exit>
+    <exit>
+		<Type>II</Type>
+		<Width>20</Width>
+		<Height>44</Height>
+		<Pax>40</Pax>
+	</exit>
+    <exit>
+		<Type>III</Type>
+		<Width>20</Width>
+		<Height>36</Height>
+		<Pax>35</Pax>
+	</exit>
+    <exit>
+		<Type>IV</Type>
+		<Width>19</Width>
+		<Height>26</Height>
+		<Pax>9</Pax>
+	</exit>
+</exits>

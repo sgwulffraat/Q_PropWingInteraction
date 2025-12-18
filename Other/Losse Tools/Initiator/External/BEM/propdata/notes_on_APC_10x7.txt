@@ -1,0 +1,16 @@
+Christian Alba
+source http://m-selig.ae.illinois.edu/props/volume-1/propDB-volume-1.html#APC
+careful it's the one uder APC THIN ELECTRIC
+this prop uses a Clark-Y from hub to 5% radius, and a NACA 4412 outboard.
+It's been tested in "Blade Element Momentum Modeling of Low-Re Small UAS
+Electric Propulsion Systems"
+A correction method by Brandt & Selig was adopted to exclude the effect
+of the nacelle, so it's ok to model it as alone.
+
+To run XRotor you need the flow conditions etc..
+Since only J is given and a range of RPM in the validation files,
+and since in Xrotor RPM are given as output upon giving in J and Velocity,
+I had to adopt an average value of velocity of 10m/s (in accordance to 
+the range of speed given and the rpms with an average value of 5000).
+The keeping this 5000, the local Reynold number has been evaluated in 2
+sections, namely the 0.15 r/R and 0.75 r/R.

@@ -1,0 +1,46 @@
+OVERVIEW OPTIMUM DESIGN
+ 
+Optimization settings
+number of generations: 30
+max. gen. difference:  1
+initial short lay-up1: [45   0  90]
+initial midply1:       NaN
+initial short lay-up2: [45   0  90]
+initial midply2:       NaN
+initial short lay-up3: [45   0  90]
+initial midply3:       NaN
+ 
+General properties
+stringer shape:        C
+joining method:        bonding
+optimum design number: 126
+applied limit loads:   75/-150 kN
+ultimate loads:        112.5/-225 kN
+weight:                1.0282 kg
+length:                0.5 m
+column buckling const: -0.96693
+used design method:    dual
+ 
+Flange properties (lower)
+flange width (lower): 60.8 mm
+lay-up generation:    15
+lay-up (short):       [45   0   0   0   0  90   0   0   0   0  45   0  90   0 ]
+midply:               NaN deg
+thickness:            6.08 mm
+max. constraint value:     2.2204e-15
+ 
+Web properties
+web height:           88.6008 mm
+lay-up generation:    15
+lay-up (short):       [45   0   0   0   0  90   0   0   0   0  45   0  90   0 ]
+midply:               NaN deg
+thickness:            6.08 mm
+max. constraint value:     -0.43807
+ 
+Flange properties (upper)
+flange width (upper): 60.8 mm
+lay-up generation:    15
+lay-up (short):       [45   0   0   0   0  90   0   0   0   0  45   0  90   0 ]
+midply:               NaN deg
+thickness:            6.08 mm
+max. constraint value:     1.9984e-15

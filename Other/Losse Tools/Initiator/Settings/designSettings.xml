@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<settings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="settings.xsd">
+  <setting>
+    <name>PaxMass</name>
+    <!-- Mass per Passenger		-->    <!-- ATR72-600 reference: 95 kg		-->
+    <value>80</value>
+    <!-- [kg]	-->
+  </setting>
+  <setting>
+    <name>LuggageMass</name>
+    <!-- Luggage Mass per Passenger -->
+    <value>20</value>
+    <!-- [kg] -->
+  </setting>
+  <setting>
+    <name>FuelDensity</name>
+    <!-- [kg/m^3] -->
+    <value>810</value>
+  </setting>
+  <setting>
+    <name>FuelHg</name>
+    <!-- H/g; H = Calorific value of fuel [kJ/kg]/g	-->
+    <value>4350</value>
+  </setting>
+  <setting>
+    <name>MaxLoadFactor</name>
+    <value>2.5</value>
+  </setting>
+  <setting>
+    <name>MinLoadFactor</name>
+    <value>-1.5</value>
+  </setting>
+  <setting>
+    <name>SafetyFactor</name>
+    <value>1.5</value>
+  </setting>
+  <setting>
+    <name>DiveMachFactor</name>
+    <!-- M_dive / M_cruise -->
+    <value>1.2</value>
+  </setting>
+
+  <!-- Flap and slat settings -->
+  <setting>
+    <name>HasFlaps</name>
+    <value>true</value>
+  </setting>
+  <setting>
+    <name>FlapXHinge</name>
+    <value>0.7</value>
+  </setting>
+  <setting>
+    <name>HasSlats</name>
+    <value>true</value>
+  </setting>
+  <setting>
+    <name>HasSpoilers</name>
+    <value>true</value>
+  </setting>
+  <setting>
+    <name>SlatXHinge</name>
+    <value>-0.1</value>
+  </setting>
+  <!-- Fuselage geometry settings -->
+  <setting>
+    <name>FuselageFractions</name>
+    <!-- [Nose,Cabin,Freight,Tail] -->
+    <value mapType="vector">0;0.11;0.85;1</value>
+    <!-- Fractions which separate sections -->
+  </setting>
+  <setting>
+    <name>DefaultHeightMargin</name>
+    <!-- Margin between cabin floor and cargo, in meters -->
+    <value>0.3</value>
+  </setting>
+  <setting>
+    <name>DefaultFreightFraction</name>
+    <!-- Fraction of fuselage that is used as freighter bay -->
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>DefaultContainerCutOff</name>
+    <!-- Fraction of fuselage to end of cabin -->
+    <value>0.65</value>
+  </setting>
+  <setting>
+    <name>DefaultRelativeFloorZPosition</name>
+    <!-- From fuselage origin, fraction of diameter -->
+    <value>-0.08</value>
+  </setting>
+  <setting>
+    <name>DefaultNoseShapeFactor</name>
+    <!-- Fraction of fuselage diameter for nose shaping -->
+    <value>0.15</value>
+  </setting>
+  <setting>
+    <name>DefaultTailShapeFactor</name>
+    <!-- Fraction of fuselage diameter for tail shaping -->
+    <value>0.2</value>
+  </setting>
+  <setting>
+    <name>DefaultAftRatioHeight</name>
+    <!-- Fraction of diameter for width of tail tip -->
+    <value>0.14</value>
+  </setting>
+  <setting>
+    <name>DefaultAftRatioWidth</name>
+    <value>0.14</value>
+  </setting>
+  <setting>
+    <name>NoseBluntness</name>
+    <!-- Scaling of nose (0:point, 1: blunt)-->
+    <value>0.4</value>
+  </setting>
+  <setting>
+    <name>BoatTailAngle</name>
+    <!-- Top view angle of fuselage tail (degrees)-->
+    <value>30</value>
+  </setting>
+  <setting>
+    <name>FloorOffset</name>
+    <!-- Offset of floors, upwards (meters)-->
+    <value mapType="vector">0;0</value>
+  </setting>
+  <setting>
+    <name>NoseDroop</name>
+    <!-- Factor times diameter of fuselage @ start cabin, downwards-->
+    <value>0.15</value>
+  </setting>
+  <setting>
+    <name>UpSweep</name>
+    <!-- Factor times diameter of fuselage @ end cabin, upwards-->
+    <value>0.3</value>
+  </setting>
+  <!-- Wing geometry parameters -->
+  <setting>
+    <name>SparPositions</name>
+    <value mapType="vector">0.10;0.65</value>
+  </setting>
+  <setting>
+    <name>MainWingKinkLocation</name>
+    <value>0.377</value>
+  </setting>
+  <setting>
+    <name>WingFuelTankSpanPosition</name>
+    <value mapType="vector">0.0;0.8</value>
+  </setting>
+  <setting>
+    <name>UseAuxiliarySparForFuelTank</name>
+    <value>true</value>
+  </setting>
+  <setting>
+    <name>MinDistanceSpars</name>
+    <!-- Chord fraction -->
+    <value>0.05</value>
+  </setting>
+  <setting>
+    <name>MinAngleSpars</name>
+    <!-- Angle [deg] -->
+    <value>8</value>
+  </setting>
+  <setting>
+    <name>DesignToDivergenceMachIncrease</name>
+    <!-- Mdes + deltaM = Mdd -->
+    <value>0.015</value>
+  </setting>
+  <!-- Horizontal tail geometry parameters -->
+  <setting>
+    <name>HorizontalTailVolumeCoefficient</name>
+    <value>1.0</value>
+  </setting>
+  <setting>
+    <name>HorizontalTailAspectRatio</name>
+    <value>5.0</value>
+  </setting>
+  <setting>
+    <name>HorizontalTailTaper</name>
+    <value>0.328</value>
+  </setting>
+  <setting>
+    <name>HTailFuelTank</name>
+    <value>False</value>
+  </setting>
+  <setting>
+    <name>HTailFuelTankSpanPosition</name>
+    <value mapType="vector">0.0;0.8</value>
+  </setting>
+  <setting>
+    <name>TailControl</name>
+    <value>Adjustable</value>
+  </setting>
+  <!-- Vertical tail geometry parameters -->
+  <setting>
+    <name>VerticalTailVolumeCoefficient</name>
+    <value>0.11</value>
+  </setting>
+  <setting>
+    <name>VerticalTailAspectRatio</name>
+    <value>1.9</value>
+  </setting>
+  <setting>
+    <name>VerticalTailTaper</name>
+    <value>0.35</value>
+  </setting>
+  <setting>
+    <name>VTailFuelTank</name>
+    <value>False</value>
+  </setting>
+  <setting>
+    <name>VerticalTTailAspectRatio</name>
+    <value>1.0</value>
+  </setting>
+  <setting>
+    <name>VerticalTTailTaper</name>
+    <value>0.7</value>
+  </setting>
+  <setting>
+    <name>VTYPosition</name>
+    <!-- Only used for multiple tails -->
+    <value>0.3</value>
+  </setting>
+  <setting>
+    <name>VTailAngle</name>
+    <value>60</value>
+  </setting>
+  <setting>
+    <name>VTZPosition</name>
+    <!-- Percentage of fuselage diameter -->
+    <value>0.55</value>
+  </setting>
+
+  <!-- Canard geometry parameters -->
+  <setting>
+    <name>CanardVolumeCoefficient</name>
+    <value>1.0</value>
+  </setting>
+  <setting>
+    <name>CanardAspectRatio</name>
+    <value>5</value>
+  </setting>
+  <setting>
+    <name>CanardTaper</name>
+    <value>0.45</value>
+  </setting>
+  <setting>
+    <name>CanardAngle</name>
+    <value>2</value>
+  </setting>
+  <setting>
+    <!-- Canard max lift coefficient -->
+    <name>CLcmax</name>
+    <value>1.0</value>
+  </setting>
+  <setting>
+    <name>CanardCanardXPosition</name>
+    <!-- MainPart fraction -->
+    <value>0.15</value>
+  </setting>
+  <setting>
+    <name>CanardCanardZPosition</name>
+    <!-- MainPart fraction -->
+    <value>0.75</value>
+  </setting>
+
+  <!-- Three surface aircraft configuration settings -->
+  <setting>
+    <name>TSAMainWingXPosition</name>
+    <!-- MainPart fraction -->
+    <value>0.55</value>
+  </setting>
+  <setting>
+    <name>TSACanardXPosition</name>
+    <!-- MainPart fraction -->
+    <value>0.1</value>
+  </setting>
+  <setting>
+    <name>TSACanardZPosition</name>
+    <!-- MainPart fraction -->
+    <value>0.75</value>
+  </setting>
+  <!-- Winglet geometry parameters -->
+  <setting>
+    <name>WingletAspectRatio</name>
+    <value>2.0</value>
+  </setting>
+  <setting>
+    <name>WingletTaper</name>
+    <value>0.3</value>
+  </setting>
+  <setting>
+    <name>WingletAngle</name>
+    <value>70</value>
+  </setting>
+  <setting>
+    <name>WingletToeInAngle</name>
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>WingletTwist</name>
+    <value>0</value>
+  </setting>
+  <!-- Default sections -->
+  <setting>
+    <name>NacelleSection</name>
+    <value>PARSEC1</value>
+  </setting>
+  <setting>
+    <name>TurboFanNacelleThicknessFraction</name>
+    <value>0.12</value>
+  </setting>
+  <setting>
+    <name>TurboPropSection</name>
+    <value>N0012</value>
+  </setting>
+  <setting>
+    <name>DefaultFanAirfoil</name>
+    <value>N0012</value>
+  </setting>
+  <setting>
+    <name>DefaultAirfoil</name>
+    <value>N64A010</value>
+  </setting>
+  <setting>
+    <name>PylonEstimationAirfoil</name>
+    <value>N0012</value>
+  </setting>
+  <setting>
+    <name>MainWingXPosition</name>
+    <!-- MainPart fraction -->
+    <value>0.3162</value>
+  </setting>
+  <setting>
+    <name>WingIncidence</name>    <!-- Main wing incidence angle-->
+    <value>3.7</value>
+  </setting>
+  <setting>
+    <name>LowWingPosition</name>
+    <!-- MainPart fraction -->
+    <value>-0.6</value>
+  </setting>
+  <setting>
+    <name>MiddleWingPosition</name>
+    <!-- MainPart fraction -->
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>HighWingPosition</name>
+    <!-- MainPart fraction -->
+    <value>0.9</value>
+  </setting>
+  <setting>
+    <name>VTTrailingEdgeOffset</name>
+    <!-- MainPart fraction -->
+    <value>0.03</value>
+  </setting>
+  <setting>
+    <name>HTTrailingEdgeOffset</name>
+    <!-- MainPart fraction -->
+    <value>0.025</value>
+  </setting>
+  <setting>
+    <name>HTailVTailFraction</name>
+    <!-- MainPart fraction -->
+    <value>0.5</value>
+    <!-- height of cruciform horizontal tail -->
+  </setting>
+
+  <!-- Propeller settings -->
+  <setting>
+    <name>MaxPropTipMach</name>
+    <value>0.9156</value>
+  </setting>
+  <setting>
+    <name>SpinnerFanRatio</name>
+    <value>0.15</value>
+  </setting>
+  <setting>
+    <name>WingClearance</name>
+    <value>0.00</value>
+    <!-- propeller/nacelle Z offset from wing [m] -->
+  </setting>
+
+</settings>

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<initiator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="initiator.xsd">
+  <aircraft>
+    <name>Airbus A320-200</name>
+    <description>Test aircraft for the initiator</description>
+    <missions default="Default Mission">
+      <mission name="Default Mission">
+        <requirement>
+          <name>Pax</name>
+          <value>400</value>
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <value>42000</value>
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.78</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>11280</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <value>5900</value>
+        </requirement>
+        <requirement>
+          <name>TakeOffDistance</name>
+          <value>1960</value>
+        </requirement>
+        <requirement>
+          <name>LandingDistance</name>
+          <value>1491</value>
+        </requirement>
+        <requirement>
+          <name>NumberOfFlights</name>
+          <value>100000</value>
+        </requirement>
+        <requirement>
+          <name>AirworthinessRegulations</name>
+          <value>FAR-25</value>
+        </requirement>
+		<requirement>
+		  <name>TimeToClimb</name>					<!-- Time to climb to a specified altitude -->
+		  <value mapType="vector">10;4000</value>	<!-- Time [minutes] ; Altitude [meter]     -->
+		</requirement>
+		<requirement>
+          <name>MaxLoadFactor</name>					<!-- Steady turn @ specified load factor -->
+          <value mapType="vector">1.25;125;5000;0.75</value> <!-- Load factor [-], Speed [m/s], Altitude [m], Mass [fraction MTOM] (optional) -->	
+        </requirement>
+		<requirement>
+		  <name>RateOfClimb</name>					<!-- Rate of climb at specified altitude -->
+		  <value mapType="vector">5;5000</value>	<!-- Rate of Climb [m/s], altitude [m] -->
+		</requirement>
+      </mission>
+      <mission name="Alternative Mission">
+        <requirement>
+          <name>Pax</name>
+          <value>400</value>
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <value>42000</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <value>4700</value>
+        </requirement>
+      </mission>
+    </missions>
+    <performance>
+      <parameter>
+        <name>LDmax</name>
+        <value>18</value>
+      </parameter>
+      <parameter>
+        <name>SFC</name>
+        <value>0.6</value>
+      </parameter>
+      <parameter>
+        <name>FFStartUp</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>FFTaxi</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxLanding</name>
+        <value>2.8</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxTakeOff</name>
+        <value>2</value>
+      </parameter>
+	  <parameter>
+        <name>CLmaxClean</name>
+        <value>1.4</value>
+      </parameter>
+    </performance>
+    <configuration>
+      <parameter>
+        <name>WingAspectRatio</name>
+        <value>9.5</value>
+      </parameter>
+      <parameter>
+        <name>WingLocation</name>
+        <value>Low</value>
+      </parameter>
+      <parameter>
+        <name>TailType</name>
+        <value>Standard</value>
+      </parameter>
+    </configuration>
+    <parts mainPart="Fuselage">
+      <fuselage name="Fuselage" type="Conventional">
+            </fuselage>
+      <wing name="Main Wing" type="MainWing">
+            </wing>
+      <wing name="Horizontal Stabiliser" type="HorizontalTail">
+            </wing>
+      <wing name="Vertical Stabiliser" type="VerticalTail">
+            </wing>
+      <engine name="CFM56-1" type="TurboFan">
+        <location>Main Wing</location>
+		<bypassRatio>5.7</bypassRatio>
+      </engine>
+      <engine name="CFM56-2" type="TurboFan">
+        <location>Main Wing</location>
+		<bypassRatio>5.7</bypassRatio>
+      </engine>
+    </parts>
+  </aircraft>
+  <moduleInputs>
+    <input module="CLmaxEmpirical">
+      <ApproachSpeed>70</ApproachSpeed>
+      <TakeOffSpeed>80</TakeOffSpeed>
+      <ApproachAltitude>50</ApproachAltitude>
+    </input>
+    <input module="HighLiftDevicesArea">
+      <ConfigurationHLD>Combined</ConfigurationHLD>
+      <SpanwiseEndTEflaps>0.73</SpanwiseEndTEflaps>
+      <SpanwiseEndLEflaps>0.96</SpanwiseEndLEflaps>
+      <CLmaxSafetyMargin>0.1</CLmaxSafetyMargin>
+    </input>
+    <input module="PlotTool">
+      <plotModules>Geometry</plotModules>
+    </input>
+  </moduleInputs>
+  <runList>CabinDesign,PlotTool</runList>
+  <settings source="settings.xml">
+    </settings>
+</initiator>

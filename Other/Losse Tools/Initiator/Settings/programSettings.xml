@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<settings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="settings.xsd">
+  <setting>
+    <!-- Show messages on Command Line -->
+    <name>ShowMessages</name>
+    <value>true</value>
+  </setting>
+  <setting>
+    <!-- LaTeX location (ReportWriter) -->
+    <name>LaTeXExecutable</name>
+    <value>C:\Program Files\MiKTeX 2.9\miktex\bin\x64\latex.exe</value>
+  </setting>
+  <setting>
+    <name>DVIPDFExecutable</name>
+    <value>C:\Program Files\MiKTeX 2.9\miktex\bin\x64\dvipdfm.exe</value>
+  </setting>
+  <setting>
+    <!-- Write reference data to input-file -->
+    <name>WriteReferenceData</name>
+    <value>false</value>
+  </setting>
+  <!-- Database settings -->
+  <setting>
+    <name>UseArtificialDB</name>
+    <!-- Option to use artificial empirical database -->
+    <value>false</value>
+    <!-- true/false -->
+  </setting>
+  <setting>
+    <!-- Bizjet identification settings -->
+    <name>PaxBoundary</name>
+    <value>20</value>
+  </setting>
+  <setting>
+    <name>uGridScaling</name>
+    <value>2</value>
+  </setting>
+  <setting>
+    <name>vGridScaling</name>
+    <value>2</value>
+  </setting>
+  <setting>
+    <name>AirfoilPoints</name>
+    <value>121</value>    <!-- Keep below 150 for AVL -->
+  </setting>
+  <setting>
+    <name>AirfoilDir</name>
+    <value>AirfoilDB</value>
+  </setting>
+</settings>

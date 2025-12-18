@@ -1,0 +1,55 @@
+A list of the figure handles being used within the Initiator so far.
+Found by searching for 'figure(' over the entire code with Notepad++.
+
+Unallocated:
+
+PerformanceEstimation (to be removed all together?)
+PropBEM.m in PropellerModel
+External/BEM/BEM.m
+External/HLD_area
+External/Tornado
+Optimiser
+Reportwriter
+
+Allocated:
+
+1: Design Convergence
+2: Wing Thrust Loading design point
+
+10: Class 1 payload-range diagram
+11: Class 2 payload-range diagram
+15: Class 2 Weight Estimation pie-chart
+
+21: Drag Module polar
+22: Empirical Drag Estimation drag polar
+23: Parasite Drag Estimation drag polar
+24: Parasite Drag Estimation Xfoil results
+25: Drag breakdown pie chart
+
+28: Performance Estimation Vn diagram
+
+31: Wing root refinement results
+32: Wing root pressure coefficient distribution
+35: Directional Stability Estimation optimization iterations
+
+41-49: Mission Analysis plots of each mission
+
+51: Inertia Estimation bar chart
+55: Class 2 weight distribution
+
+61: High-Lift Device planform
+
+70: Fuselage Configurator results
+71: Cabin layout
+75: Inside-Out optimization constraints
+78-79: Fuselage generate methods
+
+80-82: Class 2 Center of Gravity shift plots
+83: Horizontal Stability Estimation scissor plot
+
+90-99 reserved for HSE of non-conventional
+91: Prandtl plane stability
+
+102-107: Fuselage Weight Estimation plots
+
+120-129: Position Landing Gear plots

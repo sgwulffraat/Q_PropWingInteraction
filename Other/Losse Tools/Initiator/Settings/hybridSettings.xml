@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<settings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="settings.xsd">
+  <setting>
+    <name>HybridSystems</name>    <!-- reduce the systems mass because they can be taken over by the hybrid system -->
+    <value>false</value>
+  </setting>
+  <setting>
+    <name>MaxLandingMassRatio</name>
+    <value>1.0</value>
+  </setting>
+  <setting>
+    <name>BatteryMinimumStateOfCharge</name>
+    <value>0.2</value>
+  </setting>
+  <setting>
+    <name>BatteryEnergyDensity</name>
+    <value>350</value><!--Wh/kg -->
+  </setting>
+  <setting>
+    <name>BatteryPowerDensity</name>
+    <value>1400</value><!--W/kg -->
+  </setting>
+  <setting>
+    <name>ElectroMotorPowerDensity</name>
+    <value>3700</value><!--W/kg; includes 30%mass penalty for cooling and PMAD; calculated by 1/((1/spem)+(1/spgen)) for values in paper reynard 2019; so includes inverter or rectifier--> 
+  </setting>
+  <setting>
+    <name>CruiseSettings</name>
+    <!-- [etap primary,etap secondary,thrust vectoring angle] -->
+    <value mapType="vector">0.8;0.8;0</value>
+    <!-- settings for hybrid class 1 sizing per mission segment -->
+  </setting>  
+   <setting>
+    <name>LandingSettings</name>
+    <!-- [etap primary,etap secondary,thrust vectoring angle] -->
+    <value mapType="vector">0.8;0.8;0</value>
+    <!-- settings for hybrid class 1 sizing per mission segment -->
+  </setting>  
+   <setting>
+    <name>TakeoffSettings</name>
+    <!-- [etap primary,etap secondary,thrust vectoring angle] -->
+    <value mapType="vector">0.7;0.7;0</value>
+    <!-- settings for hybrid class 1 sizing per mission segment -->
+  </setting>  
+   <setting>
+    <name>BalkedLandingSettings</name>
+    <!-- [etap primary,etap secondary,thrust vectoring angle] -->
+    <value mapType="vector">0.8;0.8;0</value>
+    <!-- settings for hybrid class 1 sizing per mission segment -->
+  </setting>
+ <setting>
+    <name>OEICeilingSettings</name>
+    <!-- [etap primary,etap secondary,thrust vectoring angle] -->
+    <value mapType="vector">0.8;0.8;0</value>
+    <!-- settings for hybrid class 1 sizing per mission segment -->
+  </setting>
+   <setting>
+    <name>OEISecondSegmentSettings</name>
+    <!-- [etap primary,etap secondary,thrust vectoring angle] -->
+    <value mapType="vector">0.8;0.8;0</value>
+    <!-- settings for hybrid class 1 sizing per mission segment -->
+  </setting> 
+ <setting>
+    <name>AEOCeilingSettings</name>
+    <!-- [etap primary,etap secondary,thrust vectoring angle] -->
+    <value mapType="vector">0.8;0.8;0</value>
+    <!-- settings for hybrid class 1 sizing per mission segment -->
+  </setting>    
+  <setting>
+    <name>ROC_AEOSettings</name>
+    <!-- [etap primary,etap secondary,thrust vectoring angle] -->
+    <value mapType="vector">0.8;0.8;0</value>
+    <!-- settings for hybrid class 1 sizing per mission segment -->
+  </setting> 
+  <setting>
+    <name>ROC_OEISettings</name>
+    <!-- [etap primary,etap secondary,thrust vectoring angle] -->
+    <value mapType="vector">0.8;0.8;0</value>
+    <!-- settings for hybrid class 1 sizing per mission segment -->
+  </setting> 
+   <setting>
+    <name>ClimbSettings</name>
+    <!-- [etap primary,etap secondary,thrust vectoring angle] -->
+    <value mapType="vector">0.7;0.7;0</value>
+    <!-- settings for hybrid class 1 sizing per mission segment -->
+  </setting>  
+   <setting>
+    <name>EnRoute_OEI_Gradient_Settings</name>
+    <!-- [etap primary,etap secondary,thrust vectoring angle] -->
+    <value mapType="vector">0.8;0.8;0</value>
+    <!-- settings for hybrid class 1 sizing per mission segment -->
+  </setting>  
+   <setting>
+    <name>Transition_OEI_Gradient_Settings</name>
+    <!-- [etap primary,etap secondary,thrust vectoring angle] -->
+    <value mapType="vector">0.7;0.7;0</value>
+    <!-- settings for hybrid class 1 sizing per mission segment -->
+  </setting>  
+   <setting>
+    <name>Initial_OEI_Gradient_Settings</name>
+    <!-- [etap primary,etap secondary,thrust vectoring angle] -->
+    <value mapType="vector">0.7;0.7;0</value>
+    <!-- settings for hybrid class 1 sizing per mission segment -->
+  </setting>    
+  <!-- % Energy fractions (analogous to fuel fractions): amount of energy required
+% for short mission phases, as a fraction of total on board energy. Landing
+% + Taxi in assumed after diversion. Energy consumed during the missed
+% approach between descent and diversion-climb is not considered. -->
+  <setting>
+    <name>EnergyFractionTaxiOut</name>
+    <value>0.01</value>
+  </setting>
+  <setting>
+    <name>EnergyFractionTakeOff</name>
+    <value>0.02</value>
+  </setting>
+  <setting>
+    <name>EnergyFractionLanding</name>
+    <value>0.015</value>
+  </setting>  
+  <setting>
+    <name>EnergyFractionTaxiIn</name>
+    <value>0.01</value>
+  </setting>
+  <setting>
+    <name>ElectricTaxi</name>
+    <value>0</value>
+  </setting> 
+  <setting>
+    <name>MissionDiversionMach</name>
+    <value>0.65</value>
+  </setting>
+    <setting>
+    <name>PlotWSWP</name>
+    <value>1</value>
+  </setting>
+    <setting>
+    <name>PlotMA</name>
+    <value>0</value>
+  </setting>
+    <setting>
+    <name>PlotPowertrain</name>
+    <value>0</value>
+  </setting>
+    <setting>
+    <name>PlotPolar</name>
+    <value>0</value>
+  </setting>
+    <setting>
+    <name>PlotLanding</name>
+    <value>0</value>
+  </setting>
+    <setting>
+    <name>PlotPowerControl</name>
+    <value>0</value>
+  </setting>
+    <setting>
+    <name>ComputeEtaGt</name>
+    <value>0</value>
+  </setting>
+    <setting>
+    <name>ComputeEtap</name>
+    <value>1</value>
+  </setting>
+    <setting>
+    <name>UseMAControls</name>
+    <value>0</value>
+  </setting>
+</settings>

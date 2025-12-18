@@ -1,0 +1,207 @@
+<CostData>
+    <UserSettings>
+        <Plots>0</Plots>
+        <PlotFormat>pdf</PlotFormat>
+        <PlotColor>0.1176 0.627 1</PlotColor>
+        <Sensitivity>0</Sensitivity>
+        <QuantityProduce>1000</QuantityProduce>
+        <SensitivityBoundPerc>0.25</SensitivityBoundPerc>
+        <SensitivityStepPerc>0.05</SensitivityStepPerc>
+        <DiscountRate>0.07</DiscountRate>
+        <EarningsRate>0.10</EarningsRate>
+        <InterestRate>0.05</InterestRate>
+        <ProductionRate>120</ProductionRate>
+        <FiscalYear>2015</FiscalYear> <!-- review! -->
+        <ListPriceDataYear>2014</ListPriceDataYear> <!-- review! -->
+    </UserSettings>
+    <RegressionSettings>
+        <AgeBound1>1980</AgeBound1>
+        <AgeBound2>1990</AgeBound2>
+        <AircraftAgeClass>3</AircraftAgeClass>
+        <AcceptableR2>0.8</AcceptableR2>
+        <AcceptablePvalue>0.05</AcceptablePvalue>
+        <ParWing>1 2 7:9 34 38:47</ParWing>
+        <ParHT>1 2 54:59</ParHT>
+        <ParVT>1 2 48:53 60</ParVT>
+        <ParFuselage>1 2 35:37</ParFuselage>
+        <ParEngine>1 2 21:26</ParEngine>
+        <ParGear>1 2 32 33</ParGear>
+        <ParOther>1 2 3:6 10:20 27:31</ParOther>
+        <EngineParTST>3</EngineParTST>
+    </RegressionSettings>
+    <ACdesign>
+        <TypeThrustRev>1</TypeThrustRev>
+        <AutoThrottle>1</AutoThrottle>
+        <NoPropellers>0</NoPropellers>
+    </ACdesign>
+    <Manufacturer>
+        <EngineeringRate>164</EngineeringRate>
+        <SalYearEngineering>2012</SalYearEngineering>
+        <ManufacturingRate>143</ManufacturingRate>
+        <SalYearManufacturing>2014</SalYearManufacturing>
+        <ToolingRate>144</ToolingRate>
+        <SalYearTooling>2014</SalYearTooling>
+        <Nrdte>5</Nrdte>
+        <ProgramComplexity>1.5</ProgramComplexity>
+        <CADFactor>0.8</CADFactor>
+        <TypeMaterial>2</TypeMaterial>
+        <StealthFactor>1</StealthFactor>
+        <FacilityFactor>0.1</FacilityFactor>
+        <ProfitFactorRDTE>0.1</ProfitFactorRDTE>
+        <ProfitFactorMan>0.1</ProfitFactorMan>
+        <FinanceFactorRDTE>0.1</FinanceFactorRDTE>
+        <CEF_beltramo>1.5</CEF_beltramo>
+        <Nstatictest>2</Nstatictest>
+        <ProdRateRDTE>0.33</ProdRateRDTE>
+        <PricePropeller>0</PricePropeller>
+    </Manufacturer>
+    <NonCommunality>
+        <Conventional>
+            <Fuselage>1</Fuselage>
+            <Wing>1</Wing>
+            <Systems>1</Systems>
+            <Empennage>1</Empennage>
+            <Engines>1</Engines>
+            <Canard>0</Canard>
+        </Conventional>
+        <BWB>
+            <Fuselage>1.3</Fuselage>
+            <Wing>1.5</Wing>
+            <Systems>1</Systems>
+            <Empennage>0.5</Empennage>
+            <Engines>1</Engines>
+            <Canard>0</Canard>
+        </BWB>
+        <PP>
+            <Fuselage>1</Fuselage>
+            <Wing>1.3</Wing>
+            <Systems>1</Systems>
+            <Empennage>1.1</Empennage>
+            <Engines>1</Engines>
+            <Canard>0</Canard>
+        </PP>
+        <TSA>
+            <Fuselage>1</Fuselage>
+            <Wing>1.05</Wing>
+            <Systems>1</Systems>
+            <Empennage>1</Empennage>
+            <Engines>1</Engines>
+            <Canard>1.05</Canard>
+        </TSA>
+        <Canard>
+            <Fuselage>1</Fuselage>
+            <Wing>1.05</Wing>
+            <Systems>1</Systems>
+            <Empennage>0.8</Empennage>
+            <Engines>1</Engines>
+            <Canard>1.05</Canard>
+        </Canard>
+    </NonCommunality>
+    <PercNCF>
+        <Conventional>
+            <Fuselage>37</Fuselage>
+            <Wing>20</Wing>
+            <Systems>26</Systems>
+            <Empennage>9</Empennage>
+            <Engines>8</Engines>
+            <Canard>0</Canard>
+        </Conventional>
+        <BWB>
+            <Fuselage>41</Fuselage>
+            <Wing>24</Wing>
+            <Systems>26</Systems>
+            <Empennage>1</Empennage>
+            <Engines>8</Engines>
+            <Canard>0</Canard>
+        </BWB>
+        <PP>
+            <Fuselage>35</Fuselage>
+            <Wing>22</Wing>
+            <Systems>26</Systems>
+            <Empennage>9</Empennage>
+            <Engines>8</Engines>
+            <Canard>0</Canard>
+        </PP>
+        <TSA>
+            <Fuselage>37</Fuselage>
+            <Wing>20</Wing>
+            <Systems>26</Systems>
+            <Empennage>8</Empennage>
+            <Engines>8</Engines>
+            <Canard>1</Canard>
+        </TSA>
+        <Canard>
+            <Fuselage>37</Fuselage>
+            <Wing>20</Wing>
+            <Systems>26</Systems>
+            <Empennage>7</Empennage>
+            <Engines>8</Engines>
+            <Canard>2</Canard>
+        </Canard>
+    </PercNCF>
+    <Operator>
+        <YearsInService>20</YearsInService> <!-- check -->
+        <InternationalFlight>1</InternationalFlight> <!-- check -->
+        <AltitudeHoldingFT>5000</AltitudeHoldingFT> <!-- check -->
+        <DailyUtilizationBLHRS>12</DailyUtilizationBLHRS>
+        <AcAcquired>1</AcAcquired> <!-- check -->
+        <FactorSalaryVacationEtc>0.26</FactorSalaryVacationEtc>
+        <SalaryCaptain>124000</SalaryCaptain> <!-- check -->
+        <SalaryCopilot>90000</SalaryCopilot> <!-- check -->
+        <SalaryFlightEngineer>85000</SalaryFlightEngineer>  <!-- check -->
+        <AnnualCrewHours>800</AnnualCrewHours>
+        <TravelExpenseFactor>9</TravelExpenseFactor>
+        <FuelPrice>1.5</FuelPrice> <!-- check -->
+        <OilPrice>18</OilPrice>
+        <FuelDensity>6.71</FuelDensity> <!-- check -->
+        <OilDensity>7.5</OilDensity>
+        <AnnualInsuranceRate>0.025</AnnualInsuranceRate>
+        <MaintHrsPerFlHr>5</MaintHrsPerFlHr>
+        <MaintLabRate>9</MaintLabRate>
+        <EngOverhaulHours>4000</EngOverhaulHours>
+        <FoverheadMaintLab>1.2</FoverheadMaintLab>
+        <FoverheadMaintMat>0.55</FoverheadMaintMat>
+        <FapSpares>0.05</FapSpares>
+        <FengSpares>0.05</FengSpares>
+        <DCFperiod>20</DCFperiod>
+        <ESPPF>1.3</ESPPF>
+        <DeprPeriodAc>17</DeprPeriodAc>
+        <DeprPeriodAf>13</DeprPeriodAf>
+        <DeprPeriodEng>9</DeprPeriodEng>
+        <DeprPeriodProp>8</DeprPeriodProp>
+        <DeprPeriodAv>8</DeprPeriodAv>
+        <DeprPeriodApSpares>13</DeprPeriodApSpares>
+        <DeprPeriodEngSpares>9</DeprPeriodEngSpares>
+        <ResidualValuePercAf>20</ResidualValuePercAf>
+        <ResidualValuePercEng>20</ResidualValuePercEng>
+        <ResidualValuePercProp>20</ResidualValuePercProp>
+        <ResidualValuePercAv>5</ResidualValuePercAv>
+        <ResidualValuePercApSpares>20</ResidualValuePercApSpares>
+        <ResidualValuePercEngSpares>20</ResidualValuePercEngSpares>
+        <NavigationFee>500</NavigationFee>
+        <FinanceFactor>0.05</FinanceFactor>
+        <PaxPerCabAtt>40</PaxPerCabAtt> <!-- review! -->
+        <RevInflationRate>0.05</RevInflationRate>
+        <PaxLoadFactor>1.0</PaxLoadFactor>
+        <FactorFirstClassPax>0.1635</FactorFirstClassPax> <!-- review! -->
+        <FactorEconomyClassPax>0.8365</FactorEconomyClassPax> <!-- review! -->
+        <FactorBusinessClassPax>0</FactorBusinessClassPax> <!-- review! -->
+        <YieldFirstClass>0.7</YieldFirstClass> <!-- review! -->
+        <YieldBusinessClass>0.35</YieldBusinessClass> <!-- review! -->
+        <YieldEconomyPremiumClass>0.15</YieldEconomyPremiumClass> <!-- review! -->
+        <YieldEconomyClass>0.1</YieldEconomyClass> <!-- review! -->
+        <YieldCargo>0.28</YieldCargo> <!-- review! -->
+        <FreigthWeight>0</FreigthWeight> <!-- review! -->
+        <InterestRate>0.03</InterestRate>
+        <TaxRate>0.27</TaxRate>
+        <InterestRateROI>0.09</InterestRateROI>
+    </Operator> 
+    <PartsPercLP>
+        <WingPercLP>34</WingPercLP>
+        <HTPercLP>5</HTPercLP>
+        <VTPercLP>5</VTPercLP>
+        <FuselagePercLP>31</FuselagePercLP>
+        <EnginePercLP>21</EnginePercLP>
+        <GearPercLP>4</GearPercLP>
+    </PartsPercLP>
+</CostData>

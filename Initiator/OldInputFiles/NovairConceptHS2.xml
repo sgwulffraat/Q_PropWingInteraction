@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="utf-8"?>
+<initiator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="initiator.xsd">
+  <aircraft>
+    <name>NovairConceptHS2</name>
+    <description>Empty Initiator file based on Airbus A320-200</description>
+    <missions default="Mission I">
+      <mission name="Mission I">
+        <!-- Roux: 2870 km with 20536 kg -->
+        <requirement>
+          <name>Pax</name>
+          <value>150</value>
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <value>20000</value>
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.78</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>11280</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <value>2037</value>
+        </requirement>
+        <requirement>
+          <name>TakeOffDistance</name>
+          <value>2200</value>
+        </requirement>
+        <requirement>
+          <name>ApproachSpeed</name>
+          <value>70</value>
+          <!-- m/s -->
+        </requirement>
+        <requirement>
+          <name>NumberOfFlights</name>
+          <value>100000</value>
+        </requirement>
+        <requirement>
+          <name>AirworthinessRegulations</name>
+          <value>FAR-25</value>
+        </requirement>
+        <requirement>
+          <name>OEICeiling</name>
+          <value>4572</value>
+        </requirement>
+        <requirement>
+          <name>ClimbStartVel</name>
+          <value>100</value>
+        </requirement>
+        <requirement>
+          <name>ClimbStartGradient</name>
+          <value>0.1</value>
+        </requirement>
+        <requirement>
+          <name>ClimbStartAccel</name>
+          <value>0.1</value>
+        </requirement>
+        <requirement>
+          <name>TimeToClimb</name>
+          <!-- Time to climb to a specified altitude -->
+          <value mapType="vector">35;10000</value>
+          <!-- Time [minutes] ; Altitude [meter]     -->
+        </requirement>
+        <requirement>
+          <name>LoiterTime</name>
+          <value>30</value>
+        </requirement>
+        <requirement>
+          <name>DivRange</name>
+          <value>463</value>
+        </requirement>
+        <requirement>
+          <name>AirportClassification</name>
+          <value>FAA-IV</value>
+        </requirement>
+      </mission>
+      <mission name="Mission II">
+        <requirement>
+          <name>Pax</name>
+          <value>150</value>
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <value>15300</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <value>1482</value>
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.78</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>11280</value>
+        </requirement>
+      </mission>
+    </missions>
+    <performance>
+      <parameter>
+        <name>LDmax</name>
+        <value>18</value>
+      </parameter>
+      <parameter>
+        <name>SFC</name>
+        <value>0.54</value>
+      </parameter>
+      <parameter>
+        <name>FFStartUp</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>FFTaxi</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxLanding</name>
+        <value>2.8</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxTakeOff</name>
+        <value>2.2</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxClean</name>
+        <value>1.6</value>
+      </parameter>
+    </performance>
+    <configuration>
+      <parameter>
+        <name>HybridConfiguration</name>
+        <value>serial</value>
+      </parameter>
+      <parameter>
+        <name>DistributedSpanFrac</name>
+        <value>0.81</value>
+      </parameter>
+      <parameter>
+        <name>DistributedChordFrac</name>
+        <value>-0.4</value>
+        <!-- value should agree with engine location frac later on, inf if no effect -->
+      </parameter>
+      <parameter>
+        <name>EngineUnderWing</name>
+        <value>no</value>
+      </parameter>
+      <parameter>
+        <name>WingAspectRatio</name>
+        <value>9.5</value>
+      </parameter>
+      <parameter>
+        <name>WingLocation</name>
+        <value>Low</value>
+      </parameter>
+      <parameter>
+        <name>HasKink</name>
+        <value>1</value>
+      </parameter>
+      <parameter>
+        <name>TEinboardSweep</name>
+        <value>0</value>
+      </parameter>
+      <parameter>
+        <name>TailType</name>
+        <value>Standard</value>
+      </parameter>
+      <parameter>
+        <name>RootAirfoil</name>
+        <value>b737a</value>
+      </parameter>
+      <parameter>
+        <name>KinkAirfoil</name>
+        <value>b737b</value>
+      </parameter>
+      <parameter>
+        <name>TipAirfoil</name>
+        <value>b737d</value>
+      </parameter>
+      <parameter>
+        <name>SupercriticalAirfoil</name>
+        <value>1.1</value>
+      </parameter>
+      <parameter>
+        <name>Freight</name>
+        <value>false</value>
+      </parameter>
+      <parameter>
+        <name>FuselageTank</name>
+        <value>false</value>
+      </parameter>
+      <parameter>
+        <name>CompositeStructures</name>
+        <!-- Fuselage,Wing,Empennage-->
+        <value mapType="vector">0;0;1</value>
+      </parameter>
+    </configuration>
+    <parts mainPart="Fuselage">
+      <fuselage name="Fuselage" type="Conventional">
+        <paxDivision mapType="vector">1</paxDivision>
+        <!-- should sum to 1 -->
+        <!-- Based on A320 Europe, Lufthansa (SeatGuru) -->
+        <!-- http://www.seatguru.com/airlines/Lufthansa/Lufthansa_Airbus_A320-200_NEK.php -->
+        <!-- Dimensions: Seat width, arm rest width, seat pitch, seatbackspace, legspace (last 2 unused) -->
+        <cabins>
+          <cabin name="Cabin1">
+            <class>
+              <name>FC</name>
+              <seatingArr mapType="vector">2;2</seatingArr>
+              <seatingDim mapType="vector">0.57;0.078;0.914;0.51;0.3</seatingDim>
+            </class>
+            <class>
+              <name>EC</name>
+              <seatingArr mapType="vector">3;3</seatingArr>
+              <seatingDim mapType="vector">0.46;0.048;0.813;0.51;0.3</seatingDim>
+            </class>
+            <classDistribution mapType="vector">0.08;0;0;0.92</classDistribution>
+          </cabin>
+        </cabins>
+      </fuselage>
+      <wing name="Main Wing" type="MainWing">
+        <!--<flapLayout mapType="vector">1;2</flapLayout>-->
+      </wing>
+      <wing name="Horizontal Stabiliser" type="HorizontalTail">
+            </wing>
+      <wing name="Vertical Stabiliser" type="VerticalTail">
+            </wing>
+      <engine name="Engine-1" type="ElectroProp">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;0.81;-0.4;0</LocationFracs>
+        <Motor name="Electric-1" type="Electric">
+          <RPM>2000</RPM>
+        </Motor>
+        <fan name="Prop-1" type="Propeller">
+          <bladeName>N250</bladeName>
+          <NoBlades>6</NoBlades>
+          <RPM>2000</RPM>
+        </fan>
+      </engine>
+      <engine name="Engine-2" type="ElectroProp">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;0.72;-0.4;0</LocationFracs>
+        <Motor name="Electric-2" type="Electric">
+          <RPM>2000</RPM>
+        </Motor>
+        <fan name="Prop-2" type="Propeller">
+          <bladeName>N250</bladeName>
+          <NoBlades>6</NoBlades>
+          <RPM>2000</RPM>
+        </fan>
+      </engine>
+      <engine name="Engine-3" type="ElectroProp">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;0.63;-0.4;0</LocationFracs>
+        <Motor name="Electric-3" type="Electric">
+          <RPM>2000</RPM>
+        </Motor>
+        <fan name="Prop-3" type="Propeller">
+          <bladeName>N250</bladeName>
+          <NoBlades>6</NoBlades>
+          <RPM>2000</RPM>
+        </fan>
+      </engine>
+      <engine name="Engine-4" type="ElectroProp">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;0.54;-0.4;0</LocationFracs>
+        <Motor name="Electric-4" type="Electric">
+          <RPM>2000</RPM>
+        </Motor>
+        <fan name="Prop-4" type="Propeller">
+          <bladeName>N250</bladeName>
+          <NoBlades>6</NoBlades>
+          <RPM>2000</RPM>
+        </fan>
+      </engine>
+      <engine name="Engine-5" type="ElectroProp">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;0.45;-0.4;0</LocationFracs>
+        <Motor name="Electric-5" type="Electric">
+          <RPM>2000</RPM>
+        </Motor>
+        <fan name="Prop-5" type="Propeller">
+          <bladeName>N250</bladeName>
+          <NoBlades>6</NoBlades>
+          <RPM>2000</RPM>
+        </fan>
+      </engine>
+      <engine name="Engine-6" type="ElectroProp">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;0.36;-0.4;0</LocationFracs>
+        <Motor name="Electric-6" type="Electric">
+          <RPM>2000</RPM>
+        </Motor>
+        <fan name="Prop-6" type="Propeller">
+          <bladeName>N250</bladeName>
+          <NoBlades>6</NoBlades>
+          <RPM>2000</RPM>
+        </fan>
+      </engine>
+      <engine name="Engine-7" type="ElectroProp">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;0.27;-0.4;0</LocationFracs>
+        <Motor name="Electric-7" type="Electric">
+          <RPM>2000</RPM>
+        </Motor>
+        <fan name="Prop-7" type="Propeller">
+          <bladeName>N250</bladeName>
+          <NoBlades>6</NoBlades>
+          <RPM>2000</RPM>
+        </fan>
+      </engine>
+      <engine name="Engine-8" type="ElectroProp">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;0.18;-0.4;0</LocationFracs>
+        <Motor name="Electric-8" type="Electric">
+          <RPM>2000</RPM>
+        </Motor>
+        <fan name="Prop-8" type="Propeller">
+          <bladeName>N250</bladeName>
+          <NoBlades>6</NoBlades>
+          <RPM>2000</RPM>
+        </fan>
+      </engine>
+      <engine name="Turbine-1" type="TurboGen">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;0.5;-0.2;-0.75</LocationFracs>
+        <bypassRatio>0</bypassRatio>
+        <motor name="Turbine-1" type="Turbine"/>
+        <motor name="Gen-1" type="Generator"/>
+      </engine>
+      <engine name="Engine-9" type="ElectroProp">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;-0.81;-0.4;0</LocationFracs>
+        <Motor name="Electric-9" type="Electric">
+          <RPM>2000</RPM>
+        </Motor>
+        <fan name="Prop-9" type="Propeller">
+          <bladeName>N250</bladeName>
+          <NoBlades>6</NoBlades>
+          <RPM>2000</RPM>
+        </fan>
+      </engine>
+      <engine name="Engine-10" type="ElectroProp">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;-0.72;-0.4;0</LocationFracs>
+        <Motor name="Electric-10" type="Electric">
+          <RPM>2000</RPM>
+        </Motor>
+        <fan name="Prop-10" type="Propeller">
+          <bladeName>N250</bladeName>
+          <NoBlades>6</NoBlades>
+          <RPM>2000</RPM>
+        </fan>
+      </engine>
+      <engine name="Engine-11" type="ElectroProp">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;-0.63;-0.4;0</LocationFracs>
+        <Motor name="Electric-11" type="Electric">
+          <RPM>2000</RPM>
+        </Motor>
+        <fan name="Prop-11" type="Propeller">
+          <bladeName>N250</bladeName>
+          <NoBlades>6</NoBlades>
+          <RPM>2000</RPM>
+        </fan>
+      </engine>
+      <engine name="Engine-12" type="ElectroProp">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;-0.54;-0.4;0</LocationFracs>
+        <Motor name="Electric-12" type="Electric">
+          <RPM>2000</RPM>
+        </Motor>
+        <fan name="Prop-12" type="Propeller">
+          <bladeName>N250</bladeName>
+          <NoBlades>6</NoBlades>
+          <RPM>2000</RPM>
+        </fan>
+      </engine>
+      <engine name="Engine-13" type="ElectroProp">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;-0.45;-0.4;0</LocationFracs>
+        <Motor name="Electric-13" type="Electric">
+          <RPM>2000</RPM>
+        </Motor>
+        <fan name="Prop-13" type="Propeller">
+          <bladeName>N250</bladeName>
+          <NoBlades>6</NoBlades>
+          <RPM>2000</RPM>
+        </fan>
+      </engine>
+      <engine name="Engine-14" type="ElectroProp">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;-0.36;-0.4;0</LocationFracs>
+        <Motor name="Electric-14" type="Electric">
+          <RPM>2000</RPM>
+        </Motor>
+        <fan name="Prop-14" type="Propeller">
+          <bladeName>N250</bladeName>
+          <NoBlades>6</NoBlades>
+          <RPM>2000</RPM>
+        </fan>
+      </engine>
+      <engine name="Engine-15" type="ElectroProp">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;-0.27;-0.4;0</LocationFracs>
+        <Motor name="Electric-15" type="Electric">
+          <RPM>2000</RPM>
+        </Motor>
+        <fan name="Prop-15" type="Propeller">
+          <bladeName>N250</bladeName>
+          <NoBlades>6</NoBlades>
+          <RPM>2000</RPM>
+        </fan>
+      </engine>
+      <engine name="Engine-16" type="ElectroProp">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;-0.18;-0.4;0</LocationFracs>
+        <Motor name="Electric-16" type="Electric">
+          <RPM>2000</RPM>
+        </Motor>
+        <fan name="Prop-16" type="Propeller">
+          <bladeName>N250</bladeName>
+          <NoBlades>6</NoBlades>
+          <RPM>2000</RPM>
+        </fan>
+      </engine>
+      <engine name="Turbine-2" type="TurboGen">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;-0.5;-0.2;-0.75</LocationFracs>
+        <bypassRatio>0</bypassRatio>
+        <motor name="Turbine-2" type="Turbine"/>
+        <motor name="Gen-2" type="Generator"/>
+      </engine>
+    </parts>
+  </aircraft>
+  <runList>DesignConvergence,PlotTool</runList>
+  <settings source="settings_NovairConceptHS2.xml">
+    <setting>
+      <name>MaxPropTipMach</name>
+      <value>0.95</value>
+    </setting>
+    <setting>
+      <name>UseAnalyticalWaveDrag</name>
+      <!-- ignore wave drag and use input increment from settings file -->
+      <value>false</value>
+    </setting>
+    <setting>
+      <name>HybridSystems</name>
+      <!-- reduce the systems mass because they can be taken over by the hybrid system -->
+      <value>true</value>
+    </setting>
+  </settings>
+  <moduleInputs>
+    <input module="PlotTool">
+      <plotModules>Geometry,DesignConvergence</plotModules>
+    </input>
+  </moduleInputs>
+</initiator>

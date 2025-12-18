@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8"?>
+<initiator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="initiator.xsd">
+  <aircraft>
+    <name>TP_low</name>
+    <description>Empty Initiator file based on ATR-72</description>
+   <missions default="Mission I">
+      <mission name="Mission I">
+        <requirement>
+          <name>Pax</name>
+          <value>150</value>
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <value>20000</value>
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.6</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>7620</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <value>2037</value>
+        </requirement>
+        <requirement>
+          <name>TakeOffDistance</name>
+          <value>2200</value>
+        </requirement>
+        <requirement>
+          <name>ApproachSpeed</name>
+          <value>71</value>
+          <!-- m/s -->
+        </requirement>
+        <requirement>
+          <name>NumberOfFlights</name>
+          <value>100000</value>
+        </requirement>
+        <requirement>
+          <name>AirworthinessRegulations</name>
+          <value>FAR-25</value>
+        </requirement>
+        <requirement> 
+            <name>OEICeiling</name>
+            <value>4572</value>
+        </requirement>
+        <requirement>
+          <name>TimeToClimb</name>
+          <!-- Time to climb to a specified altitude -->
+          <value mapType="vector">35;7500</value>
+          <!-- Time [minutes] ; Altitude [meter]     -->
+        </requirement>
+        <requirement>
+          <name>LoiterTime</name>
+          <value>30</value>
+        </requirement>
+        <requirement>
+          <name>DivRange</name>
+          <value>463</value>
+        </requirement>
+        <requirement>
+          <name>AirportClassification</name>
+          <value>FAA-IV</value>
+        </requirement>
+      </mission>
+      <mission name="Mission II">
+        <requirement>
+          <name>Pax</name>
+          <value>150</value>
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <value>15000</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <value>1482</value>
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.6</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>7620</value>
+        </requirement>
+      </mission>
+    </missions>
+    <performance>
+      <parameter>
+        <name>LDmax</name>
+        <value>18</value>
+      </parameter>
+      <parameter>
+        <name>CruisePropEfficiency</name>
+        <value>0.8</value>
+      </parameter>
+      <parameter>
+        <name>ClimbPropEfficiency</name>
+        <value>0.75</value>
+      </parameter>
+      <parameter>
+        <name>TakeOffPropEfficiency</name>
+        <value>0.65</value>
+      </parameter>
+      <parameter>
+        <name>BSFC</name>
+        <!-- g/kwh -->
+        <value>300</value>
+      </parameter>
+      <parameter>
+        <name>FFStartUp</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>FFTaxi</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxLanding</name>
+        <value>2.7</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxTakeOff</name>
+        <value>2.3</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxClean</name>
+        <value>1.3</value>
+      </parameter>
+    </performance>
+    <configuration>
+      <parameter>
+        <name>WingAspectRatio</name>
+        <value>12</value>
+      </parameter>
+      <parameter>
+        <name>HasKink</name>
+        <value>1</value>
+      </parameter>
+      <parameter>
+        <name>TEinboardSweep</name>
+        <value>0.1</value>
+      </parameter>
+      <parameter>
+        <name>WingLocation</name>
+        <value>High</value>
+      </parameter>
+      <parameter>
+        <name>TailType</name>
+        <value>Cruciform</value>
+      </parameter>
+      <parameter>
+        <name>RootAirfoil</name>
+        <value>N663418</value>
+      </parameter>
+      <parameter>
+        <name>KinkAirfoil</name>
+        <value>N663418</value>
+      </parameter>
+      <parameter>
+        <name>TipAirfoil</name>
+        <value>N662415</value>
+      </parameter>
+      <parameter>
+        <name>Freight</name>
+        <value>true</value>
+      </parameter>
+      <parameter>
+        <name>FuselageTank</name>
+        <value>false</value>
+      </parameter>
+      <parameter>
+        <name>CompositeStructures</name>
+        <!-- Fuselage,Wing,Empennage-->
+        <value mapType="vector">0;0;1</value>
+      </parameter>
+      <parameter>
+        <name>HybridConfiguration</name>
+        <value>conventional</value>
+      </parameter>
+      <parameter>
+        <name>DistributedSpanFrac</name>
+        <value>0</value>
+      </parameter>
+      <parameter>
+        <name>DistributedChordFrac</name>
+        <value>inf</value>
+        <!-- value should agree with engine location frac later on, inf if no effect -->
+      </parameter>
+    </configuration>
+    <parts mainPart="Fuselage">
+      <fuselage name="Fuselage" type="Conventional">
+        <paxDivision mapType="vector">1</paxDivision>
+        <!-- should sum to 1 -->
+        <!-- Dimensions: Seat width, arm rest width, seat pitch, seatbackspace, legspace (last 2 unused) -->
+		<cabins>
+          <cabin name="Cabin1">
+            <class>
+              <name>FC</name>
+              <seatingArr mapType="vector">2;2</seatingArr>
+              <seatingDim mapType="vector">0.57;0.078;0.914;0.51;0.3</seatingDim>
+            </class>
+            <class>
+              <name>EC</name>
+              <seatingArr mapType="vector">3;3</seatingArr>
+              <seatingDim mapType="vector">0.46;0.048;0.813;0.51;0.3</seatingDim>
+            </class>
+            <classDistribution mapType="vector">0.08;0;0;0.92</classDistribution>
+          </cabin>
+        </cabins>
+      </fuselage>
+      <wing name="Main Wing" type="MainWing">
+            </wing>
+      <wing name="Horizontal Stabiliser" type="HorizontalTail">
+            </wing>
+      <wing name="Vertical Stabiliser" type="VerticalTail">
+            </wing>
+      <dorsalFin name="Dorsal Fin" type="DorsalFin">
+      </dorsalFin>
+      <engine name="Engine-1" type="TurboProp">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;0.25;-0.55;-0.1</LocationFracs>
+        <!-- Fan (for turbofan,turboprop,ducted fan, etc.) -->
+        <Motor name="Turbine-1" type="Turbine">
+          <RPM>1200</RPM>
+        </Motor>
+        <fan name="Prop-1" type="Propeller">
+          <bladeName>F568</bladeName>
+          <NoBlades>6</NoBlades>
+          <RPM>1200</RPM>
+        </fan>
+      </engine>
+      <engine name="Engine-2" type="TurboProp">
+        <location>Main Wing</location>
+        <LocationFracs mapType="vector">0;-0.25;-0.55;-0.1</LocationFracs>
+        <!-- Fan (for turbofan,turboprop,ducted fan, etc.) -->
+        <Motor name="Turbine-2" type="Turbine">
+          <RPM>1200</RPM>
+        </Motor>
+        <fan name="Prop-2" type="Propeller">
+          <bladeName>F568</bladeName>
+          <NoBlades>6</NoBlades>
+          <RPM>1200</RPM>
+        </fan>
+      </engine>
+    </parts>
+  </aircraft>
+  <runList>DesignConvergence,ReportWriter,PlotTool</runList>
+  <settings>
+    <include source="defaultSettings.xml" priority="101"/>
+    <include source="turbopropSettings.xml" priority="100"/>
+    <include source="hybridSettings.xml" priority="100"/>
+    <setting>
+      <name>MissionDiversionMach</name>
+      <value>0.45</value>
+    </setting>
+    <!-- in m -->
+    <setting>
+      <name>MissionDiversionAltitude</name>
+      <value>4572</value>
+    </setting>
+    <setting>
+      <name>AeroPropModel</name>
+      <value>LLM</value>
+      <!-- % Aero-propulsive interaction model: 'none','LEDP','OTW','BLI','LLM'   -->
+    </setting>
+    <setting>
+      <name>LuggageMass</name>
+      <!-- Luggage Mass per Passenger -->
+      <value>20</value>
+      <!-- [kg] -->
+    </setting>
+    <setting>
+      <name>NumberOfCargodoors</name>
+      <value>1</value>
+      <!-- [-] -->
+    </setting>
+    <setting>
+      <name>missionCruiseSettings</name>
+      <!-- [xi, phi, Phi (throttle setting, supplied power ratio ,shaft power ratio)] -->
+      <value mapType="vector">1.0;0;0</value>
+      <!-- settings for hybrid class 1 sizing per mission segment -->
+    </setting>
+    <setting>
+      <name>missionLandingSettings</name>
+      <!-- [xi, phi, Phi (throttle setting, supplied power ratio ,shaft power ratio)] -->
+      <value mapType="vector">1.0;0;0</value>
+      <!-- settings for hybrid class 1 sizing per mission segment -->
+    </setting>
+    <setting>
+      <name>missionTakeoffSettings</name>
+      <!-- [xi, phi, Phi (throttle setting, supplied power ratio ,shaft power ratio)] -->
+      <value mapType="vector">1.0;0;0</value>
+      <!-- settings for hybrid class 1 sizing per mission segment -->
+    </setting>
+    <setting>
+      <name>missionBalkedLandingSettings</name>
+      <!-- [xi, phi, Phi (throttle setting, supplied power ratio ,shaft power ratio)] -->
+      <value mapType="vector">1.0;0;0</value>
+      <!-- settings for hybrid class 1 sizing per mission segment -->
+    </setting>
+    <setting>
+      <name>missionOEICeilingSettings</name>
+      <!-- [xi, phi, Phi (throttle setting, supplied power ratio ,shaft power ratio)] -->
+      <value mapType="vector">1.0;0;0</value>
+      <!-- settings for hybrid class 1 sizing per mission segment -->
+    </setting>
+    <setting>
+      <name>missionOEISecondSegmentSettings</name>
+      <!-- [xi, phi, Phi (throttle setting, supplied power ratio ,shaft power ratio)] -->
+      <value mapType="vector">1.0;0;0</value>
+      <!-- settings for hybrid class 1 sizing per mission segment -->
+    </setting>
+    <setting>
+      <name>missionOEIInitialSettings</name>
+      <!-- [xi, phi, Phi (throttle setting, supplied power ratio ,shaft power ratio)] -->
+      <value mapType="vector">1.0;0;0</value>
+      <!-- settings for hybrid class 1 sizing per mission segment -->
+    </setting>
+    <setting>
+      <name>missionOEITransitionSettings</name>
+      <!-- [xi, phi, Phi (throttle setting, supplied power ratio ,shaft power ratio)] -->
+      <value mapType="vector">1.0;0;0</value>
+      <!-- settings for hybrid class 1 sizing per mission segment -->
+    </setting>
+    <setting>
+      <name>missionROC_AEOSettings</name>
+      <!-- [xi, phi, Phi (throttle setting, supplied power ratio ,shaft power ratio)] -->
+      <value mapType="vector">1.0;0;0</value>
+      <!-- settings for hybrid class 1 sizing per mission segment -->
+    </setting>
+    <setting>
+      <name>missionAnalysisClimbSettings</name>
+      <!-- [xi [start, end], phi [start, end], Phi [start, end] (throttle setting, supplied power ratio ,shaft power ratio)] -->
+      <value mapType="vector">0.7;1;0;0;0;0</value>
+      <!-- settings for hybrid class 1 sizing per mission segment -->
+    </setting>
+    <setting>
+      <name>missionAnalysisCruiseSettings</name>
+      <!-- [xi [start, end], phi [start, end], Phi [start, end] (throttle setting, supplied power ratio ,shaft power ratio)] -->
+      <value mapType="vector">0.9;0.9;0;0;0;0</value>
+      <!-- settings for hybrid class 1 sizing per mission segment -->
+    </setting>
+    <setting>
+      <name>missionAnalysisDescentSettings</name>
+      <!-- [xi [start, end], phi [start, end], Phi [start, end] (throttle setting, supplied power ratio ,shaft power ratio)] -->
+      <value mapType="vector">0.035;0.035;0;0;0;0</value>
+      <!-- settings for hybrid class 1 sizing per mission segment -->
+    </setting>
+    <setting>
+      <name>missionAnalysisDiversionClimbSettings</name>
+      <!-- [xi [start, end], phi [start, end], Phi [start, end] (throttle setting, supplied power ratio ,shaft power ratio)] -->
+      <value mapType="vector">0.7;0.9;0;0;0;0</value>
+      <!-- settings for hybrid class 1 sizing per mission segment -->
+    </setting>
+    <setting>
+      <name>missionAnalysisDiversionCruiseSettings</name>
+      <!-- [xi [start, end], phi [start, end], Phi [start, end] (throttle setting, supplied power ratio ,shaft power ratio)] -->
+      <value mapType="vector">0.75;0.75;0;0;0;0</value>
+      <!-- settings for hybrid class 1 sizing per mission segment -->
+    </setting>
+    <setting>
+      <name>missionAnalysisDiversionDescentSettings</name>
+      <!-- [xi [start, end], phi [start, end], Phi [start, end] (throttle setting, supplied power ratio ,shaft power ratio)] -->
+      <value mapType="vector">0.035;0.035;0;0;0;0</value>
+      <!-- settings for hybrid class 1 sizing per mission segment -->
+    </setting>
+    <setting>
+      <name>missionAnalysisLoiterSettings</name>
+      <!-- [xi [start, end], phi [start, end], Phi [start, end] (throttle setting, supplied power ratio ,shaft power ratio)] -->
+      <value mapType="vector">0.75;0.75;0;0;0;0</value>
+      <!-- settings for hybrid class 1 sizing per mission segment -->
+    </setting>
+    <setting>
+      <name>suppliedPowerTakeOff</name>
+      <value>0</value>
+      <!-- [-] -->
+    </setting>
+    <setting>
+      <name>suppliedPowerLanding</name>
+      <value>0</value>
+      <!-- [-] -->
+    </setting>
+    <setting>
+      <name>ComputeEtap</name>
+      <value>1</value>
+      <!-- [-] -->
+    </setting>
+  <setting>
+	<name>GTpowerDensity</name>
+    <value>1.0</value>
+  </setting>
+    <setting>
+    <name>FuselageFractions</name>
+    <!-- [Nose,Cabin,Freight,Tail] -->
+    <value mapType="vector">0;0.11;0.85;1</value>
+    <!-- Fractions which separate sections -->
+  </setting>
+    <setting>
+    <name>UsableFuelVolume</name>
+    <!-- Fraction of fuel tank volume usable for fuel storage -->
+    <value>0.75</value>
+  </setting>
+    <setting>
+    <name>DefaultFreightFraction</name>
+    <!-- Fraction of fuselage that is used as freighter bay -->
+    <value>0.08</value>
+  </setting>
+  <setting>
+    <name>HighWingPosition</name>
+    <!-- MainPart fraction -->
+    <value>1.25</value>
+  </setting>  
+	<setting>
+	  <name>AeroPropEffectPropulsionSystem</name>
+	  <value>0</value>
+	</setting>
+	<setting>
+    <name>MainWingXPosition</name>
+    <!-- MainPart fraction -->
+    <value>0.45</value>
+  </setting>
+  </settings>
+  <moduleInputs>
+    <input module="PlotTool">
+      <plotModules>Geometry,DesignConvergence</plotModules>
+    </input>
+    <input module="GeometryEstimation">
+      <WingTcRatios mapType="vector">0.18;0.16;0.13</WingTcRatios>
+    </input>
+    <input module="FuselageConfigurator">
+      <Circularity>0.80</Circularity>
+    </input>
+  </moduleInputs>
+</initiator>

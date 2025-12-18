@@ -1,0 +1,31 @@
+Christian Alba
+They used naca profiles, and the t/C ratio is given as envelope!
+the design lift coefficient is given as well!!!!!!!!
+So they are NOT symmetric! They are the NACA 16 series!!!
+So get a couple of Xfoil sections with the different thicknesses and adapt the Re!
+Diameter is 10 ft!
+figures about it are from 26 to 36.
+I used fig 27 --> 1350RPM and 40deg of twist at 70% radius.
+
+To have an idea of Re number.
+Test is 1350RPM --> 141.3717 rad/sec, n = 22.5 , J is from 1 to 1.9, 
+and considering a D = 3.0480m, you get V from 68.58m/s to 130.302, which
+is in line with what they say if I assume ISA conditions! Good!
+Tip speed is omega*r = 215.4505 m/s and never changes.
+
+So Re at 0.7 r/R (chord = 0.3813 m) is from 4.35e6 to 5.23e6
+at 90% it's from 5.397e6 to 6.131e6
+at 20% radius instead it's from 2.13e6 to 3.601e6
+at 50% radius it's 3.3511e+06 to 4.4365e+06
+
+These are the 4 sections modeled
+r/R     t/c         name_of_sec             Re ref
+0.221   0.1529        NACA_16_1.dat         3e6
+0.6055  0.06349       NACA_16_2.dat         4.5e6
+0.88    0.057         NACA_16_3.dat         5.7e6
+0.99    0.02969       NACA_16_4.dat         6e6
+
+tests on Xfoil have been run with M = 0 because XRotor already applies correction
+
+
+STILL MISSING THE CHARACTERIZATION OF PROFILES AND DIGITIZATION OF MAPS

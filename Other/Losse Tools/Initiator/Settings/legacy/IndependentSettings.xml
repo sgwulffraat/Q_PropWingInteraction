@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<settings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="IndependentSettings.xsd">
+  <!-- General data -->
+  <setting>
+    <name>PaxMass</name>
+    <!-- Mass per Passenger		-->    <!-- ATR72-600 reference: 95 kg		-->
+    <value>80</value>
+    <!-- [kg]	-->
+  </setting>
+  <setting>
+    <name>LuggageMass</name>
+    <!-- Luggage Mass per Passenger -->
+    <value>20</value>
+    <!-- [kg] -->
+  </setting>
+  <setting>
+    <name>FuelDensity</name>
+    <!-- [kg/m^3] -->
+    <value>810</value>
+  </setting>
+  <setting>
+    <name>FuelHg</name>
+    <!-- H/g; H = Calorific value of fuel 	-->
+    <value>4350</value>
+  </setting>
+  <setting>
+    <name>MaxLoadFactor</name>
+    <value>2.5</value>
+  </setting>
+  <setting>
+    <name>MinLoadFactor</name>
+    <value>-1.5</value>
+  </setting>
+  <setting>
+    <name>SafetyFactor</name>
+    <value>1.5</value>
+  </setting>
+  <setting>
+    <name>DiveMachFactor</name>
+    <!-- M_dive / M_cruise -->
+    <value>1.2</value>
+  </setting>
+  <!-- Wing placement settings -->
+  <setting>
+    <name>LowWingPosition</name>
+    <!-- MainPart fraction -->
+    <value>-0.5</value>
+  </setting>
+  <setting>
+    <name>MiddleWingPosition</name>
+    <!-- MainPart fraction -->
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>HighWingPosition</name>
+    <!-- MainPart fraction -->
+    <value>0.9</value>
+  </setting>
+  <!-- Class1WeightEstimation fuel fractions (Roskam)-->
+  <setting>
+	<name>FFStartUp</name>
+	<value>0.990</value>
+  </setting>
+  <setting>
+	<name>FFTaxi</name>
+	<value>0.990</value>
+	<!-- Conventional: 0.990, Bizjet: 0.995 -->
+  </setting>
+  <setting>
+    <name>FFTakeoff</name>
+    <value>0.995</value>
+  </setting>
+  <setting>
+    <name>FFClimb</name>
+    <value>0.98</value>
+  </setting>
+  <setting>
+    <name>FFDescent</name>
+    <value>0.99</value>
+  </setting>
+  <!-- Default sections -->
+  <setting>
+    <name>DefaultFanAirfoil</name>
+    <value>N0012</value>
+  </setting>
+  <setting>
+    <name>DefaultAirfoil</name>
+    <value>N64A010</value>
+  </setting>
+  <setting>
+    <name>DefaultBWBAirfoil</name>
+    <value>whitcombnocamber</value>
+  </setting>
+  <setting>
+	<name>PylonEstimationAirfoil</name>
+	<value>N0012</value>
+  </setting>
+  <!-- WingThrustLoading settings -->
+  <setting>
+    <name>DefaultAbsoluteCeilingTurboFan</name>
+    <!-- Absolute Ceiling (h_abs), turbofan -->
+    <value>13500</value>
+    <!-- [meter] -->
+  </setting>
+  <setting>
+    <name>DefaultAbsoluteCeilingTurboProp</name>
+    <!-- Absolute Ceiling (h_abs), turboprop -->
+    <value>11500</value>
+    <!-- [meter] -->
+  </setting>
+  <setting>
+    <!-- Required Climb Rate at Airplace Ceilings [source: Roskam (part I, Section 3.4.10.2] -->
+    <name>ServiceCeilingRoC_Jet</name>
+    <value>500</value>
+    <!-- [fpm] or	<value>150</value>	[m/s] -->
+  </setting>
+  <setting>
+    <name>ServiceCeilingRoC_Prop</name>
+    <value>100</value>
+    <!-- [fpm] -->
+  </setting>
+  <!-- WaveDragEstimation module -->
+  <setting>
+    <name>EngineLengthPylonMaxLength</name>
+    <value>0.75</value>
+  </setting>
+  <setting>
+    <name>PylonTanLambda</name>
+    <value>1</value>
+  </setting>
+  <setting>
+    <name>PylonIntoFuselage</name>
+    <value>0.05</value>
+  </setting>
+  <!-- Landing Gear module -->
+    <setting>
+    <name>MinSelectedAirportFlex</name>
+    <value>Rotterdam Zestienhoven</value>
+  </setting>
+  <setting>
+    <name>MinSelectedAirportRigid</name>
+    <value>London Luton</value>
+  </setting>
+  <setting>
+    <name>HeatsinkMaterial</name>
+    <value>Carbon</value>
+  </setting>
+  <setting>
+    <name>GabrielConcept</name>
+    <value>false</value>
+  </setting>
+  <!-- Parasite Drag Estimation -->
+  <setting>
+  <!-- 0: Use ReTransition setting (independent setting). 1: use Xfoil (~10 seconds total) -->
+	<name>PDEdetail</name>
+	<value mapType="vector">0;0;0;0</value> <!-- wing / horizontal tail / vertical tail / engine nacelles-->
+  </setting>
+  <setting>
+	<!-- Default Reynolds number at which transition occurs (any mechanism) -->
+    <name>ReTransition</name>
+    <value>1000000</value>
+  </setting>
+  <setting>
+    <!-- sweep angle [degrees] after which transition due to CF occurs (Braslow) -->
+    <name>CrossFlowSweepAngle</name>
+    <value>18</value>
+  </setting>
+  <setting>
+    <!-- Turbulence of freestream (u'/U), used to set the Ncrit value -->
+    <name>FreestreamTurbulence</name>
+    <value>7e-4</value> <!-- 7e-4 ~ Ncrit=9 -->
+  </setting>
+  <!-- Reduction in Weight due to composites  -->
+  <setting>
+    <name>CompositeCorrection</name>
+	<!-- Fuselage,Wing,Empennage-->
+    <value mapType="vector">0.85;0.75;0.75</value>
+    <!-- [-] -->
+  </setting>
+</settings>

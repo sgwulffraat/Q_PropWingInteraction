@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<initiator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="initiator.xsd">
+  <aircraft>
+    <name>Boeing 777-300ER</name>
+    <description>Test aircraft for the initiator</description>
+    <missions default="primary">
+      <mission name="primary">
+        <requirement>
+          <name>Pax</name>
+          <value>150</value>
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <value>14000</value>
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.78</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>11280</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <value>5900</value>
+        </requirement>
+        <requirement>
+          <name>TakeOffDistance</name>
+          <value>1960</value>
+        </requirement>
+        <requirement>
+          <name>LandingDistance</name>
+          <value>1491</value>
+        </requirement>
+        <requirement>
+          <name>AirworthinessRegulations</name>
+          <value>FAR-25</value>
+        </requirement>
+      </mission>
+    </missions>
+    <performance>
+      <parameter>
+        <name>LDmax</name>
+        <value>18</value>
+      </parameter>
+      <parameter>
+        <name>SFC</name>
+        <value>0.6</value>
+      </parameter>
+      <parameter>
+        <name>FFStartUp</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>FFTaxi</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxLanding</name>
+        <value>2.8</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxTakeOff</name>
+        <value>2</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxClean</name>
+        <value>1.4</value>
+      </parameter>
+    </performance>
+    <configuration>
+      <parameter>
+        <name>WingAspectRatio</name>
+        <value>12</value>
+      </parameter>
+      <parameter>
+        <name>WingLocation</name>
+        <value>Low</value>
+      </parameter>
+      <parameter>
+        <name>TailType</name>
+        <value>Standard</value>
+      </parameter>
+    </configuration>
+    <parts mainPart="Fuselage">
+      <fuselage name="Fuselage" type="Conventional">
+        <length>73.9</length>
+        <diameter>6.2</diameter>
+        <noseLength>6.65</noseLength>
+        <centerSection mapType="vector">0.18;0.68;6.2;0.15;0.2</centerSection>
+        <position>
+          <x>0</x>
+          <y>0</y>
+          <z>0</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+      </fuselage>
+      <wing name="Main Wing" type="MainWing">
+        <span>64.8</span>
+        <rootChord>15</rootChord>
+        <sections>N0012,N0012,N0012</sections>
+        <sectionPositions mapType="vector">0;0.5;1</sectionPositions>
+        <tapers mapType="vector">0.449678;0.2993</tapers>
+        <sweeps mapType="vector">26.1647;26.1647</sweeps>
+        <twists mapType="vector">0;0;0</twists>
+        <dihedrals mapType="vector">5;5</dihedrals>
+        <sparPositions mapType="vector">0.15;0.60</sparPositions>
+        <fuelTankSpanPosition mapType="vector">0;0.9</fuelTankSpanPosition>
+        <fuelTank>true</fuelTank>
+        <symmetric>true</symmetric>
+        <mirror>false</mirror>
+        <winglets>false</winglets>
+        <position>
+          <x>25.9217</x>
+          <y>0</y>
+          <z>-1.8757</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+        <tcRatios mapType="vector">0.0805185;0.0813111;0.081311</tcRatios>
+      </wing>
+      <wing name="Horizontal Stabiliser" type="HorizontalTail">
+        <span>20</span>
+        <rootChord>8</rootChord>
+        <sections>N0012,N0012</sections>
+        <sectionPositions mapType="vector">0;1</sectionPositions>
+        <tapers mapType="vector">0.4</tapers>
+        <sweeps mapType="vector">35</sweeps>
+        <twists mapType="vector">0;0</twists>
+        <dihedrals mapType="vector">6</dihedrals>
+        <sparPositions mapType="vector">0.15;0.60</sparPositions>
+        <symmetric>true</symmetric>
+        <mirror>false</mirror>
+        <winglets>false</winglets>
+        <position>
+          <x>63.28</x>
+          <y>0</y>
+          <z>1</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+        <tcRatios mapType="vector">0.0631626;0.0552672</tcRatios>
+      </wing>
+      <wing name="Vertical Stabiliser" type="VerticalTail">
+        <span>9</span>
+        <rootChord>9</rootChord>
+        <sections>N0012,N0012</sections>
+        <sectionPositions mapType="vector">0;1</sectionPositions>
+        <tapers mapType="vector">0.35</tapers>
+        <sweeps mapType="vector">39.247</sweeps>
+        <twists mapType="vector">0;0</twists>
+        <dihedrals mapType="vector">0</dihedrals>
+        <sparPositions mapType="vector">0.15;0.60</sparPositions>
+        <symmetric>false</symmetric>
+        <position>
+          <x>61.78</x>
+          <y>0</y>
+          <z>2</z>
+        </position>
+        <orientation>
+          <phi>90</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+        <tcRatios mapType="vector">0.0832093;0.0832092</tcRatios>
+      </wing>
+      <engine name="CFM56-1" type="TurboFan">
+		<bypassRatio>9</bypassRatio>
+        <location>Main Wing</location>
+        <length>6</length>
+        <diameter>3</diameter>
+        <position>
+          <x>29</x>
+          <y>-10</y>
+          <z>-2.7</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+      </engine>
+      <engine name="CFM56-2" type="TurboFan">
+		<bypassRatio>9</bypassRatio>
+        <location>Main Wing</location>
+        <length>6</length>
+        <diameter>3</diameter>
+        <position>
+          <x>29</x>
+          <y>10</y>
+          <z>-2.7</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+      </engine>
+    </parts>
+    <type>Conventional</type>
+  </aircraft>
+  <moduleInputs>
+    <input module="CabinDesign">
+      <ContainerType>LD3</ContainerType>
+      <AisleHeight>1.93</AisleHeight>
+      <AisleWidth>0.51</AisleWidth>
+      <HeadRoom>1.65</HeadRoom>
+      <WindowHeight>1.00</WindowHeight>
+      <WindowSpacing>0.5</WindowSpacing>
+    </input>
+    <input module="FuselageWeightEstimation">
+      <SkinMaterial>al2024</SkinMaterial>
+      <FrameMaterial>al7075</FrameMaterial>
+      <FacingMaterial>al7075</FacingMaterial>
+      <CoreMaterial>honeycomb</CoreMaterial>
+      <CargoFloorMaterial>al7075</CargoFloorMaterial>
+      <CruiseLoadFactor1>2.5</CruiseLoadFactor1>
+      <CruiseLoadFactor2>-1.5</CruiseLoadFactor2>
+      <LandingLoadFactor>4</LandingLoadFactor>
+      <SafetyFactor>1.5</SafetyFactor>
+      <PressureSafetyFactor>2.0</PressureSafetyFactor>
+      <CabinAltitude>2000</CabinAltitude>
+      <PaxTransverseLoad>21553</PaxTransverseLoad>
+      <!-- Niu - Airframe Structural Design p394; 17kN used in Mukhopadhyay - Hybrid Wing-Body (HWB) Pressurized Fuselage Modeling, Analysis, and Design for Weight Reduction -->
+      <CargoTransverseLoad>26942</CargoTransverseLoad>
+    </input>
+  </moduleInputs>
+  <moduleResults>
+    <result module="PreliminarySizing">
+      <ready>yes</ready>
+    </result>
+    <result module="Class1WeightEstimation">
+      <FFMission>0.11962</FFMission>
+      <FFRes>0</FFRes>
+      <Total>
+        <MTOM>230e3</MTOM>
+        <OEM>167e3</OEM>
+        <FM>145e3</FM>
+        <ZFM>237e3</ZFM>
+        <DLM>251e3</DLM>
+      </Total>
+    </result>
+  </moduleResults>
+  <settings source="settings.xml">
+  </settings>
+</initiator>

@@ -1,0 +1,49 @@
+classdef Stringers < AnalysisModule
+    %STRINGERS Summary of this class goes here
+    %   Detailed explanation goes here
+    
+    properties
+    end
+    
+    methods
+        function obj = Stringers(controllerHandle)
+            obj = obj@AnalysisModule(controllerHandle);
+        end
+    end
+    
+    methods (Static)
+        [newlayupshort, newmidply, newlayup] = addPly(layupshort,midply, ...
+                           tply,loadcase,stringertype,member,perc10Rule,...
+                                      maxtplystacks,Bcrip,B45outside,Bfast);
+        [c, ceq] = ...
+      analyzeStringerComp(type,join_method,b,L,layup1,layup2,layup3,mat,...
+                     Ftot,cbuck_col,cbuck_ir,min_s_riv,NxUltCom);
+        [c, ceq] = analyzeStringerDual(shape,join_method,b,L,...
+                                       layup1,layup2,layup3,mat,Ftot,...
+                                       cbuck_col,cbuck_ir,...
+                                       min_s_riv,NxUltTen,NxUltCom);
+        [c, ceq] = ...
+      analyzeStringerTens_v2(type,b,layup1,layup2,layup3,mat,Ftot,...
+                                                             NxUltTen);
+        [Bcheck] = checkLaminate(layupshort,midply,tply,loadcase,...
+                                  stringertype,member,perc10Rule,...
+                                  maxtplystacks,Bcrip,B45outside,Bfast);
+        [ABD, abd, t, Q] = CLPTsymmetric(layUp, mat);
+        createOptWorkspace_v2();
+        [compStrength] = getCompressiveStrength(A, Q, strength, layUp);
+        [layup] = getLayup(angles,midplyangle,str1,str2);
+        [mem] = getLayupGenerations(layupshort,midply,nogen,tply,...
+                                     loadcase,stringertype,member,...
+                                     mintlam,perc10Rule,maxtplystacks,...
+                                     Bcrip,B45outside,Bfast);
+        [ABD1, ABD2, ABD3, abd1, abd2, abd3, Q1, Q2, Q3, F, EI, t, EAeq, A] = ...
+              getStringerProps(type,b,layup1,layup2,layup3,mat,Ftot);
+        [tensStrength] = getTensileStrength(A, Q, strength, layUp);
+        [ratio] = NEFcrippling(b,t);
+        [ratio] = OEFcrippling(b,t);
+        [stringer] = STRINGER_OPTIMIZER_v6(stringer,nogen,dgenmax);
+        [W] = weight_obj(b,t,rho);
+    end
+    
+end
+

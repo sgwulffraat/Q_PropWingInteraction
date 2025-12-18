@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<initiator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="initiator.xsd">
+  <aircraft>
+    <name>Three Surface Aircraft</name>
+    <description>Base File for Three Surface Aircraft</description>
+    <missions default="Default Mission">
+      <mission name="Default Mission">
+        <requirement>
+          <name>Pax</name>
+          <value>400</value>
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <value>42000</value>
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.78</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>11280</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <value>5900</value>
+        </requirement>
+        <requirement>
+          <name>TakeOffDistance</name>
+          <value>1960</value>
+        </requirement>
+        <requirement>
+          <name>LandingDistance</name>
+          <value>1491</value>
+        </requirement>
+        <requirement>
+          <name>NumberOfFlights</name>
+          <value>100000</value>
+        </requirement>
+        <requirement>
+          <name>AirworthinessRegulations</name>
+          <value>FAR-25</value>
+        </requirement>
+      </mission>
+    </missions>
+    <performance>
+      <parameter>
+        <name>LDmax</name>
+        <value>18</value>
+      </parameter>
+      <parameter>
+        <name>SFC</name>
+        <value>0.6</value>
+      </parameter>
+      <parameter>
+        <name>FFTaxi</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>FFStartUp</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxLanding</name>
+        <value>2.8</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxTakeOff</name>
+        <value>2</value>
+      </parameter>
+	  <parameter>
+        <name>CLmaxClean</name>
+        <value>1.4</value>
+      </parameter>
+    </performance>
+    <configuration>
+      <parameter>
+        <name>WingAspectRatio</name>
+        <value>8.5</value>
+      </parameter>
+      <parameter>
+        <name>WingLocation</name>
+        <value>High</value>
+      </parameter>
+      <parameter>
+        <name>TailType</name>
+        <value>TTail</value>
+      </parameter>
+	  <parameter>
+		<name>RootAirfoil</name>
+		<value>SC20414</value>
+	  </parameter>
+	  <parameter>
+		<name>KinkAirfoil</name>
+		<value>SC20412</value>
+	  </parameter>
+	  <parameter>
+		<name>TipAirfoil</name>
+		<value>SC20410</value>
+	  </parameter>
+    </configuration>
+    <parts>
+      <fuselage name="Fuselage" type="Conventional">
+            </fuselage>
+      <wing name="Main Wing" type="MainWing">
+            </wing>
+      <wing name="Horizontal Stabiliser" type="HorizontalTail">
+            </wing>
+      <wing name="Canard" type="Canard">
+            </wing>
+      <wing name="Vertical Stabiliser" type="VerticalTail">
+            </wing>
+      <engine name="engine-1" type="TurboFan">
+		<bypassRatio>6</bypassRatio>
+        <location>Main Wing</location>
+      </engine>
+      <engine name="engine-2" type="TurboFan">
+		<bypassRatio>6</bypassRatio>
+        <location>Main Wing</location>
+      </engine>
+    </parts>
+  </aircraft>
+  <moduleInputs>
+  </moduleInputs>
+  <runList></runList>
+  <settings source="settings.xml">
+    </settings>
+</initiator>

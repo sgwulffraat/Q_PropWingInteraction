@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<initiator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="initiator.xsd">
+  <aircraft>
+    <name>Airbus A320-200</name>
+    <description>Test aircraft to verify fuselage weight, wing thickness and sections not verified, data from Airbus airport planning manual</description>
+    <missions default="primary">
+      <mission name="primary">
+        <requirement>
+          <name>Pax</name>
+          <value>150</value>
+          <!-- typical 2 class -->
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <value>18600</value>
+          <!-- max payload, design payload: 13500 -->
+        </requirement>
+        <requirement>
+          <name>NumberOfFlights</name>
+          <value>100000</value>
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.78</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>10700</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <value>2963</value>
+          <!-- max payload range, design range: 5650 -->
+        </requirement>
+        <requirement>
+          <name>TakeOffDistance</name>
+          <value>1960</value>
+        </requirement>
+        <requirement>
+          <name>LandingDistance</name>
+          <value>1491</value>
+        </requirement>
+        <requirement>
+          <name>AirworthinessRegulations</name>
+          <value>FAR-25</value>
+        </requirement>
+      </mission>
+    </missions>
+    <performance>
+      <parameter>
+        <name>LDmax</name>
+        <value>18</value>
+      </parameter>
+      <parameter>
+        <name>SFC</name>
+        <value>0.6</value>
+      </parameter>
+      <parameter>
+        <name>FFStartUp</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>FFTaxi</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxLanding</name>
+        <value>2.8</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxTakeOff</name>
+        <value>2</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxClean</name>
+        <value>1.4</value>
+      </parameter>
+    </performance>
+    <configuration>
+      <parameter>
+        <name>WingAspectRatio</name>
+        <value>9.5</value>
+      </parameter>
+      <parameter>
+        <name>WingLocation</name>
+        <value>Low</value>
+      </parameter>
+      <parameter>
+        <name>TailType</name>
+        <value>Standard</value>
+      </parameter>
+    </configuration>
+    <parts mainPart="Fuselage">
+      <fuselage name="Fuselage" type="Conventional">
+        <length>37.57</length>
+        <diameter>3.95</diameter>
+        <NoseFinenessRatio>0.13</NoseFinenessRatio>
+        <AftFinenessRatio>0.53</AftFinenessRatio>
+        <NoseLength>5.70</NoseLength>
+        <AftCutoff>0.85</AftCutoff>
+        <position>
+          <x>0</x>
+          <y>0</y>
+          <z>0</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+      </fuselage>
+      <wing name="Main Wing" type="MainWing">
+        <span>34.10</span>
+        <rootChord>7.0</rootChord>
+        <sections>N0012,N0012,N0012</sections>
+        <sectionPositions mapType="vector">0;0.37;1</sectionPositions>
+        <tapers mapType="vector">0.54;0.40</tapers><!--6.9;3.75;1.72-->
+        <sweeps mapType="vector">22;25.0</sweeps>
+        <twists mapType="vector">0;0;0</twists>
+        <dihedrals mapType="vector">6;6</dihedrals>
+        <sparPositions mapType="vector">0.15;0.75</sparPositions>
+        <sparLocations>
+          <r>
+            <c>0.15</c>
+            <c>0.562</c>
+            <c>0.85</c>
+          </r>
+          <r>
+            <c>0.15</c>
+            <c>0.75</c>
+            <c>0.75</c>
+          </r>
+          <r>
+            <c>0.15</c>
+            <c>NaN</c>
+            <c>0.75</c>
+          </r>
+        </sparLocations>
+        <fuelTankSpanPosition mapType="vector">0;0.9</fuelTankSpanPosition>
+        <fuelTank>true</fuelTank>
+        <symmetric>true</symmetric>
+        <mirror>false</mirror>
+        <winglets>false</winglets>
+        <position>
+          <x>11.9</x>
+          <y>0</y>
+          <z>-1.26</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+        <tcRatios mapType="vector">0.188406;0.134192;0.116689</tcRatios>
+      </wing>
+      <wing name="Horizontal Stabiliser" type="HorizontalTail">
+        <span>12.45</span>
+        <rootChord>4.0</rootChord>
+        <sections>N0012,N0012</sections>
+        <sectionPositions mapType="vector">0;1</sectionPositions>
+        <tapers mapType="vector">0.3</tapers>
+        <sweeps mapType="vector">28</sweeps>
+        <twists mapType="vector">0;0</twists>
+        <dihedrals mapType="vector">4.4</dihedrals>
+        <sparPositions mapType="vector">0.15;0.60</sparPositions>
+        <symmetric>true</symmetric>
+        <mirror>false</mirror>
+        <winglets>false</winglets>
+        <position>
+          <x>31.5</x>
+          <y>0</y>
+          <z>1</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+        <tcRatios mapType="vector">0.1025;0.133333</tcRatios>
+      </wing>
+      <wing name="Vertical Stabiliser" type="VerticalTail">
+        <span>6.35</span>
+        <rootChord>6.0</rootChord>
+        <sections>N0012,N0012</sections>
+        <sectionPositions mapType="vector">0;1</sectionPositions>
+        <tapers mapType="vector">0.27</tapers>
+        <sweeps mapType="vector">37</sweeps>
+        <twists mapType="vector">0;0</twists>
+        <dihedrals mapType="vector">0</dihedrals>
+        <sparPositions mapType="vector">0.15;0.60</sparPositions>
+        <symmetric>false</symmetric>
+        <position>
+          <x>29</x>
+          <y>0</y>
+          <z>1.66</z>
+        </position>
+        <orientation>
+          <phi>90</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+        <tcRatios mapType="vector">0.115;0.104938</tcRatios>
+      </wing>
+      <engine name="V2500-1" type="TurboFan">
+        <location>Main Wing</location>
+        <bypassRatio>5.7</bypassRatio>
+        <length>3.5</length>
+        <diameter>2.2</diameter>
+        <thrust>120e3</thrust>
+        <position>
+          <x>11.27</x>
+          <y>5.8</y>
+          <z>-2.1</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+      </engine>
+      <engine name="V2500-2" type="TurboFan">
+        <location>Main Wing</location>
+        <bypassRatio>5.7</bypassRatio>
+        <length>3.5</length>
+        <diameter>2.2</diameter>
+        <thrust>120e3</thrust>
+        <position>
+          <x>11.27</x>
+          <y>-5.8</y>
+          <z>-2.1</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+      </engine>
+    </parts>
+    <type>Conventional</type>
+  </aircraft>
+  <moduleInputs>
+    <input module="CabinDesign">
+      <AisleHeight>1.93</AisleHeight>
+      <AisleWidth>0.51</AisleWidth>
+      <HeadRoom>1.65</HeadRoom>
+      <WindowHeight>1.00</WindowHeight>
+      <WindowSpacing>0.5</WindowSpacing>
+    </input>
+    <input module="CLmaxEmpirical">
+      <ApproachSpeed>68.9</ApproachSpeed>
+      <TakeOffSpeed>78.2</TakeOffSpeed>
+      <!--73.6-->
+      <ApproachAltitude>50</ApproachAltitude>
+    </input>
+    <input module="FuselageWeightEstimation">
+      <MaximumCabinDifferentialPressure>8.5</MaximumCabinDifferentialPressure>
+    </input>
+    <input module="PositionLandingGear">
+      <NumStruts>2</NumStruts>
+      <MinSelectedAirportFlex>Rotterdam Zestienhoven</MinSelectedAirportFlex>
+      <MinSelectedAirportRigid>London Luton</MinSelectedAirportRigid>
+      <HeatsinkMaterial>Carbon</HeatsinkMaterial>
+      <!-- stowage fwd & aft % fuselage length, width % fuselage width, height similar -->
+      <MainGearStowage mapType="vector">0.3;0.65</MainGearStowage>
+      <MainGearStowageWidth>1</MainGearStowageWidth>
+      <FuselageFairingHeight>0.1</FuselageFairingHeight>
+      <NoseGearStowage mapType="vector">0.025;0.15</NoseGearStowage>
+      <!--<xCGaft>16.95</xCGaft>-->
+      <!--<xCGfwd>16.00</xCGfwd>-->
+    </input>
+  </moduleInputs>
+  <moduleResults>
+    <result module="Class1WeightEstimation">
+        <FFMission>0.11893</FFMission>
+        <FFRes>0</FFRes>
+        <Total>
+          <MTOM>73.5e3</MTOM>
+          <MRM>73.9e3</MRM>
+          <OEM>41.3e3</OEM>
+          <FM>18.7e3</FM>
+          <ZFM>61.5e3</ZFM>
+          <DLM>64.5e3</DLM>
+          <MLM>64.5e3</MLM>
+          <PLM>13500</PLM>
+          <ReserveFM>0</ReserveFM>
+        </Total>
+    </result>
+  </moduleResults>
+  <settings source="settings.xml">
+  </settings>
+</initiator>

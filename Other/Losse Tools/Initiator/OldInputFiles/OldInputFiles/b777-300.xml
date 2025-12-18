@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<initiator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="initiator.xsd">
+  <aircraft>
+    <name>Boeing 777-300</name>
+    <description>Test aircraft for the initiator</description>
+    <missions default="primary">
+      <mission name="primary">
+        <requirement>
+          <name>Pax</name>
+          <value>529</value>
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <value>55000</value>
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.79</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>11887</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <value>7037</value>
+        </requirement>
+        <requirement>
+          <name>TakeOffDistance</name>
+          <value>2650</value>
+        </requirement>
+        <requirement>
+          <name>LandingDistance</name>
+          <value>1860</value>
+        </requirement>
+        <requirement>
+          <name>AirworthinessRegulations</name>
+          <value>FAR-25</value>
+        </requirement>
+      </mission>
+    </missions>
+    <performance>
+      <parameter>
+        <name>LDmax</name>
+        <value>18.05</value>
+      </parameter>
+      <parameter>
+        <name>SFC</name>
+        <value>0.545</value>
+      </parameter>
+      <parameter>
+        <name>FFStartUp</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>FFTaxi</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxLanding</name>
+        <value>2.8</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxTakeOff</name>
+        <value>2</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxClean</name>
+        <value>1.4</value>
+      </parameter>
+    </performance>
+    <configuration>
+      <parameter>
+        <name>WingAspectRatio</name>
+        <value>8.67</value>
+      </parameter>
+      <parameter>
+        <name>WingLocation</name>
+        <value>Low</value>
+      </parameter>
+      <parameter>
+        <name>TailType</name>
+        <value>Standard</value>
+      </parameter>
+    </configuration>
+    <parts mainPart="Fuselage">
+      <fuselage name="Fuselage" type="Conventional">
+      </fuselage>
+      <wing name="Main Wing" type="MainWing">
+      </wing>
+      <wing name="Horizontal Stabiliser" type="HorizontalTail">
+      </wing>
+      <wing name="Vertical Stabiliser" type="VerticalTail">
+      </wing>
+      <engine name="CFM56-1" type="TurboFan">
+        <location>Main Wing</location>
+		<bypassRatio>6</bypassRatio>
+      </engine>
+      <engine name="CFM56-2" type="TurboFan">
+        <location>Main Wing</location>
+		<bypassRatio>6</bypassRatio>
+      </engine>
+    </parts>
+  </aircraft>
+  <moduleInputs>
+    <input module="CLmaxEmpirical">
+      <ApproachSpeed>74.5</ApproachSpeed>
+      <TakeOffSpeed>87.4</TakeOffSpeed>
+      <ApproachAltitude>50</ApproachAltitude>
+    </input>
+    <input module="HighLiftDevicesArea">
+      <ConfigurationHLD>Combined</ConfigurationHLD>
+      <SpanwiseEndTEflaps>0.73</SpanwiseEndTEflaps>
+      <SpanwiseEndLEflaps>0.96</SpanwiseEndLEflaps>
+      <CLmaxSafetyMargin>0.1</CLmaxSafetyMargin>
+    </input>
+    <input module="PositionLandingGear">
+      <NumStruts>2</NumStruts>
+      <MinSelectedAirportFlex>Rotterdam Zestienhoven</MinSelectedAirportFlex>
+      <MinSelectedAirportRigid>London Luton</MinSelectedAirportRigid>
+      <HeatsinkMaterial>Carbon</HeatsinkMaterial>
+      <!-- stowage fwd & aft % fuselage length, width % fuselage width, height similar -->
+      <MainGearStowage mapType="vector">0.3;0.61</MainGearStowage>
+      <MainGearStowageWidth>1</MainGearStowageWidth>
+      <FuselageFairingHeight>0.1</FuselageFairingHeight>
+      <NoseGearStowage mapType="vector">0.025;0.14</NoseGearStowage>
+    </input>
+    <input module="CabinDesign">
+      <ContainerType>LD3</ContainerType>
+      <AisleHeight>1.93</AisleHeight>
+      <AisleWidth>0.51</AisleWidth>
+      <HeadRoom>1.65</HeadRoom>
+      <WindowHeight>1.00</WindowHeight>
+      <WindowSpacing>0.5</WindowSpacing>
+    </input>
+    <input module="FuselageWeightEstimation">
+      <SkinMaterial>al2024</SkinMaterial>
+      <FrameMaterial>al7075</FrameMaterial>
+      <FacingMaterial>al7075</FacingMaterial>
+      <CoreMaterial>honeycomb</CoreMaterial>
+      <CargoFloorMaterial>al7075</CargoFloorMaterial>
+      <CruiseLoadFactor1>2.5</CruiseLoadFactor1>
+      <CruiseLoadFactor2>-1.5</CruiseLoadFactor2>
+      <LandingLoadFactor>4</LandingLoadFactor>
+      <SafetyFactor>1.5</SafetyFactor>
+      <PressureSafetyFactor>2.0</PressureSafetyFactor>
+      <CabinAltitude>2000</CabinAltitude>
+      <PaxTransverseLoad>21553</PaxTransverseLoad>
+      <!-- Niu - Airframe Structural Design p394; 17kN used in Mukhopadhyay - Hybrid Wing-Body (HWB) Pressurized Fuselage Modeling, Analysis, and Design for Weight Reduction -->
+      <CargoTransverseLoad>26942</CargoTransverseLoad>
+    </input>
+  </moduleInputs>
+  <runList>PositionLandingGear</runList>
+</initiator>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<containers>	
+	<container>
+		<name>Bulk</name>
+		<SecondChamfer>true</SecondChamfer>
+		<MassEmpty>0</MassEmpty>
+	</container>
+	<container>
+		<name>LD2</name>
+		<description>LD2 Unit load device</description>
+		<Height0>1.63</Height0>
+		<Height1>1.12</Height1>
+		<Width0>1.55</Width0>
+		<Width1>0.36</Width1>
+		<SecondChamfer>false</SecondChamfer>
+		<Depth>1.53</Depth>
+		<MassFull>1225</MassFull>
+		<MassEmpty>62</MassEmpty>
+		<Volume>3.4</Volume>
+	</container>
+	<container>
+		<name>LD3</name>
+		<description>LD3 Unit load device</description>
+		<Height0>1.63</Height0>
+		<Height1>1.07</Height1>
+		<Width0>1.98</Width0>
+		<Width1>0.42</Width1>
+		<SecondChamfer>false</SecondChamfer>
+		<Depth>1.53</Depth>
+		<MassFull>1588</MassFull>
+		<MassEmpty>62</MassEmpty>
+		<Volume>4.13</Volume>
+	</container>
+	<container>
+		<name>TestContainer</name>
+		<description>Test container for testing of cargo bay</description>
+		<Height0>1</Height0>
+		<Height1>1</Height1>
+		<Width0>4</Width0>
+		<Width1>0.5</Width1>
+		<SecondChamfer>false</SecondChamfer>
+		<Depth>1.53</Depth>
+		<MassFull>1588</MassFull>
+		<MassEmpty>62</MassEmpty>
+		<Volume>4.13</Volume>
+	</container>
+	<container>
+		<name>LD3-45</name>
+		<description>LD3-45 Unit load device</description>
+		<Height0>1.14</Height0>
+		<Height1>0.62</Height1>
+		<Width0>2.43</Width0>
+		<Width1>0.50</Width1>
+		<SecondChamfer>true</SecondChamfer>
+		<Depth>1.53</Depth>
+		<MassFull>1588</MassFull>
+		<MassEmpty>62</MassEmpty>
+		<Volume>3.4</Volume>
+	</container>
+	<container>
+		<name>LD9</name>
+		<description>LD9 Unit load device</description>
+		<Height0>1.63</Height0>
+		<Height1>1.63</Height1>
+		<Width0>3.18</Width0>
+		<Width1>0</Width1>
+		<SecondChamfer>false</SecondChamfer>
+		<Depth>2.24</Depth>
+		<MassFull>5098</MassFull>
+		<MassEmpty>200</MassEmpty>
+		<Volume>10.6</Volume>
+	</container>
+		<container>
+		<name>BWB1</name>
+		<description>BWB Unit load device</description>
+		<Height0>1.1</Height0>
+		<Height1>0.9</Height1>
+		<Width0>2</Width0>
+		<Width1>0.36</Width1>
+		<SecondChamfer>false</SecondChamfer>
+		<Depth>1.53</Depth>
+		<MassFull>1000</MassFull>
+		<MassEmpty>62</MassEmpty>
+		<Volume>3.31</Volume>
+	</container>
+</containers>

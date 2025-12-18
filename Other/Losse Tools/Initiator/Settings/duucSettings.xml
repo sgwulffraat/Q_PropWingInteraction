@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="utf-8"?>
+<settings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="settings.xsd">
+ <setting>
+    <name>FuselageFractions</name>
+    <!-- [Nose,Cabin,Freight,Tail] -->
+    <value mapType="vector">0;0.1;0.7;1</value>
+    <!-- Fractions which separate sections -->
+  </setting>
+  <setting>
+    <name>DefaultHeightMargin</name>
+    <!-- Margin between cabin floor and cargo, in meters -->
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>DefaultFreightFraction</name>
+    <!-- Fraction of fuselage that is used as freighter bay -->
+    <value>0.085</value>
+  </setting>
+    <setting>
+    <name>DefaultTailShapeFactor</name>
+    <!-- Fraction of fuselage diameter for tail shaping -->
+    <value>0.25</value>
+  </setting>
+  <setting>
+    <name>DefaultAftRatioHeight</name>
+    <!-- Fraction of diameter for width of tail tip -->
+    <value>0.05</value>
+  </setting>
+  <setting>
+    <name>DefaultAftRatioWidth</name>
+    <value>0.05</value>
+  </setting>
+    <setting>
+    <name>BoatTailAngle</name>
+    <!-- Top view angle of fuselage tail (degrees)-->
+    <value>30.2</value>
+  </setting>
+    <setting>
+    <name>MainWingKinkLocation</name>
+    <value>0.315</value>
+  </setting>
+  <setting>
+    <name>WingFuelTankSpanPosition</name>
+    <value mapType="vector">0.0;0.75</value>
+  </setting>
+  <setting>
+    <name>HorizontalTailVolumeCoefficient</name>
+    <value>1.15</value>
+  </setting>
+  <setting>
+    <name>HorizontalTailAspectRatio</name>
+    <value>5.0</value>
+  </setting>
+  <setting>
+    <name>HorizontalTailTaper</name>
+    <value>0.56</value>
+  </setting>
+<!-- Vertical tail geometry parameters -->
+  <setting>
+    <name>VerticalTailVolumeCoefficient</name>
+    <value>0.106</value>
+  </setting>
+  <setting>
+    <name>VerticalTailAspectRatio</name>
+    <value>1.85</value>
+  </setting>
+  <setting>
+    <name>VerticalTailTaper</name>
+    <value>0.7</value>
+  </setting>
+  <setting>
+    <name>VerticalTTailAspectRatio</name>
+    <value>1.85</value>
+  </setting>
+  <setting>
+    <name>VerticalTTailTaper</name>
+    <value>0.6</value>
+  </setting>
+  <setting>
+    <name>VTailFuelTank</name>
+    <value>False</value>
+  </setting>  
+    <setting>
+    <name>NacelleSection</name>
+    <value>N0012</value>
+    <!-- <value>PARSEC1</value> -->
+  </setting>
+  <setting>
+    <name>MainWingXPosition</name>
+    <!-- MainPart fraction -->
+    <value>0.50</value>
+  </setting>
+  <setting>
+    <name>LowWingPosition</name>
+    <value>-0.3</value>
+  </setting>  
+<setting>
+    <name>VTTrailingEdgeOffset</name>
+    <!-- MainPart fraction -->
+    <value>0.02</value>
+  </setting>
+  <setting>
+    <name>HTTrailingEdgeOffset</name>
+    <!-- MainPart fraction -->
+    <value>0.03</value>
+  </setting>
+  <setting>
+    <name>HTailVTailFraction</name>
+    <!-- MainPart fraction -->
+    <value>0.144</value>
+    <!-- height of cruciform horizontal tail -->
+  </setting>  
+  <setting>
+    <name>MainWingAngle</name>
+    <!-- 2 -->
+    <value>2</value>
+  </setting>
+  <setting>
+    <name>MinAngleSpars</name>
+    <!-- Angle [deg] -->
+    <value>8</value>
+  </setting>
+  <!-- Geometry generation settings -->
+  <setting>
+    <name>TurboFanNacelleThicknessFraction</name>
+    <value>0.18</value>
+  </setting>
+<setting>
+    <name>NumberOfCrew</name>
+    <value>4</value>
+    <!-- bizjet: 2 -->
+  </setting>
+  <setting>
+    <name>PaxPerArea</name>
+    <value>1.68</value>
+    <!-- Three class:1.09	Two class: 1.29	All Economy: 1.50 Bizjet 0.5 pax/m2 -->
+  </setting>
+  <setting>
+    <name>ScrapeAngleLOF</name>
+    <value>10</value>
+  </setting>
+  <setting>
+    <name>PaxLoadingGroups</name>
+    <value>1</value>
+  </setting>
+  <setting>
+    <name>UsableFuelVolume</name>
+    <!-- Fraction of fuel tank volume usable for fuel storage -->
+    <value>0.6</value>
+  </setting>
+  <setting>
+    <name>ElectricalStarter</name>
+    <!-- Either "yes" or "no"  -->
+    <value>yes</value>
+    <!-- [-] -->
+  </setting>
+  <setting>
+    <name>NumberOfCargodoors</name>
+    <value>2</value>
+    <!-- [-] -->
+  </setting>
+  <setting>
+    <name>AisleWidth</name>
+    <value>0.47</value>
+  </setting>
+  <setting>
+    <name>BulkMargin</name>
+    <!-- Cross-sectional area below cabin floor required before bulk is placed (m^2)-->
+    <value>0.4</value>
+    <!-- based on G650 sizing -->
+  </setting>
+  <setting>
+    <name>CargobayMargin</name>
+    <!-- Margin between the floor and the cargobay -->
+    <value>0.0</value>
+  </setting>
+  <setting>
+    <name>FreightPackingEfficiency</name>
+    <!-- Factor between used volume and available fuselage volume -->
+    <value>0.5</value>
+  </setting>
+<setting>
+    <name>MissionStepClimbSize</name>
+    <value>2000</value>
+    <!-- in feet, 1000, 2000 or 4000 ft -->
+  </setting>
+  <setting>
+    <name>MissionLoiter</name>
+    <value>30</value>
+    <!-- Loiter time in minutes -->
+  </setting>
+  <!-- in feet -->
+  <setting>
+    <name>AltitudeLoiter</name>
+    <value>4500</value>
+  </setting>
+  <!-- in km -->
+  <setting>
+    <name>MissionDiversionRange</name>
+    <value>100</value>
+  </setting>
+  <!-- in m -->
+  <setting>
+    <name>MissionDiversionAltitude</name>
+    <value>1500</value>
+  </setting>
+  <setting>
+    <name>thetarotation</name>
+    <value>0.052</value>
+  </setting>
+  <setting>
+    <name>thetatarget</name>
+    <value>0.22</value>
+  </setting>
+  <setting>
+    <name>groundfrictioncoefficient</name>
+    <value>0.02</value>
+  </setting>
+  <setting>
+    <name>brakecoefficient</name>
+    <value>0.5</value>
+  </setting>
+  <setting>
+    <name>dCDengineinoperative</name>
+    <value>0.00271</value>
+  </setting>
+  <setting>
+    <name>dCDasymmetric</name>
+    <value>0.01</value>
+  </setting>
+  <setting>
+    <name>dCDlandinggear</name>
+    <value>0.04</value>
+  </setting>
+  <setting>
+    <name>climbthrustfactor</name>
+    <value>1</value>
+  </setting>
+  <setting>
+    <name>climbpowerfactor</name>
+    <value>0.7</value>
+  </setting>
+  <setting>
+    <name>idlethrustfactor</name>
+    <value>0.07</value>
+  </setting>
+  <setting>
+    <name>descentpowerfactor</name>
+    <value>0.5</value>
+  </setting>
+  <setting>
+    <name>reversethrustfactor</name>
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>dCLspoiler</name>
+    <value>-0.3</value>
+  </setting>
+  <setting>
+    <name>dCDspoiler</name>
+    <value>0.0264</value>
+  </setting>
+  <setting>
+    <name>stepclimbrate</name>
+    <value>600</value>
+  </setting>
+  <setting>
+    <name>TailControl</name>
+    <!-- FullMoving / Adjustable  / Fixed  / JetVanes-->
+    <value>JetVanes</value>
+  </setting>
+  <setting>
+    <name>StaticMargin</name>
+    <!-- Static stability margin for HSE - default is 5% (0.05) -->
+    <value>0.02</value>
+  </setting>  
+<!-- Take-off settings -->
+  <setting>
+    <name>flapAngleTakeOff</name>
+    <value>15</value>
+  </setting>
+  <setting>
+    <name>slatAngleTakeOff</name>
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>AoATakeOff</name>
+    <value>8</value>
+  </setting>
+  <!-- Cruise settings -->
+  <setting>
+    <name>flapAngleCruise</name>
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>slatAngleCruise</name>
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>AoACruise</name>
+    <value>1</value>
+  </setting>
+  <!-- Landing settings -->
+  <setting>
+    <name>flapAngleLanding</name>
+    <value>35</value>
+  </setting>
+  <setting>
+    <name>slatAngleLanding</name>
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>AoALanding</name>
+    <value>12</value>
+  </setting>
+  <!-- Dorsal fin geometry parameters -->
+  <setting>
+    <!-- dorsal fin root length as a fraction of vertical tail root chord -->
+    <name>DorsalFinRootLengthFraction</name>
+    <value>1</value>
+  </setting>
+  <setting>
+    <name>DorsalFinLESweep</name>
+    <value>10</value>
+  </setting>
+<!-- DUCT SETTINGS -->
+  <setting>
+    <!-- MH instead of ratio, make this 1 mm-->
+    <name>FanTipClearance</name>
+    <value>0.001</value>
+  </setting>
+  <setting>
+    <name>NacelleAspectRatio</name>
+    <value>2.0</value>
+  </setting>
+  <setting>
+    <name>NacelleAspectRatioMin</name>
+    <value>1.0</value>
+  </setting>
+  <setting>
+    <name>NacelleAspectRatioMax</name>
+    <value>50</value>
+  </setting>
+  <setting>
+    <name>NacelleTcRatio</name>
+    <value>0.09</value>
+  </setting>
+  <setting>
+    <name>FanDuctOffset</name>
+    <value>0.25</value>
+  </setting>
+  <setting>
+    <name>PylonEstimationAirfoil</name>
+    <!-- Overwrites Independent setting -->
+    <value>N0012</value>
+  </setting>
+  <setting>
+    <name>MotorLocation</name>
+    <!-- Nacelle or Fuselage -->
+    <value>Nacelle</value>
+  </setting>
+  <setting>
+    <name>HTailEffectiveness</name>
+    <value>3.4</value>
+  </setting>
+  <!-- Lift gradient for the ducted fan system (DFS) -->
+  <setting>
+    <name>CLaDFSfactorDesign</name>
+    <value>1</value>
+  </setting>
+  <setting>
+    <name>FuselageClearance</name>
+    <value>0</value>
+  </setting>
+  <setting>
+    <name>MotorPowerMethod</name>
+    <!-- Raymer/LookUpTable -->
+    <value>LookUpTable</value>
+  </setting>
+  <setting>
+    <name>PropulsionWeightFactor</name>
+    <value>1.0</value>
+  </setting>
+  <setting>
+    <name>NacelleWeightFactor</name>
+    <value>1.0</value>
+  </setting>
+  <setting>
+    <name>MaxJetVaneDeflection</name>
+    <value>45</value>
+  </setting>
+  <setting>
+    <!-- Use the area of the pylon in the calculation of the horizontal tail area: true/false -->
+    <name>PylonStabilityMode</name>
+    <value>true</value>
+  </setting>
+  <setting>
+    <name>MainGearFairingDragIncrement</name>
+    <value>0.03</value>
+  </setting> 
+      <setting>
+    <name>UseAnalyticalWaveDrag</name>
+    <value>true</value>
+  </setting>
+</settings>

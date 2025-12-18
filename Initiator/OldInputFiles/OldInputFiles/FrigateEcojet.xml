@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<initiator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="initiator.xsd">
+  <aircraft>
+    <name>Frigate Eco-jet</name>
+    <description>Test aircraft for the initiator</description>
+    <missions default="primary">
+      <mission name="primary">
+        <requirement>
+          <name>Pax</name>
+          <value>302</value>
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <value>30000</value>
+        </requirement>
+        <requirement>
+          <name>NumberOfFlights</name>
+          <value>35000</value>
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.82</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>11000</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <value>3500</value>
+        </requirement>
+        <requirement>
+          <name>TakeOffDistance</name>
+          <value>1960</value>
+        </requirement>
+        <requirement>
+          <name>LandingDistance</name>
+          <value>1491</value>
+        </requirement>
+        <requirement>
+          <name>AirworthinessRegulations</name>
+          <value>FAR-25</value>
+        </requirement>
+      </mission>
+    </missions>
+    <performance>
+      <parameter>
+        <name>LDmax</name>
+        <value>18</value>
+      </parameter>
+      <parameter>
+        <name>SFC</name>
+        <value>0.6</value>
+      </parameter>
+      <parameter>
+        <name>FFStartUp</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>FFTaxi</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxLanding</name>
+        <value>2.8</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxTakeOff</name>
+        <value>2</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxClean</name>
+        <value>1.4</value>
+      </parameter>
+    </performance>
+    <configuration>
+      <parameter>
+        <name>WingAspectRatio</name>
+        <value>12</value>
+      </parameter>
+      <parameter>
+        <name>WingLocation</name>
+        <value>Low</value>
+      </parameter>
+      <parameter>
+        <name>TailType</name>
+        <value>Standard</value>
+      </parameter>
+    </configuration>
+    <type>Conventional</type>
+    <parts mainPart="Fuselage">
+      <fuselage name="Fuselage" type="StraightOval">
+        <length>47.2</length>
+        <StraightOvalWidth>7</StraightOvalWidth>
+        <StraightOvalHeight>5.05</StraightOvalHeight>
+        <NoseLength>6.5</NoseLength>
+        <position>
+          <x>0</x>
+          <y>0</y>
+          <z>0</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+      </fuselage>
+      <wing name="Main Wing" type="MainWing">
+        <span>46.55</span>
+        <rootChord>10.68</rootChord>
+        <sections>N0012,N0012,N0012</sections>
+        <sectionPositions mapType="vector">0;0.45;1</sectionPositions>
+        <tapers mapType="vector">0.53;0.22</tapers>
+        <sweeps mapType="vector">31.9;33</sweeps>
+        <twists mapType="vector">0;0;0</twists>
+        <dihedrals mapType="vector">7.5;6.8</dihedrals>
+        <sparPositions mapType="vector">0.15;0.60</sparPositions>
+        <fuelTankSpanPosition mapType="vector">0;0.9</fuelTankSpanPosition>
+        <fuelTank>true</fuelTank>
+        <symmetric>true</symmetric>
+        <mirror>false</mirror>
+        <winglets>false</winglets>
+        <position>
+          <x>16.55</x>
+          <y>0</y>
+          <z>-1.5</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+        <tcRatios mapType="vector">0.140449;0.158999;0.176666</tcRatios>
+      </wing>
+      <wing name="Horizontal Stabiliser" type="HorizontalTail">
+        <span>22.3</span>
+        <rootChord>6.03</rootChord>
+        <sections>N0012,N0012</sections>
+        <sectionPositions mapType="vector">0;1</sectionPositions>
+        <tapers mapType="vector">0.28</tapers>
+        <sweeps mapType="vector">30.3</sweeps>
+        <twists mapType="vector">0;0</twists>
+        <dihedrals mapType="vector">7.4</dihedrals>
+        <sparPositions mapType="vector">0.15;0.60</sparPositions>
+        <symmetric>true</symmetric>
+        <mirror>false</mirror>
+        <winglets>false</winglets>
+        <position>
+          <x>40.56</x>
+          <y>0</y>
+          <z>1.3</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+        <tcRatios mapType="vector">0.13267;0.104747</tcRatios>
+      </wing>
+      <wing name="Vertical Stabiliser" type="VerticalTail">
+        <span>9.9</span>
+        <rootChord>8.85</rootChord>
+        <sections>N0012,N0012</sections>
+        <sectionPositions mapType="vector">0;1</sectionPositions>
+        <tapers mapType="vector">0.37</tapers>
+        <sweeps mapType="vector">36.2</sweeps>
+        <twists mapType="vector">0;0</twists>
+        <dihedrals mapType="vector">0</dihedrals>
+        <sparPositions mapType="vector">0.15;0.60</sparPositions>
+        <symmetric>false</symmetric>
+        <position>
+          <x>37.74</x>
+          <y>0</y>
+          <z>1.3</z>
+        </position>
+        <orientation>
+          <phi>90</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+        <tcRatios mapType="vector">0.0677966;0.091617</tcRatios>
+      </wing>
+      <engine name="PS-18R-1" type="TurboFan">
+		<bypassRatio>9</bypassRatio>
+        <location>Main Wing</location>
+        <length>5.25</length>
+        <diameter>2.3</diameter>
+        <thrust>175e3</thrust>
+        <position>
+          <x>16.26</x>
+          <y>8.44</y>
+          <z>-2.12</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+      </engine>
+      <engine name="PS-18R-2" type="TurboFan">
+		<bypassRatio>9</bypassRatio>
+        <location>Main Wing</location>
+        <length>5.25</length>
+        <diameter>2.3</diameter>
+        <thrust>175e3</thrust>
+        <position>
+          <x>16.26</x>
+          <y>-8.44</y>
+          <z>-2.12</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+      </engine>
+    </parts>
+  </aircraft>
+  <moduleInputs>
+    <input module="FuselageWeightEstimation">
+      <MaximumCabinDifferentialPressure>8.65</MaximumCabinDifferentialPressure>
+      <MinimumGageThickness>0.00091</MinimumGageThickness>
+    </input>
+  </moduleInputs>
+  <moduleResults>
+    <result module="PreliminarySizing">
+      <ready>yes</ready>
+    </result>
+    <result module="Class1WeightEstimation">
+      <FFMission>0.071251</FFMission>
+      <FFRes>0</FFRes>
+      <Total>
+        <MTOM>128e3</MTOM>
+        <OEM>72.6e3</OEM>
+        <FM>40e3</FM>
+        <ZFM>78e3</ZFM>
+        <DLM>100e3</DLM>
+      </Total>
+    </result>
+  </moduleResults>
+  <settings source="settings.xml">
+  </settings>
+</initiator>

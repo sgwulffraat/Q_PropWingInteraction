@@ -1,0 +1,14 @@
+AVL Unix
+
+Linux:
+- gfortran
+- X11 development libraries (depending on Linux distro)
+
+OSX:
+- Apple's Developer Tools (Xcode from the App Store)
+- XQuartz
+- homebrew https://brew.sh/
+- gfortran brew install gcc
+
+Follow build instructions in AVL source package (use the gfortranDP files)
+For portability, the program should be compiled statically.

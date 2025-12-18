@@ -1,0 +1,39 @@
+Wing
+# AVL input file
+
+# Mach
+0.1
+
+# iYsym iZsym Zsym
+0 0 0 
+# Sref Cref Bref
+94.325 2.9394 34.3
+# Xref Yref Zref
+0 0 0
+
+# ==========================================================
+#                         WING 
+# ==========================================================
+SURFACE
+MainWing
+# Nchord Cspace [ Nspan Sspace ] 
+12 1.0 30 1.0
+# Wing is symmetrical to y=0
+YDUPLICATE
+0
+INDEX
+1
+ANGLE
+0
+# ----------------------------------------------------------
+SECTION
+# Xle Yle Zle Chord Ainc
+0 0 0 4 0
+AFILE
+ATR72Smoothed.dat
+# ----------------------------------------------------------
+SECTION
+# Xle Yle Zle Chord Ainc
+4 17.15 0 1.5 0
+AFILE
+ATR72Smoothed.dat

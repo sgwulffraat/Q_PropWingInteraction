@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<settings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="settings.xsd">
+  <include source="designSettings.xml" priority="102" />
+  <include source="moduleSettings.xml" priority="101" />
+  <include source="programSettings.xml" priority="100" />
+</settings>

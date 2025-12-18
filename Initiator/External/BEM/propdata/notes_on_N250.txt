@@ -1,0 +1,150 @@
+Christian Alba
+not reported the flow conditions, but I assume ISA
+I adopted the following sections placed at the following r/R:
+A(0.1600), D(0.265), I(0.44), M(0.58), Q(0.72), T(0.825), V(0.895) X(0.965)
+
+I assume 10k RPM, having checked against motor power curve that it makes sense.
+Seen this, J=0.4 would entail 27.09m/s, J=1.8 --> 121.92 m/s.
+So let's assume 80m/s, so that tip mach number turns out to be 0.67.
+Assuming 10k RPM and 80m/s, Re is:
+A = 1.9496e+05
+D = 2.0983e+05
+I = 2.4989e+05
+M = 3.0893e+05
+Q = 3.7077e+05
+T = 3.9524e+05
+X = 2.8106e+05
+
+With these above assumptions these are the 7 profiles tried, and they suck!
+prop.profiles.p1.Xisection = 0.16 ; % r/R of the section at issue
+prop.profiles.p1.A0deg = -1.58;
+prop.profiles.p1.dCLdA =  5.819;
+prop.profiles.p1.CLmax = 0.8;
+prop.profiles.p1.CLmin = -0.5;
+prop.profiles.p1.dCLdAstall = 1;
+prop.profiles.p1.dCLstall = 0.5;
+prop.profiles.p1.Cmconst = -0.15;
+prop.profiles.p1.Mcrit = 0.8;
+prop.profiles.p1.CDmin = 0.024;
+prop.profiles.p1.CLCDmin = 0.2;
+prop.profiles.p1.dCDdCL2 =0.0338;
+prop.profiles.p1.REref =1.9496e+05;
+prop.profiles.p1.REexp = -1;
+
+%% 
+
+prop.profiles.p2.Xisection = 0.265; % r/R of the section at issue
+prop.profiles.p2.A0deg = -2.45;
+prop.profiles.p2.dCLdA = 6.3;
+prop.profiles.p2.CLmax = 1.45;
+prop.profiles.p2.CLmin = -0.7;
+prop.profiles.p2.dCLdAstall = 0;
+prop.profiles.p2.dCLstall = 0.05;
+prop.profiles.p2.Cmconst = -0.15;
+prop.profiles.p2.Mcrit = 0.8;
+prop.profiles.p2.CDmin = 0.0147;
+prop.profiles.p2.CLCDmin = 0.4437;
+prop.profiles.p2.dCDdCL2 =0.0198;
+prop.profiles.p2.REref = 2.0983e+05;
+prop.profiles.p2.REexp = -1;
+
+%% 
+
+prop.profiles.p3.Xisection = 0.44; % r/R of the section at issue
+prop.profiles.p3.A0deg = -4;
+prop.profiles.p3.dCLdA = 5.8058;
+prop.profiles.p3.CLmax = 1.45;
+prop.profiles.p3.CLmin = -0.4;
+prop.profiles.p3.dCLdAstall = 1;
+prop.profiles.p3.dCLstall = 0.15;
+prop.profiles.p3.Cmconst = -0.15;
+prop.profiles.p3.Mcrit = 0.8;
+prop.profiles.p3.CDmin = 0.0093;
+prop.profiles.p3.CLCDmin = 0.03405;
+prop.profiles.p3.dCDdCL2 = 0.0125;
+prop.profiles.p3.REref =2.4989e+05;
+prop.profiles.p3.REexp = -1;
+
+%% 
+
+prop.profiles.p4.Xisection = 0.58; % r/R of the section at issue
+prop.profiles.p4.A0deg = -4.7;
+prop.profiles.p4.dCLdA = 5.7605;
+prop.profiles.p4.CLmax = 1.5;
+prop.profiles.p4.CLmin = -0.4;
+prop.profiles.p4.dCLdAstall = 0.5;
+prop.profiles.p4.dCLstall = 0.15;
+prop.profiles.p4.Cmconst = -0.15;
+prop.profiles.p4.Mcrit = 0.8;
+prop.profiles.p4.CDmin = 0.0095;
+prop.profiles.p4.CLCDmin = 0.65;
+prop.profiles.p4.dCDdCL2 =0.0219;
+prop.profiles.p4.REref = 3.0893e+05;
+prop.profiles.p4.REexp = -1;
+
+%% 
+
+prop.profiles.p5.Xisection = 0.72; % r/R of the section at issue
+prop.profiles.p5.A0deg = -5;
+prop.profiles.p5.dCLdA = 5.4;
+prop.profiles.p5.CLmax = 1.5;
+prop.profiles.p5.CLmin = -0.5;
+prop.profiles.p5.dCLdAstall = 0.1;
+prop.profiles.p5.dCLstall = 0.19;
+prop.profiles.p5.Cmconst = -0.15;
+prop.profiles.p5.Mcrit = 0.8;
+prop.profiles.p5.CDmin = 0.0083;
+prop.profiles.p5.CLCDmin = 0.83;
+prop.profiles.p5.dCDdCL2 = 0.0312;
+prop.profiles.p5.REref = 3.7077e+05;
+prop.profiles.p5.REexp = -1;
+
+%%
+
+prop.profiles.p6.Xisection = 0.825; % r/R of the section at issue
+prop.profiles.p6.A0deg = -5.6;
+prop.profiles.p6.dCLdA = 5.7081;
+prop.profiles.p6.CLmax = 1.45;
+prop.profiles.p6.CLmin = -0.5;
+prop.profiles.p6.dCLdAstall = 0.1;
+prop.profiles.p6.dCLstall = 0.6;
+prop.profiles.p6.Cmconst = -0.15;
+prop.profiles.p6.Mcrit = 0.8;
+prop.profiles.p6.CDmin = 0.0074;
+prop.profiles.p6.CLCDmin = 0.7670;
+prop.profiles.p6.dCDdCL2 = 0.0344;
+prop.profiles.p6.REref = 3.9524e+05;
+prop.profiles.p6.REexp = -1;
+
+%%
+
+prop.profiles.p7.Xisection = 0.965; % r/R of the section at issue
+prop.profiles.p7.A0deg = -3;
+prop.profiles.p7.dCLdA = 5.4074;
+prop.profiles.p7.CLmax = 1.37;
+prop.profiles.p7.CLmin = -0.5;
+prop.profiles.p7.dCLdAstall = 0.1;
+prop.profiles.p7.dCLstall = 0.45;
+prop.profiles.p7.Cmconst = -0.15;
+prop.profiles.p7.Mcrit = 0.8;
+prop.profiles.p7.CDmin = 0.0086;
+prop.profiles.p7.CLCDmin = 0.6596;
+prop.profiles.p7.dCDdCL2 = 0.0395;
+prop.profiles.p7.REref = 2.8106e+05;
+prop.profiles.p7.REexp = -1;
+
+
+
+If instead I assume V = 50m/s
+J = 0.4 --> 18455 rpm
+J = 1.8 --> 4101 rpm
+
+A = 1.1573e+05 to 1.7867e+05   --> 147200
+D = 1.1744e+05 to 2.4613e+05   --> 181785
+I = 1.2721e+05 to 3.6296e+05   --> 245085
+M = 1.4860e+05 to 4.8707e+05   --> 317835
+Q = 1.7129e+05 to 6.1252e+05   --> 391905
+T = 1.7857e+05 to 6.6785e+05   --> 423210
+V = 1.6197e+05 to 6.2006e+05   --> 391015
+X = 1.2421e+05 to 4.8478e+05   --> 304495
+

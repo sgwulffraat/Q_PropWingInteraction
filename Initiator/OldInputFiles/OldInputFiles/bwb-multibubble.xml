@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<initiator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="initiator.xsd">
+  <aircraft>
+    <name>Multi-Bubble Blended Wing Body Aircraft</name>
+    <description>Test aircraft for the initiator</description>
+    <type>BlendedWingBody</type>
+    <missions default="primary">
+      <mission name="primary">
+        <requirement>
+          <name>Pax</name>
+          <value>300</value>
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <value>14000</value>
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.78</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>11280</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <value>5900</value>
+        </requirement>
+        <requirement>
+          <name>TakeOffDistance</name>
+          <value>2600</value>
+        </requirement>
+        <requirement>
+          <name>LandingDistance</name>
+          <value>2000</value>
+        </requirement>
+        <requirement>
+          <name>AirworthinessRegulations</name>
+          <value>FAR-25</value>
+        </requirement>
+      </mission>
+    </missions>
+    <performance>
+      <parameter>
+        <name>LDmax</name>
+        <value>18</value>
+      </parameter>
+      <parameter>
+        <name>SFC</name>
+        <value>0.55</value>
+      </parameter>
+      <parameter>
+        <name>FFStartUp</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>FFTaxi</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxLanding</name>
+        <value>1.4</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxTakeOff</name>
+        <value>1.1</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxClean</name>
+        <value>0.7</value>
+      </parameter>
+    </performance>
+    <configuration>
+      <parameter>
+        <name>WingAspectRatio</name>
+        <value>4.0</value>
+      </parameter>
+      <parameter>
+        <name>Winglets</name>
+        <value>yes</value>
+      </parameter>
+    </configuration>
+    <parts mainPart="Main Wing">
+      <wing name="Main Wing" type="MainWing">
+            </wing>
+      <fuselage name="Multi-Bubble Fuselage" type="MultiBubble">
+            </fuselage>
+      <engine name="CFM56-1" type="TurboFan">
+        <location>Main Wing</location>
+		<bypassRatio>6</bypassRatio>
+      </engine>
+      <engine name="CFM56-2" type="TurboFan">
+        <location>Main Wing</location>
+		<bypassRatio>6</bypassRatio>
+      </engine>
+      <engine name="CFM56-3" type="TurboFan">
+        <location>Main Wing</location>
+		<bypassRatio>6</bypassRatio>
+      </engine>
+    </parts>
+  </aircraft>
+  <settings source="settings.xml">
+    <setting>
+      <name>SingleEngineSpanLocation</name>
+      <!-- span fraction -->
+      <value>0.2</value>
+    </setting>
+    <setting>
+      <name>WingetAspectRatio</name>
+      <!-- span fraction -->
+      <value>3.5</value>
+    </setting>
+    <setting>
+      <name>WingletAngle</name>
+      <value>70</value>
+    </setting>
+    <setting>
+      <name>WingletToeInAngle</name>
+      <value>5</value>
+    </setting>
+  </settings>
+</initiator>

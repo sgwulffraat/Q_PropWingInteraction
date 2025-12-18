@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<initiator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="initiator.xsd">
+  <aircraft>
+    <name>G650</name>
+    <description>Empty Initiator file based on Gulfstream G650</description>
+    <missions default="Max payload">
+      <mission name="Max payload">
+        <requirement>
+          <name>Pax</name>
+          <value>18</value>
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <!-- max payload 2948 -->
+          <value>2948</value>
+        </requirement>
+        <requirement>
+          <name>CargoMass</name>
+          <value>0</value>
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.85</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>12500</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <value>11500</value>
+          <!-- max: 12964 @ 816 kg payload, 11500 @ 2948 kg-->
+        </requirement>
+        <requirement>
+          <name>TakeOffDistance</name>
+          <value>1786</value>
+        </requirement>
+        <requirement>
+          <name>LandingDistance</name>
+          <value>1000</value>
+        </requirement>
+        <requirement>
+          <name>NumberOfFlights</name>
+          <!-- check -->
+          <value>100000</value>
+        </requirement>
+        <requirement>
+          <name>AirworthinessRegulations</name>
+          <value>FAR-25</value>
+        </requirement>
+        <requirement>
+          <name>TimeToClimb</name>
+          <!-- Time to climb to a specified altitude -->
+          <value mapType="vector">10;4000</value>
+          <!-- Time [minutes] ; Altitude [meter]     -->
+        </requirement>
+        <requirement>
+          <name>LoiterTime</name>
+          <value>30</value>
+        </requirement>
+        <requirement>
+          <name>DivRange</name>
+          <!-- cruise speed x loiter time-->
+          <value>490</value>
+        </requirement>
+        <requirement>
+          <name>AirportClassification</name>
+          <value>FAA-VI</value>
+        </requirement>
+      </mission>
+    </missions>
+    <performance>
+      <parameter>
+        <name>LDmax</name>
+        <value>19</value>
+      </parameter>
+      <parameter>
+        <name>SFC</name>
+        <!-- Rolce-Royce BR725A1-12 : 0.53-->
+        <value>0.53</value>
+      </parameter>
+      <parameter>
+        <name>FFStartUp</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>FFTaxi</name>
+        <value>0.995</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxLanding</name>
+        <!-- Based on V_landing=40 m/s, W_ZF=30000, S=119 -->
+        <value>2.52</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxTakeOff</name>
+        <!-- 1.47 based on V_takeoff=50m/s-->
+        <value>1.47</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxClean</name>
+        <value>1.2</value>
+      </parameter>
+    </performance>
+    <configuration>
+      <parameter>
+        <name>WingAspectRatio</name>
+        <value>6.8</value> <!-- 7.72 with winglets -->
+      </parameter>
+      <parameter>
+        <name>WingLocation</name>
+        <value>Low</value>
+      </parameter>
+      <parameter>
+        <name>TailType</name>
+        <value>TTail</value>
+      </parameter>
+      <parameter>
+        <name>RootAirfoil</name>
+        <value>HSNLF_0213</value>
+      </parameter>
+      <parameter>
+        <name>KinkAirfoil</name>
+        <value>HSNLF_0213</value>
+      </parameter>
+      <parameter>
+        <name>TipAirfoil</name>
+        <value>HSNLF_0213</value>
+      </parameter>
+      <parameter>
+        <name>SupercriticalAirfoil</name>
+        <value>1.02</value>
+      </parameter>
+      <parameter>
+        <name>HasKink</name>
+        <value>False</value>
+      </parameter>
+      <parameter>
+        <name>Winglets</name>
+        <value>true</value>
+      </parameter>
+      <parameter>
+        <name>Freight</name>
+        <value>True</value>
+      </parameter>
+      <parameter>
+        <name>FuselageTank</name>
+        <value>true</value>
+      </parameter>
+	  <parameter>
+		<name>CompositeStructures</name>
+		<!-- Fuselage,Wing,Empennage-->
+		<value mapType="vector">0;0;1</value>
+	  </parameter>
+    </configuration>
+    <parts mainPart="Fuselage">
+      <fuselage name="Fuselage" type="Conventional">
+        <paxDivision mapType="vector">1</paxDivision>
+        <cabins>
+          <cabin name="Cabin1">
+            <class>
+              <name>FC</name>
+              <seatingArr mapType="vector">1;1</seatingArr>
+              <!-- Dimensions: Seat width, arm rest width, seat pitch, seatbackspace, legspace (last 2 unused) -->
+              <seatingDim mapType="vector">0.55;0.15;1;0.25;0.3</seatingDim>
+            </class>
+            <classDistribution mapType="vector">1;0;0;0</classDistribution>
+            <!-- FC;BC;ECP;EC -->
+          </cabin>
+        </cabins>
+      </fuselage>
+      <wing name="Main Wing" type="MainWing">
+            </wing>
+      <wing name="Horizontal Stabiliser" type="HorizontalTail">
+            </wing>
+      <wing name="Vertical Stabiliser" type="VerticalTail">
+            </wing>
+	  <dorsalFin name="Dorsal Fin" type="DorsalFin">
+            </dorsalFin>
+      <engine name="Engine-1" type="TurboFan">
+        <location>Fuselage</location>
+		<LocationFracs mapType="vector">0.9;-0.25;0;0.7</LocationFracs>
+        <bypassRatio>4.4</bypassRatio>
+      </engine>
+      <engine name="Engine-2" type="TurboFan">
+        <location>Fuselage</location>
+		<LocationFracs mapType="vector">0.9;-0.25;0;0.7</LocationFracs>
+        <bypassRatio>4.4</bypassRatio>
+      </engine>
+    </parts>
+  </aircraft>
+  <runList>DesignConvergence,ReportWriter,PlotTool</runList>
+  <settings source="settings_G650.xml">
+    </settings>
+  <moduleInputs>
+    <input module="PlotTool">
+      <plotModules>Geometry,DesignConvergence</plotModules>
+    </input>
+    <input module="FuselageConfigurator">
+      <Circularity>0.90</Circularity>
+    </input>
+	<input module="GeometryEstimation">
+      <WingTaper>0.2</WingTaper>
+	  <WingTcRatios mapType="vector">0.12;0.10</WingTcRatios>
+    </input>
+	<input module="HorizontalStabilityEstimation">
+      <MainWingXPosition>0.35</MainWingXPosition>
+    </input>
+	<input module="EngineModel">
+      <SFC>0.53</SFC>
+    </input>
+  </moduleInputs>
+</initiator>

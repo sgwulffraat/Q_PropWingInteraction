@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<settings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="settings.xsd">
+  <setting>
+    <name>TailBluntness</name>
+    <!-- Scaling of nose (0:point, 1: blunt)-->
+    <value>0.7</value>
+  </setting>
+  <setting>
+    <name>MainWingXPosition</name>
+    <!-- MainPart fraction -->
+    <value>0.42</value>
+  </setting>
+  <setting>
+    <name>MainWingYPosition</name>
+    <!-- MainPart fraction - half fuse diam -->
+    <value>1.4</value>
+  </setting>
+  <setting>
+    <name>BWBliftDist</name>
+    <value>Elip</value>
+  </setting>
+</settings>

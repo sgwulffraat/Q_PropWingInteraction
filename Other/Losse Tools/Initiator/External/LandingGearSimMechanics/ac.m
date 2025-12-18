@@ -1,0 +1,54 @@
+classdef ac < hgsetget
+  properties
+    MRM
+    MLM
+    ApproachSpeed
+    ACNsFlex
+    ACNsRigid
+    Height
+    LoadCGfwd
+    LoadCGaft
+    NumStruts
+    FeasibleBogies
+    MinNWheelsSolution
+    TotalNWheelsFeasible
+    WingGear
+    FuseGear
+    NoseGear
+    Tyre
+    TyreId
+    TyreWidth
+    TyreDiameter
+    TyreStaticDiameter
+    TyrePressure
+    TyreRatedLoad
+    TyreWeight
+    RimWidth
+    RimDiameter
+    RimWeight
+    RimFlangeHeight
+    StrutPistonArea
+    LandingLoadFactor
+    BrakeVolume
+    BrakeWeight
+    polyN
+    StrutP1
+    StrutP2
+    StrutV1
+    StrutV2
+    StrutV3
+    StrutStaticLoad
+    StrutCompressedG
+    ShockStroke
+    ShockStaticStroke
+    MaxGearSparCxxZ
+    MinPistonLength
+    PistonOrificeA
+    ShockEfficiency
+  end
+  methods
+     
+  end
+   
+   
+end

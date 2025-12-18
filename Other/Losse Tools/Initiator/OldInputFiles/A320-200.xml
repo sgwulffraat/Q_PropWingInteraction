@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<initiator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="initiator.xsd">
+  <aircraft>
+    <name>A320-200</name>
+    <description>Empty Initiator file based on Airbus A320-200</description>
+    <missions default="Mission I">
+      <mission name="Mission I">
+        <!-- Roux: 2870 km with 20536 kg -->
+        <requirement>
+          <name>Pax</name>
+          <value>156</value>
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <value>20536</value>
+          <!-- old value: 20400 -->
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.78</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>11280</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <value>3917</value>
+          <!-- old value: 3940 -->
+        </requirement>
+        <requirement>
+          <name>TakeOffDistance</name>
+          <!-- <value>2180</value> -->
+          <value>1938</value>
+        </requirement>
+		<!-- <requirement> -->
+          <!-- <name>LandingDistance</name> -->
+          <!-- <value>1480</value> -->
+        <!-- </requirement> -->
+		<requirement>
+          <name>ApproachSpeed</name>
+          <value>70</value> --> <!-- m/s (136 kt) -->
+        </requirement> -->
+        <requirement>
+          <name>NumberOfFlights</name>
+          <value>100000</value>
+        </requirement>
+        <requirement>
+          <name>AirworthinessRegulations</name>
+          <value>FAR-25</value>
+        </requirement>
+        <requirement>
+          <name>TimeToClimb</name>
+          <!-- Time to climb to a specified altitude -->
+          <value mapType="vector">10;4000</value>
+          <!-- Time [minutes] ; Altitude [meter]     -->
+        </requirement>
+        <requirement>
+          <name>LoiterTime</name>
+          <value>30</value>
+        </requirement>
+        <requirement>
+          <name>DivRange</name>
+          <value>370</value>
+        </requirement>
+        <requirement>
+          <name>AirportClassification</name>
+          <value>FAA-III</value>
+        </requirement>
+      </mission>
+      <mission name="Mission II">
+        <!-- Roux: 5149 km with 13769 kg-->
+        <!-- removed 144 pax requirement -->
+        <requirement>
+          <name>Pax</name>
+          <value>130</value>
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <value>13769</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <value>5149</value>
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.78</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>11280</value>
+        </requirement>
+      </mission>
+      <!--<mission name="Manual Ferry"> 
+                <requirement>
+                    <name>PayloadMass</name>
+                    <value>0</value> 
+                </requirement>
+				<requirement>
+                    <name>Range</name>
+                    <value>8000</value> 
+                </requirement>
+				<requirement>
+                    <name>CruiseMach</name>
+                    <value>0.75</value>
+                </requirement>
+                <requirement>
+                    <name>Altitude</name>
+                    <value>10280</value>
+                </requirement>
+            </mission>-->
+    </missions>
+    <performance>
+      <parameter>
+        <name>LDmax</name>
+        <value>18</value>
+      </parameter>
+      <parameter>
+        <name>SFC</name>
+        <value>0.6</value>
+      </parameter>
+      <parameter>
+        <name>FFStartUp</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>FFTaxi</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxLanding</name>
+        <value>2.8</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxTakeOff</name>
+        <value>2.2</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxClean</name>
+        <value>1.6</value>
+      </parameter>
+    </performance>
+    <configuration>
+      <parameter>
+        <name>WingAspectRatio</name>
+        <value>9.5</value>
+      </parameter>
+      <parameter>
+        <name>WingLocation</name>
+        <value>Low</value>
+      </parameter>
+	  <parameter>
+        <name>HasKink</name>
+        <value>1</value>
+      </parameter>
+      <parameter>
+        <name>TEinboardSweep</name>
+        <value>0</value>
+      </parameter>
+      <parameter>
+        <name>TailType</name>
+        <value>Standard</value>
+      </parameter>
+      <parameter>
+        <name>RootAirfoil</name>
+        <value>SC20414</value>
+      </parameter>    
+	  <parameter>
+        <name>KinkAirfoil</name>
+        <value>SC20412</value>
+      </parameter>
+      <parameter>
+        <name>KinkTwist</name><!-- twist angle at kink, code will consider wing incidence-->
+        <value>-3</value>
+      </parameter>
+	  <parameter>
+        <name>TipAirfoil</name>
+        <value>SC20410</value>
+      </parameter>
+	  <parameter>
+        <name>TipTwist</name><!-- twist angle at tip, code will consider wing incidence and possible kink twist-->
+        <value>-1.2</value>
+      </parameter>
+      <parameter>
+        <name>SupercriticalAirfoil</name>
+        <value>1.1</value>
+      </parameter>
+      <parameter>
+        <name>Freight</name>
+        <value>false</value>
+      </parameter>
+      <parameter>
+        <name>FuselageTank</name>
+        <value>false</value>
+      </parameter>
+	  <parameter>
+		<name>CompositeStructures</name>
+		<!-- Fuselage,Wing,Empennage-->
+		<value mapType="vector">0;0;1</value>
+	  </parameter>
+    </configuration>
+    <parts mainPart="Fuselage">
+      <fuselage name="Fuselage" type="Conventional">
+        <paxDivision mapType="vector">1</paxDivision>
+        <!-- should sum to 1 -->
+        <!-- Based on A320 Europe, Lufthansa (SeatGuru) -->
+        <!-- http://www.seatguru.com/airlines/Lufthansa/Lufthansa_Airbus_A320-200_NEK.php -->
+        <!-- Dimensions: Seat width, arm rest width, seat pitch, seatbackspace, legspace (last 2 unused) -->
+        <cabins>
+          <cabin name="Cabin1">
+            <class>
+              <name>FC</name>
+              <seatingArr mapType="vector">2;2</seatingArr>
+              <seatingDim mapType="vector">0.57;0.078;0.914;0.8;0.3</seatingDim>
+            </class>
+            <class>
+              <name>EC</name>
+              <seatingArr mapType="vector">3;3</seatingArr>
+              <seatingDim mapType="vector">0.46;0.048;0.813;0.8;0.3</seatingDim>
+            </class>
+            <classDistribution mapType="vector">0.08;0;0;0.92</classDistribution>
+          </cabin>
+        </cabins>
+      </fuselage>
+      <wing name="Main Wing" type="MainWing">
+        <!--<flapLayout mapType="vector">1;2</flapLayout>-->
+      </wing>
+      <wing name="Horizontal Stabiliser" type="HorizontalTail">
+            </wing>
+      <wing name="Vertical Stabiliser" type="VerticalTail">
+            </wing>
+      <engine name="Engine-1" type="TurboFan" distributed="false">
+        <location>Main Wing</location>
+		<LocationFracs mapType="vector">0;0.34;-0.5;-0.85</LocationFracs>
+        <bypassRatio>5.7</bypassRatio>
+		<motor name = "Turbine-1" type='Turbine'></motor>
+		<fan name="Fan-1" type='Fan'></fan>
+      </engine>
+      <engine name="Engine-2" type="TurboFan" distributed="false">
+        <location>Main Wing</location>
+		<LocationFracs mapType="vector">0;-0.34;-0.5;-0.85</LocationFracs>
+        <bypassRatio>5.7</bypassRatio>
+		<motor name="Turbine-2" type='Turbine'></motor>
+		<fan name="Fan-2" type='Fan'></fan>
+      </engine>
+    </parts>
+  </aircraft>
+  <runList>DesignConvergence,PlotTool</runList>
+  <settings source="settings_A320-200.xml">
+  	<setting>
+		<name>WingIncidence</name>  <!-- Main wing incidence angle, 3.7 from obert degree default-->
+		<value>3.7</value>
+	</setting>
+    </settings>
+  <moduleInputs>
+    <input module="PlotTool">
+      <plotModules>Geometry,DesignConvergence</plotModules>
+    </input>
+  </moduleInputs>
+</initiator>

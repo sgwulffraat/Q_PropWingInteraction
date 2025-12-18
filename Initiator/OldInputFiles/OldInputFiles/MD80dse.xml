@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<initiator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="initiator.xsd">
+    <aircraft>
+        <name>MD80</name>
+        <description>Empty Initiator file based on McDonnell Douglas MD-80</description>
+        <missions default="Max payload">
+            <mission name="Max payload">
+                <requirement>
+                    <name>Pax</name>
+                    <value>155</value>
+                </requirement>
+                <requirement>
+                    <name>PayloadMass</name>
+                    <value>18236</value>
+                </requirement>
+                <requirement>
+                    <name>CruiseMach</name>
+                    <value>0.76</value>
+                </requirement>
+                <requirement>
+                    <name>Altitude</name>
+                    <value>10668</value>
+                </requirement>
+                <requirement>
+                    <name>Range</name>
+                    <value>3359</value>
+                </requirement>
+                <requirement>
+                    <name>TakeOffDistance</name>
+                    <value>2195</value>
+                </requirement>
+                <requirement>
+                    <name>LandingDistance</name>
+                    <value>1481</value>
+                </requirement>
+                <requirement>
+                    <name>NumberOfFlights</name>
+                    <value>100000</value>
+                </requirement>
+                <requirement>
+                    <name>AirworthinessRegulations</name>
+                    <value>FAR-25</value>
+                </requirement>
+                <requirement>
+                    <name>TimeToClimb</name>					<!-- Time to climb to a specified altitude -->
+                    <value mapType="vector">10;4000</value>	<!-- Time [minutes] ; Altitude [meter]     -->
+                </requirement>
+				<requirement>
+                    <name>LoiterTime</name>
+                    <value>30</value>
+                </requirement>
+                <requirement>
+                    <name>DivRange</name>
+                    <value>500</value>
+                </requirement>
+            </mission>
+        </missions>
+        <performance>
+            <parameter>
+                <name>LDmax</name>
+                <value>16</value>
+            </parameter>
+            <parameter>
+                <name>SFC</name>
+                <value>0.5</value>
+            </parameter>
+            <parameter>
+                <name>FFStartUp</name>
+                <value>0.990</value>
+            </parameter>
+            <parameter>
+                <name>FFTaxi</name>
+                <value>0.990</value>
+            </parameter>
+            <parameter>
+                <name>CLmaxLanding</name>
+                <value>3.2</value>
+            </parameter>
+            <parameter>
+                <name>CLmaxTakeOff</name>
+                <value>2.2</value>
+            </parameter>
+            <parameter>
+                <name>CLmaxClean</name>
+                <value>1.2</value>
+            </parameter>
+        </performance>
+        <configuration>
+            <parameter>
+                <name>WingAspectRatio</name>
+                <value>9.62</value>
+            </parameter>
+            <parameter>
+                <name>WingLocation</name>
+                <value>Low</value>
+            </parameter>
+            <parameter>
+                <name>TailType</name>
+                <value>TTail</value>
+            </parameter>
+            <parameter>
+                <name>RootAirfoil</name>
+                <value>boeing-a</value>
+            </parameter>
+            <parameter>
+                <name>KinkAirfoil</name>
+                <value>boeing-b</value>
+            </parameter>
+            <parameter>
+                <name>TipAirfoil</name>
+                <value>boeing-c</value>
+            </parameter>
+        </configuration>
+        <parts mainPart="Fuselage">
+            <fuselage name="Fuselage" type="Conventional">
+            </fuselage>
+            <wing name="Main Wing" type="MainWing">
+            </wing>
+            <wing name="Horizontal Stabiliser" type="HorizontalTail">
+            </wing>
+            <wing name="Vertical Stabiliser" type="VerticalTail">
+            </wing>
+            <engine name="Engine-1" type="TurboFan">
+                <location>Fuselage</location>
+                <bypassRatio>6.0</bypassRatio>
+            </engine>
+            <engine name="Engine-2" type="TurboFan">
+                <location>Fuselage</location>
+                <bypassRatio>6.0</bypassRatio>
+            </engine>
+        </parts>
+    </aircraft>
+    <runList>DesignConvergence,ReportWriter,PlotTool</runList>
+    <settings source="settings.xml">
+    </settings>
+    <moduleInputs>
+        <input module="PlotTool">
+            <plotModules>Geometry,DesignConvergence</plotModules>
+        </input>
+    </moduleInputs>
+</initiator>

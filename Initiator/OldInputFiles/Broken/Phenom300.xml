@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<initiator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="initiator.xsd">
+  <aircraft>
+    <name>Phenom300</name>
+    <description>Empty Initiator file based on Embraer Phenom 300</description>
+    <missions default="Max payload">
+      <mission name="Max payload">
+        <requirement>
+          <name>Pax</name>
+          <!-- 1-2 crew + 6-10 pasengers -->
+          <value>10</value>
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+          <!-- 2.38 cubic meter stowage-->
+          <value>1096</value>
+        </requirement>
+        <requirement>
+          <name>CargoMass</name>
+          <value>0</value>
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.78</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>12500</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+          <!-- Janes: 3613 @ six pax -->
+          <value>3650</value>
+        </requirement>
+        <requirement>
+          <name>TakeOffDistance</name>
+          <value>1128</value>
+        </requirement>
+        <requirement>
+          <name>LandingDistance</name>
+          <value>900</value>
+        </requirement>
+        <requirement>
+          <name>NumberOfFlights</name>
+          <!-- check -->
+          <value>100000</value>
+        </requirement>
+        <requirement>
+          <name>AirworthinessRegulations</name>
+          <value>FAR-25</value>
+        </requirement>
+        <requirement>
+          <name>TimeToClimb</name>
+          <!-- Time to climb to a specified altitude -->
+          <value mapType="vector">10;4000</value>
+          <!-- Time [minutes] ; Altitude [meter]     -->
+        </requirement>
+        <requirement>
+          <name>LoiterTime</name>
+          <value>30</value>
+        </requirement>
+        <requirement>
+          <name>DivRange</name>
+          <!-- cruise speed x loiter time-->
+          <value>490</value>
+        </requirement>
+        <requirement>
+          <name>AirportClassification</name>
+          <value>FAA-VI</value>
+        </requirement>
+      </mission>
+    </missions>
+    <performance>
+      <parameter>
+        <name>LDmax</name>
+        <value>19</value>
+      </parameter>
+      <parameter>
+        <name>SFC</name>
+        <!-- Pratt & Whitney PW535-E: 0.44 -->
+        <value>0.62</value>
+      </parameter>
+      <parameter>
+        <name>FFStartUp</name>
+        <value>0.990</value>
+      </parameter>
+      <parameter>
+        <name>FFTaxi</name>
+        <value>0.995</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxLanding</name>
+        <value>2.52</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxTakeOff</name>
+        <!-- 1.47 based on V_takeoff=50m/s-->
+        <value>1.47</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxClean</name>
+        <value>1.2</value>
+      </parameter>
+    </performance>
+    <configuration>
+      <parameter>
+        <name>WingAspectRatio</name>
+        <!-- W/S=286 kg/m^2, MTOM=8150 kg, so S=28.50. span=15.91 -->
+        <value>8.88</value>
+      </parameter>
+      <parameter>
+        <name>WingLocation</name>
+        <value>Low</value>
+      </parameter>
+      <parameter>
+        <name>TailType</name>
+        <value>TTail</value>
+      </parameter>
+      <parameter>
+        <name>RootAirfoil</name>
+        <value>HSNLF_0213</value>
+      </parameter>
+      <parameter>
+        <name>KinkAirfoil</name>
+        <value>HSNLF_0213</value>
+      </parameter>
+      <parameter>
+        <name>TipAirfoil</name>
+        <value>HSNLF_0213</value>
+      </parameter>
+      <parameter>
+        <name>SupercriticalAirfoil</name>
+        <value>1.05</value>
+      </parameter>
+      <parameter>
+        <name>HasKink</name>
+        <value>true</value>
+      </parameter>
+      <parameter>
+        <name>TEinboardSweep</name>
+        <value>0</value>
+      </parameter>
+      <parameter>
+        <name>Winglets</name>
+        <value>true</value>
+      </parameter>
+      <parameter>
+        <name>Freight</name>
+        <value>True</value>
+      </parameter>
+      <parameter>
+        <name>FuselageTank</name>
+        <value>true</value>
+      </parameter>
+	  <parameter>
+		<name>CompositeStructures</name>
+		<!-- Fuselage,Wing,Empennage-->
+		<value mapType="vector">0;0;1</value>
+	  </parameter>
+    </configuration>
+    <parts mainPart="Fuselage">
+      <fuselage name="Fuselage" type="Conventional">
+        <paxDivision mapType="vector">1</paxDivision>
+        <cabins>
+          <cabin name="Cabin1">
+            <class>
+              <name>EC</name>
+              <seatingArr mapType="vector">1;1</seatingArr>
+              <!-- Dimensions: Seat width, arm rest width, seat pitch, seatbackspace, legspace (last 2 unused) -->
+              <seatingDim mapType="vector">0.45;0.02;0.9;0.25;0.3</seatingDim>
+            </class>
+            <classDistribution mapType="vector">0;0;0;1</classDistribution>
+            <!-- FC;BC;ECP;EC -->
+          </cabin>
+        </cabins>
+      </fuselage>
+      <wing name="Main Wing" type="MainWing">
+            </wing>
+      <wing name="Horizontal Stabiliser" type="HorizontalTail">
+            </wing>
+      <wing name="Vertical Stabiliser" type="VerticalTail">
+            </wing>
+	  <dorsalFin name="Dorsal Fin" type="DorsalFin">
+            </dorsalFin>
+      <engine name="Engine-1" type="TurboFan">
+        <location>Fuselage</location>
+        <bypassRatio>4.12</bypassRatio>
+      </engine>
+      <engine name="Engine-2" type="TurboFan">
+        <location>Fuselage</location>
+        <bypassRatio>4.12</bypassRatio>
+      </engine>
+    </parts>
+  </aircraft>
+  <runList>DesignConvergence,ReportWriter,PlotTool</runList>
+  <settings source="settings_Phenom300.xml">
+    </settings>
+  <moduleInputs>
+    <input module="PlotTool">
+      <plotModules>Geometry,DesignConvergence</plotModules>
+    </input>
+    <input module="FuselageConfigurator">
+      <Circularity>0.90</Circularity>
+    </input>
+	<input module="GeometryEstimation">
+      <WingTaper>0.28</WingTaper>
+	  <WingTcRatios mapType="vector">0.14;0.12;0.12</WingTcRatios>
+    </input>
+	<input module="WingThrustLoading">
+      <TOconstraintEmpiricalFactor>1.15</TOconstraintEmpiricalFactor>
+    </input>
+    <input module="HorizontalStabilityEstimation">
+      <MainWingXPosition>0.4</MainWingXPosition>
+    </input>
+  </moduleInputs>
+</initiator>

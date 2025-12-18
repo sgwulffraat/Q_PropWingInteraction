@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<initiator xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="initiator.xsd">
+  <aircraft>
+    <name>BWB150</name>
+    <type>BlendedWingBody</type>
+    <description>Narrow mid altitude mid mach BWB</description>
+    <missions default="Primary">
+      <mission name="Primary">
+        <requirement>
+          <name>Pax</name>
+		  <value>156</value>
+        </requirement>
+        <requirement>
+          <name>PayloadMass</name>
+		  <value>20500</value>
+        </requirement>
+        <requirement>
+          <name>NumberOfFlights</name>
+          <value>100000</value>
+        </requirement>
+        <requirement>
+          <name>CruiseMach</name>
+          <value>0.78</value>
+        </requirement>
+        <requirement>
+          <name>Altitude</name>
+          <value>11280</value>
+        </requirement>
+        <requirement>
+          <name>Range</name>
+		  <value>3917</value>
+        </requirement>
+        <requirement>
+          <name>TakeOffDistance</name>
+          <value>2180</value>
+        </requirement>
+        <requirement>
+          <name>LandingDistance</name>
+          <value>1430</value>
+        </requirement>
+        <requirement>
+          <name>LoiterTime</name>
+          <value>30</value>
+        </requirement>
+        <requirement>
+          <name>DivRange</name>
+          <value>370</value>
+        </requirement>		
+        <requirement>
+          <name>AirworthinessRegulations</name>
+          <value>FAR-25</value>
+        </requirement>
+		<requirement>
+          <name>AirportClassification</name>
+          <value>FAA-III</value>
+        </requirement>
+      </mission>
+    </missions>
+    <performance>
+      <parameter>
+        <name>LDmax</name>
+        <value>20</value>
+      </parameter>
+      <parameter>
+        <name>SFC</name>
+        <value>0.6</value>
+      </parameter>
+      <parameter>
+        <name>FFStartUp</name>
+        <value>0.995</value>
+      </parameter>
+      <parameter>
+        <name>FFTaxi</name>
+        <value>0.995</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxLanding</name>
+        <value>1.3</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxTakeOff</name>
+        <value>1.3</value>
+      </parameter>
+      <parameter>
+        <name>CLmaxClean</name>
+        <value>1.1</value>
+      </parameter>
+    </performance>
+    <configuration>
+      <parameter>
+        <name>WingAspectRatio</name>
+        <value>4</value>
+      </parameter>
+      <parameter>
+        <name>WingLocation</name>
+        <value>Middle</value>
+      </parameter>
+	  <parameter>
+        <name>TailType</name>
+        <value>VTail</value>
+      </parameter>
+	  <parameter>
+        <name>LEtype</name>
+        <value>Loose</value>
+      </parameter>
+	  <parameter>
+        <name>TEtype</name>
+        <value>LooseStraight</value>
+      </parameter>
+	  <parameter>
+        <name>SupercriticalAirfoil</name>
+        <value>1.094</value>
+      </parameter>
+	  <parameter>
+        <name>RootAirfoil</name>
+        <value>f100-3mod</value>
+       </parameter>
+       <parameter>
+        <name>TipAirfoil</name>
+        <value>b737d</value>
+	  </parameter>
+      <parameter>
+        <name>Winglets</name>
+        <value>false</value>
+      </parameter>	  
+	  <parameter>
+		<name>CompositeStructures</name>
+		<!-- Fuselage,Wing,Empennage-->
+		<value mapType="vector">0;0;0</value>
+	  </parameter>
+	  <parameter>
+        <name>FuselageTank</name>
+        <value>true</value>
+	  </parameter>
+    </configuration>
+    <parts mainPart="Fuselage">
+      <fuselage name="Fuselage" type="Oval">
+		<paxDivision mapType="vector">1</paxDivision>
+		<cabins>
+			<cabin name="Cabin1">
+				<class>
+					<name>FC</name>
+					<seatingArr mapType="vector">2;2</seatingArr>
+					<seatingDim mapType="vector">0.57;0.078;0.914;0.25;0.3</seatingDim>
+				</class>
+				<class>
+					<name>EC</name>
+					<seatingArr mapType="vector">3;4;4;3</seatingArr>
+					<seatingDim mapType="vector">0.46;0.048;0.813;0.25;0.3</seatingDim>
+				</class>
+				<classDistribution mapType="vector">0.08;0;0;0.92</classDistribution>
+			</cabin>
+		</cabins>
+        <LiftingBody>true</LiftingBody>
+		<airfoils>
+			<Airfoil1>
+			<Name>NACA07017</Name>
+			</Airfoil1>
+			<Airfoil2>
+				<Name>NACA07013</Name>
+			</Airfoil2>
+			<Airfoil3>
+				<Name>NACA07013</Name>
+			</Airfoil3>	
+			<!-- <Airfoil4> -->
+				<!-- <Name>NACA07013</Name> -->
+			<!-- </Airfoil4> -->
+			<Airfoil4>
+				<Name>N23009</Name>
+			</Airfoil4>
+		</airfoils>
+		<AirfoilYfracs mapType="vector">0;0.33;0.66;1.1</AirfoilYfracs>
+        <CornerWidths mapType="vector">3;4.8;3</CornerWidths>
+<!--         <cabinHeight>2.4</cabinHeight>
+        <noseLength>3</noseLength>
+        <aftRatioWidth>1</aftRatioWidth>
+        <heightMargin>0.6</heightMargin> -->
+        <!-- <EccentricityUpper>.1</EccentricityUpper>-->
+        <!-- <EccentricityLower>0</EccentricityLower>-->
+        <!-- <centerBernstein>
+					<upper mapType="vector"></upper>
+					<lower mapType="vector"></lower>
+				</centerBernstein> -->
+        <!-- <centerAirfoil>wcnc20</centerAirfoil> -->
+        <position>
+          <x>0</x>
+          <y>0</y>
+          <z>0</z>
+        </position>
+        <orientation>
+          <phi>0</phi>
+          <theta>0</theta>
+          <psi>0</psi>
+        </orientation>
+      </fuselage>
+      <wing name="Main Wing" type="MainWing">
+      </wing>
+      <wing name="RHS VerticalTail" type="VerticalTail">
+      </wing>
+      <wing name="LHS VerticalTail" type="VerticalTail">
+      </wing>
+      <engine name="Engine1" type="TurboFan">
+		<location>Fuselage</location>
+		<bypassRatio>5.7</bypassRatio>
+      </engine>
+      <engine name="Engine2" type="TurboFan">
+		<location>Fuselage</location>
+		<bypassRatio>5.7</bypassRatio>
+      </engine>
+    </parts>
+  </aircraft>
+  <moduleInputs>
+    <input module="PlotTool">
+      <plotModules>Geometry</plotModules>
+    </input>
+	<input module="GeometryEstimation">
+      <WingDihedral>2.5</WingDihedral>
+	  <WingSweep>38</WingSweep>
+    </input>
+	<input module="FuselageConfigurator">
+      <CabinLengthRatios mapType="vector">2.0;0.6</CabinLengthRatios>
+	  <CabinWidthRatios mapType="vector">1.6;1.3</CabinWidthRatios>
+	  <LEfairingShape mapType="vector">0.8;0.3;0.5</LEfairingShape>
+	  <!-- <TEfairingShape mapType="vector">0.7;0.5;0.8</TEfairingShape> -->
+	  <TEfairingShape mapType="vector">0.85;6;0.8</TEfairingShape>
+	  <H1H3 mapType="vector">0.1;0.45</H1H3>
+    </input>
+  </moduleInputs>
+  <runList>DesignConvergence,PlotTool</runList>
+  <settings source="settings_BWB150.xml">
+    <setting>
+      <name>AVLSymmetricRun</name>
+      <value>true</value>
+    </setting>
+  </settings>
+</initiator>
