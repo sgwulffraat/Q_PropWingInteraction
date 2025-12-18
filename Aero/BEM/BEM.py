@@ -2,7 +2,7 @@ import numpy as np
 import os
 import pandas as pd
 import scipy.interpolate as si
-
+from scipy.interpolate import RegularGridInterpolator
 
 class BEM(object):
     """A BEM code based on the method used by XROTOR. The induced velocities
@@ -56,7 +56,7 @@ class BEM(object):
                 names of the polars
         
         Returns:
-            f_cl (interp2d instance): Returns the lift coefficient for Reynolds
+            f_cl (RegularGridInterpolator instance): Returns the lift coefficient for Reynolds
                 number and angle of attack
         """
     
@@ -110,9 +110,9 @@ class BEM(object):
         
         #Interpolate for angle of attack values
         alpha_lst = list(data.index)
-        f_cl = si.interp2d(Re_lst, alpha_lst,
-                           data.values,
-                           kind='linear')
+        # Create RegularGridInterpolator to replace deprecated interp2d
+        f_cl = RegularGridInterpolator((Re_lst, alpha_lst), data.values.T, 
+                                     method='linear', bounds_error=False, fill_value=None)
         
         return f_cl
     
@@ -126,7 +126,7 @@ class BEM(object):
                 names of the polars
         
         Returns:
-            f_cl (interp2d instance): Returns the drag coefficient for Reynolds
+            f_cl (RegularGridInterpolator instance): Returns the drag coefficient for Reynolds
                 number and angle of attack
         """
     
@@ -179,9 +179,9 @@ class BEM(object):
         
         #Interpolate for angle of attack values
         alpha_lst = list(data.index)
-        f_cd = si.interp2d(Re_lst, alpha_lst,
-                           data.values,
-                           kind='linear')
+        # Create RegularGridInterpolator to replace deprecated interp2d
+        f_cd = RegularGridInterpolator((Re_lst, alpha_lst), data.values.T, 
+                                     method='linear', bounds_error=False, fill_value=None)
         
         return f_cd
     
@@ -267,8 +267,8 @@ class BEM(object):
             else:
                 i1 = idx[0]
                 i2 = idx[1]
-            cl1 = self.f_cl[i1](Re[i], np.rad2deg(alpha[i]))[0]
-            cl2 = self.f_cl[i2](Re[i], np.rad2deg(alpha[i]))[0]
+            cl1 = self.f_cl[i1]((Re[i], np.rad2deg(alpha[i])))
+            cl2 = self.f_cl[i2]((Re[i], np.rad2deg(alpha[i])))
             cl[i] = np.interp(r_, [r_b[i1], r_b[i2]], [cl1, cl2])
         
         #apply Prandtl-Glauert correction
@@ -417,11 +417,11 @@ class BEM(object):
             else:
                 i1 = idx[0]
                 i2 = idx[1]
-            cl1 = self.f_cl[i1](Re[i], np.rad2deg(alpha[i]))[0]
-            cl2 = self.f_cl[i2](Re[i], np.rad2deg(alpha[i]))[0]
+            cl1 = self.f_cl[i1]((Re[i], np.rad2deg(alpha[i])))
+            cl2 = self.f_cl[i2]((Re[i], np.rad2deg(alpha[i])))
             cl[i] = np.interp(r_, [r_b[i1], r_b[i2]], [cl1, cl2])
-            cd1 = self.f_cd[i1](Re[i], np.rad2deg(alpha[i]))[0]
-            cd2 = self.f_cd[i2](Re[i], np.rad2deg(alpha[i]))[0]
+            cd1 = self.f_cd[i1]((Re[i], np.rad2deg(alpha[i])))
+            cd2 = self.f_cd[i2]((Re[i], np.rad2deg(alpha[i])))
             cd[i] = np.interp(r_, [r_b[i1], r_b[i2]], [cd1, cd2])
         
         #apply Prandtl-Glauert correction
@@ -440,6 +440,8 @@ class BEM(object):
         res['V'] = W
         res['Va'] = va*F
         res['Vt'] = vt*F
+        
+        res['F'] = F
         
         res['Va_i'] = va
         res['Vt_i'] = vt
@@ -470,8 +472,8 @@ class BEM(object):
         #save total propeller results
         res_sum = {}
         r_b = self.rR_b*self.R
-        res_sum['T'] = np.trapz(si.pchip(self.r, res['dT'])(r_b), r_b)*self.B
-        res_sum['Q'] = np.trapz(si.pchip(self.r, res['dQ'])(r_b), r_b)*self.B
+        res_sum['T'] = np.trapezoid(si.pchip(self.r, res['dT'])(r_b), r_b)*self.B
+        res_sum['Q'] = np.trapezoid(si.pchip(self.r, res['dQ'])(r_b), r_b)*self.B
         res_sum['P'] = res_sum['Q']*self.omega
         res_sum['Ct'] = res_sum['T']/norm_T
         res_sum['Cq'] = res_sum['Q']/norm_Q

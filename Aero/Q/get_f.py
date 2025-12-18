@@ -1,6 +1,7 @@
 import scipy.io
 import numpy as np
 from scipy import interpolate as si
+from scipy.interpolate import RegularGridInterpolator
 import pandas as pd
 
 
@@ -136,9 +137,9 @@ class Get_f(object):
         self.data = data
         # Interpolate for angle of attack values
         alpha_lst = list(data.index)
-        f_cl = si.interp2d(Re_lst, alpha_lst,
-                           data.values,
-                           kind='linear')
+        # Create RegularGridInterpolator to replace deprecated interp2d
+        f_cl = RegularGridInterpolator((Re_lst, alpha_lst), data.values.T, 
+                                     method='linear', bounds_error=False, fill_value=None)
 
         return f_cl
 
@@ -170,8 +171,8 @@ class Get_f(object):
 
         # Interpolate for angle of attack values
         alpha_lst = list(data.index)
-        f_cl = si.interp2d(Re_lst, alpha_lst,
-                           data.values,
-                           kind='linear')
+        # Create RegularGridInterpolator to replace deprecated interp2d
+        f_cl = RegularGridInterpolator((Re_lst, alpha_lst), data.values.T, 
+                                     method='linear', bounds_error=False, fill_value=None)
 
         return f_cl

@@ -2,6 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
 import scipy.interpolate as si
+from scipy.interpolate import griddata
 
 from .mesh_generator import Mesh
 from .airfoils import NACA4, Airfoil
@@ -574,16 +575,13 @@ class PyVLM(object):
                 v_i.append(V_i[1])
                 w_i.append(V_i[2])
             
-            #Interpolate
-            f_u = si.interp2d(x_i, y_i, u_i)
-            f_v = si.interp2d(x_i, y_i, v_i)
-            f_w = si.interp2d(x_i, y_i, w_i)
+            #Interpolate using griddata for scattered data
+            points = np.column_stack((x_i, y_i))
+            u = griddata(points, u_i, (P[0], P[1]), method='linear')
+            v = griddata(points, v_i, (P[0], P[1]), method='linear')
+            w = griddata(points, w_i, (P[0], P[1]), method='linear')
             
-            u = f_u(P[0], P[1])
-            v = f_v(P[0], P[1])
-            w = f_w(P[0], P[1])
-            
-            V_i = np.array([u[0],v[0],w[0]])
+            V_i = np.array([u, v, w])
             
         else:
             V_i = self.sp_induced_velocity(P)
