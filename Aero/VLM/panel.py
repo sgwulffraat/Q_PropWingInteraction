@@ -1,5 +1,5 @@
-from geometry import area_4points
-from vortices import (vortex_position_in_panel,
+from .geometry import area_4points
+from .vortices import (vortex_position_in_panel,
                       v_induced_by_horseshoe_vortex,
                       v_induced_by_horseshoe_vortex_farfield,
                       v_induced_by_horseshoe_vortex_3d)

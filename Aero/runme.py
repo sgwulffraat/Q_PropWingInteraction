@@ -8,8 +8,8 @@ import numpy as np
 from scipy import interpolate as si
 import pandas as pd
 import mat4py
+import os
 from Q_prop2 import WingSys
-
 
 
 
@@ -26,13 +26,8 @@ def load_config(matfile, viscous=False,skinfriction=True, iter_max=1):
     ib = data['data']['ib']
     wt = data['data']['wt']
 
-
-    if 'BEM/' not in sys.path:
-        sys.path.append('BEM/')
-
     from BEM import BEM
-
-    #from Q.get_f import Get_f # only needed if full blade polar required see line 88
+    from Q.get_f import Get_f
 
 
     # --------------- Inboard Propeller ----------------

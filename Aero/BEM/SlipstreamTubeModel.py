@@ -1,7 +1,7 @@
 import numpy as np
 import scipy.interpolate as si
 
-from SlipstreamConway import SlipstreamConway
+from .SlipstreamConway import SlipstreamConway
 
 
 class SlipstreamTubeModel(object):

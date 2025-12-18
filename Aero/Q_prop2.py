@@ -7,19 +7,8 @@ import numpy as np
 import pandas as pd
 import sys
 
-if 'BEM/' not in sys.path:
-    sys.path.append('BEM/')
-
-if 'VLM/' not in sys.path:
-    sys.path.append('VLM/')
-
-if 'Configurations/' not in sys.path:
-    sys.path.append('Configurations/')
-
-from BEM import BEM
-from bezier import bezier
-from create_unsteady_rotor_model import create_unsteady_rotor_model
-from vlm import PyVLM
+from BEM import BEM, bezier, create_unsteady_rotor_model
+from VLM import PyVLM
 
 #from TipMountedProp_Prop2 import PropWing
 import matplotlib.pyplot as plt

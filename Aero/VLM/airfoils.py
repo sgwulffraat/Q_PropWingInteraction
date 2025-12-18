@@ -3,8 +3,8 @@ import numpy as np
 import os
 import scipy.interpolate as si
 
-from Xfoil import Xfoil
-from profile_drag import ProfileDrag
+from .Xfoil import Xfoil
+from .profile_drag import ProfileDrag
 
 
 class NACA4(object):

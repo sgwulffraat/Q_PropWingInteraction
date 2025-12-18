@@ -1,7 +1,7 @@
 import numpy as np
 import copy
 
-from UnsteadyRotor import UnsteadyRotor
+from .UnsteadyRotor import UnsteadyRotor
 
 
 def create_unsteady_rotor_model(bem_, dJ, N):

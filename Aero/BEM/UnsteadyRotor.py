@@ -1,11 +1,11 @@
 import numpy as np
 import scipy.interpolate as si
 
-from Inflow import Inflow
-from SensitivityDist import SensitivityDist
-from actuator_disk import actuator_disk
-from sears import sears_function
-from SlipstreamTubeModel import SlipstreamTubeModel
+from .Inflow import Inflow
+from .SensitivityDist import SensitivityDist
+from .actuator_disk import actuator_disk
+from .sears import sears_function
+from .SlipstreamTubeModel import SlipstreamTubeModel
 
 
 class UnsteadyRotor(object):

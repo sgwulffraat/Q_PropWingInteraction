@@ -3,10 +3,10 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import scipy.interpolate as si
 
-from mesh_generator import Mesh
-from airfoils import NACA4, Airfoil
-from jet_correction_tip import jet_correction_tip
-from jet_correction_ib import jet_correction_ib
+from .mesh_generator import Mesh
+from .airfoils import NACA4, Airfoil
+from .jet_correction_tip import jet_correction_tip
+from .jet_correction_ib import jet_correction_ib
 
 
 class PyVLM(object):

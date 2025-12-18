@@ -1,6 +1,6 @@
 import numpy as np
 
-from panel import Panel
+from .panel import Panel
 
 
 class Mesh(object):

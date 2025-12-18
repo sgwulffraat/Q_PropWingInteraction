@@ -8,9 +8,6 @@ import scipy.interpolate as si
 from Q.get_f import Get_f
 import mat4py
 
-if 'BEM/' not in sys.path:
-    sys.path.append('BEM/')
-
 from BEM import BEM
 
 

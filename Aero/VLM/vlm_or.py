@@ -3,9 +3,9 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import scipy.interpolate as si
 
-from mesh_generator import Mesh
-from airfoils import NACA4, Airfoil
-from jet_correction import jet_correction
+from .mesh_generator import Mesh
+from .airfoils import NACA4, Airfoil
+from .jet_correction import jet_correction
 
 
 class PyVLM(object):
