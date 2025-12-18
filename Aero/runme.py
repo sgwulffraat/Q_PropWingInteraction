@@ -40,7 +40,8 @@ def load_config(matfile, viscous=False,skinfriction=True, iter_max=1):
             D = 2 * R  # propeller diameter
             pitch = ib['pitch']  # pitch angle
             rR_hub = ib['rR_hub']  # hub size [r/R]
-            alpha_prop = 0  # angle of attack propeller
+            installation_angle = ib.get('installation_angle', 0)  # degrees
+            alpha_prop = installation_angle  # angle of attack propeller
             RPM = ib['RPM']  # rotations per minute
             omega = 1*RPM/60 * (2*np.pi)#Vinf / (J * D) * 2 * np.pi  # rotational speed [rad/s]
             sign_rotation = -1  # 1 = outboard up, -1 = inboard up
@@ -102,7 +103,8 @@ def load_config(matfile, viscous=False,skinfriction=True, iter_max=1):
             D = 2 * R  # propeller diameter
             pitch = wt['pitch']  # pitch angle
             rR_hub = wt['rR_hub'] # hub size [r/R]
-            alpha_prop = 0  # angle of attack propeller
+            installation_angle = wt.get('installation_angle', 0)  # degrees
+            alpha_prop = installation_angle  # angle of attack propeller
             RPM = wt['RPM']
             omega = RPM/60 * 2 *np.pi #Vinf / (J * D) * 2 * np.pi  # rotational speed [rad/s]
             sign_rotation = -1  # 1 = outboard up, -1 = inboard up
