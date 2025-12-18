@@ -106,26 +106,39 @@ class SlipstreamConway(object):
         """
         
         #reshape
-        rR = rR.reshape(rR.size, 1)
+        x = np.atleast_1d(x)
+        rR = rR.reshape(1, 1, 1, rR.size)
         
         Vz0 = self.Vz0
-        Vz0 = Vz0.reshape(Vz0.size, 1, 1)
+        Vz0 = Vz0.reshape(1, Vz0.size, 1, 1)
     
         mu = np.arange(1, Vz0.size+1, 1)
-        mu = mu.reshape(mu.size, 1, 1)
+        mu = mu.reshape(1, mu.size, 1, 1)
         
         s = np.arange(self.ds, self.s_max, self.ds)
-        s = s.reshape(s.size, 1 ,1, 1)
+        s = s.reshape(s.size, 1, 1, 1)
         
-        #calculate coefficients
-        A1 = np.exp(-s*np.abs(x))*sp.jv(mu+1, s*R)*sp.jv(0, s*rR*R)
-        A2 = A1/s**mu
+        # Pre-compute terms that don't depend on x
         A3 = -2**mu*sp.gamma(mu+1)/R**(mu-1)
         A4 = (1-(rR)**2)**mu
-        A5 = 2*A4+A3*np.trapz(A2, s, axis=0)
+        jv_term = sp.jv(mu+1, s*R)*sp.jv(0, s*rR*R)
         
-        #axial velocity
-        Vax = np.sum(Vz0*A5, axis=0)
+        # Process x in chunks to avoid memory overflow
+        chunk_size = 50  # Process 50 x-locations at a time
+        n_x = x.size
+        Vax = np.zeros((n_x, rR.size))
+        
+        for i in range(0, n_x, chunk_size):
+            end_idx = min(i + chunk_size, n_x)
+            x_chunk = x[i:end_idx].reshape(1, 1, -1, 1)
+            
+            # Calculate coefficients for this chunk
+            A1 = np.exp(-s*np.abs(x_chunk)) * jv_term
+            A2 = A1/s**mu
+            A5 = 2*A4 + A3*np.trapezoid(A2, s, axis=0)
+            
+            # Axial velocity for this chunk: sum over mu (axis 1), result is (x, rR)
+            Vax[i:end_idx, :] = np.sum(Vz0*A5, axis=1).squeeze()
         
         return Vax
 
@@ -142,25 +155,38 @@ class SlipstreamConway(object):
         """
         
         #reshape
-        rR = rR.reshape(rR.size, 1)
+        x = np.atleast_1d(x)
+        rR = rR.reshape(1, 1, 1, rR.size)
         
         Vz0 = self.Vz0
-        Vz0 = Vz0.reshape(Vz0.size, 1, 1)
+        Vz0 = Vz0.reshape(1, Vz0.size, 1, 1)
     
         mu = np.arange(1, Vz0.size+1, 1)
-        mu = mu.reshape(mu.size, 1 ,1)
+        mu = mu.reshape(1, mu.size, 1, 1)
         
         s = np.arange(self.ds, self.s_max, self.ds)
-        s = s.reshape(s.size, 1 ,1, 1)
+        s = s.reshape(s.size, 1, 1, 1)
         
-        #calculate coefficients
-        A1 = np.exp(-s*np.abs(x))*sp.jv(mu+1, s*R)*sp.jv(1, s*rR*R)
-        A2 = A1/s**mu
+        # Pre-compute terms that don't depend on x
         A3 = -2**mu*sp.gamma(mu+1)/R**(mu-1)
-        A4 = A3*np.trapz(A2, s, axis=0)
+        jv_term = sp.jv(mu+1, s*R)*sp.jv(1, s*rR*R)
         
-        #radial velocity
-        Vr = np.sum(Vz0*A4, axis=0)
+        # Process x in chunks to avoid memory overflow
+        chunk_size = 50  # Process 50 x-locations at a time
+        n_x = x.size
+        Vr = np.zeros((n_x, rR.size))
+        
+        for i in range(0, n_x, chunk_size):
+            end_idx = min(i + chunk_size, n_x)
+            x_chunk = x[i:end_idx].reshape(1, 1, -1, 1)
+            
+            # Calculate coefficients for this chunk
+            A1 = np.exp(-s*np.abs(x_chunk)) * jv_term
+            A2 = A1/s**mu
+            A4 = A3*np.trapezoid(A2, s, axis=0)
+            
+            # Radial velocity for this chunk: sum over mu (axis 1), result is (x, rR)
+            Vr[i:end_idx, :] = np.sum(Vz0*A4, axis=1).squeeze()
         
         return Vr
     
