@@ -1,0 +1,22 @@
+plop
+g,f
+
+load NACA663-418.dat
+pane
+oper
+iter 500
+M 0.500000
+visc 10000000.000000
+vpar
+N 9.000000
+xtr 0.050000 0.050000
+vacc 0.000000
+
+pacc
+
+
+aseq 0.000000 -20.000000 0.100000
+pwrt
+output.dat
+
+quit

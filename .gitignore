@@ -16,8 +16,8 @@ ENV/
 *.m~
 
 # Data files (adjust as needed)
-*.mat
-*.dat
+# *.mat
+# *.dat
 
 # IDE
 .vscode/
