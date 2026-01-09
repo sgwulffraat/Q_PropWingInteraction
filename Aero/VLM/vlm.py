@@ -441,8 +441,9 @@ class PyVLM(object):
         # and Y = Vinf_n
 
         gamma = np.linalg.solve(self.AIC-self.G, Vinf_n)
-        mach = np.ones(N) * self.Vinf/self.a
-        gamma = gamma*1/(np.sqrt(1-mach**2))        # compressibility correction
+        if self.pg_correction:
+            mach = np.ones(N) * self.Vinf/self.a
+            gamma = gamma*1/(np.sqrt(1-mach**2))        # compressibility correction
         self.gamma = gamma
         # 3. AERODYNAMIC FORCES
         L = 0
@@ -707,7 +708,7 @@ class PyVLM(object):
         
         #velocity dependent values
         Vx = Vinf*np.cos(alpha) + data['Vx']
-        Vz = Vinf*np.sin(alpha) + data['Vz'] + data['V_ind']
+        Vz = Vinf*np.sin(alpha) + data['V_ind']
         data['V_eff'] = (Vx**2 + Vz**2)**0.5
         data['alpha_eff'] = np.rad2deg(np.arctan2(Vz.astype('f'),
                                                     Vx.astype('f')))        

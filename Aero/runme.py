@@ -13,7 +13,7 @@ from Q_prop2 import WingSys
 
 
 
-def load_config(matfile, viscous=False,skinfriction=True, iter_max=1):
+def load_config(matfile, viscous=False,skinfriction=True, iter_max=1, pg_correction=False):
 
     #matfile = 'ATR72.mat'
     dir = '../Data/'
@@ -103,8 +103,6 @@ def load_config(matfile, viscous=False,skinfriction=True, iter_max=1):
             D = 2 * R  # propeller diameter
             pitch = wt['pitch']  # pitch angle
             rR_hub = wt['rR_hub'] # hub size [r/R]
-            installation_angle = wt.get('installation_angle', 0)  # degrees
-            alpha_prop = installation_angle  # angle of attack propeller
             RPM = wt['RPM']
             omega = RPM/60 * 2 *np.pi #Vinf / (J * D) * 2 * np.pi  # rotational speed [rad/s]
             sign_rotation = -1  # 1 = outboard up, -1 = inboard up
@@ -123,9 +121,9 @@ def load_config(matfile, viscous=False,skinfriction=True, iter_max=1):
             z = wt['z']  # vertical position prop
             y = wt['y']  # half spanwise position prop y/b/2
 
-            prop_ang = 0
-
-            prop_angle_ = -np.deg2rad(prop_ang)
+            prop_ang = wt.get('prop_ang', 0)
+            alpha_prop = prop_ang + wing['alpha']
+            prop_angle_ = -np.deg2rad(alpha_prop)
             prop_rot = np.array([[np.cos(prop_angle_), 0, np.sin(prop_angle_)],
                                  [0, 1, 0],
                                  [-np.sin(prop_angle_), 0, np.cos(prop_angle_)]])
@@ -198,6 +196,7 @@ def load_config(matfile, viscous=False,skinfriction=True, iter_max=1):
         visc = viscous
         skinf = skinfriction
         N_iter_max = iter_max
+        pg_corr = pg_correction
 
     fc = FlightConditions()
     ib = InboardPropeller()
@@ -208,8 +207,9 @@ def load_config(matfile, viscous=False,skinfriction=True, iter_max=1):
     return fc, ib, wt, wing, options
 
 
-def main(matfile='ATR72.mat', alpha=0, viscous=False, skinf=True, iter_max=1, props=[], condition='pullup'):
-    fc, ib, wt, wing, options = load_config(matfile, viscous, skinf, iter_max)
+def main(matfile='ATR72.mat', alpha=0, viscous=False, skinf=True, iter_max=1, props=[], condition='pullup', pg_correction=False):
+
+    fc, ib, wt, wing, options = load_config(matfile, viscous, skinf, iter_max, pg_correction)
     # wing.alpha = alpha
 
     # if condition=='pullup':
@@ -221,22 +221,22 @@ def main(matfile='ATR72.mat', alpha=0, viscous=False, skinf=True, iter_max=1, pr
     if 'ib' in props and 'wt' in props:
         propellers = [ib, wt]  # propellers to be taken into account
         wing.m = np.array([9, 29, 9, 30, 16]) #np.array([12, 33, 12, 22, 16])
-        wing.n = np.array([24, 24, 24, 24, 24])#np.array([36, 36, 36, 36, 36])
+        wing.n = np.array([1, 1, 1, 1, 1])#np.array([36, 36, 36, 36, 36])
         wing.opt = ['nsin', 'uni', 'sin', 'nsin', 'uni']
     elif 'wt' in props:
         propellers = [wt]
-        wing.n = np.array([24,24])
-        wing.m = np.array([30,10])
-        wing.opt = ['cos', 'uni']
+        wing.n = np.array([1,1])
+        wing.m = np.array([22,7])
+        wing.opt = ['uni', 'uni']
     elif 'ib' in props:
         propellers = [ib]
-        wing.n = np.array([24,24,24,24])
+        wing.n = np.array([1,1,1,1])
         wing.m = np.array([10,11,10,15])
         wing.opt = ['nsin', 'uni', 'sin', 'nsin']
     elif props ==[]:
-        wing.n = np.array([24])
-        wing.m = np.array([30])
-        wing.opt = ['cos']
+        wing.n = np.array([1])
+        wing.m = np.array([25])
+        wing.opt = ['uni']
         propellers = []
 
     wingsys = WingSys(fc, ib, wt, wing, options, propellers, plot=False)
@@ -256,41 +256,96 @@ def main(matfile='ATR72.mat', alpha=0, viscous=False, skinf=True, iter_max=1, pr
 
 
 if __name__ == '__main__':
-    res = main('Temp/Temp_design.mat', 3, viscous=False, skinf=False, props=['ib', 'wt'], iter_max=1)
-    save_dir = '../../propwingaircraftinteraction/APS/Verification/Results/'
-    if not os.path.exists(save_dir):
-        raise Exception(f'Save directory {save_dir} does not exist. Please create it before running the script.')
     import time
+
+    def to_matlab_compatible(obj):
+        import pandas as pd
+        if isinstance(obj, (int, float, str, bool, np.ndarray)):
+            return obj
+        elif isinstance(obj, pd.DataFrame):
+            return obj.to_dict('list')  # or 'series' if you want columns as Series
+        elif isinstance(obj, pd.Series):
+            return obj.tolist()
+        elif isinstance(obj, list):
+            return [to_matlab_compatible(item) for item in obj]
+        elif isinstance(obj, dict):
+            return {k: to_matlab_compatible(v) for k, v in obj.items()}
+        elif hasattr(obj, '__dict__'):
+            return {k: to_matlab_compatible(v) for k, v in obj.__dict__.items()
+                    if not k.startswith('_') and not callable(v)}
+        else:
+            return str(obj)  # fallback: convert to string
+
+    def save_data(wingsys, name, save_dir):
+        if not os.path.exists(save_dir):
+            raise Exception(f'Save directory {save_dir} does not exist. Please create it before running the script.')
+        # Collect unique set of all second elements from P1 and P2 arrays, sorted
+        panels = to_matlab_compatible(wingsys.vlm.Panels)
+        y_set = set()
+        for panel in panels:
+            y_set.add(panel['P1'][1])
+            y_set.add(panel['P2'][1])
+            y_set.add(panel['P3'][1])
+            y_set.add(panel['P4'][1])
+        y_sorted = sorted(y_set)
+        wingsys_data = {
+            'b': wingsys.le[-1][1]*2,
+            'y_': y_sorted,
+            'y': [panel['CP'][1] for panel in panels],
+            'res': to_matlab_compatible(wingsys.vlm.res),
+            'vlm': to_matlab_compatible(wingsys.vlm),
+            'Strip': wingsys.vlm.Strip.to_dict('list'),
+            'y_strip': wingsys.vlm.Strip.index.to_list(),
+            'prop_res': [prop.bem.res.to_dict('list') for prop in wingsys.propellers],
+            'prop_res_sum': [prop.bem.res_sum for prop in wingsys.propellers],
+            'prop_data': to_matlab_compatible(wingsys.propellers),
+            'run_time': elapsed_time,
+        }
+        scipy.io.savemat(save_dir + name, wingsys_data)
+        print(f'Saved wingsys data to {save_dir}{name}')
+    
+    # res = main('Temp/Temp_design.mat', 3, viscous=False, skinf=False, props=['ib', 'wt'], iter_max=1)
+    # wingsys, T = main('/Design/Modified/TP_tip_high_02_kink0_ATRairfoil/original/TP_tip_high_02_kink0_ATRairfoil_corrected.mat', 2.68526, viscous=False, skinf=False, props=['ib', 'wt'], iter_max=15)
+    save_dir = '../../propwingaircraftinteraction/APS/Verification/Results/TP_tip_high_02_kink0_ATRairfoil/'
+    run_dir = '/Design/Validation/TP_tip_high_02_kink0_ATRairfoil_cruise_data.mat'
+    alpha = 2.68526
+    # # Run clean wing analysis no pg
+    # start_time = time.time()
+    # wingsys_clean, T = main(run_dir, 3.25, viscous=False, skinf=False, props=[], iter_max=15, pg_correction=False)
+    # elapsed_time = time.time() - start_time
+    # minutes = int(elapsed_time // 60)
+    # seconds = elapsed_time % 60
+    # print('\n--- Clean Wing Results ---')
+    # print(f"Execution time: {minutes} minutes, {seconds:.2f} seconds\n")
+    # save_data(wingsys_clean, 'qvl_res_clean_no_pg_rot.mat', save_dir)
+    
+    # Run main analysis no pg
     start_time = time.time()
-    wingsys, T = main('/Design/Modified/TP_tip_high_02_kink0_ATRairfoil/original/TP_tip_high_02_kink0_ATRairfoil_corrected.mat', 2.68526, viscous=False, skinf=False, props=['ib', 'wt'], iter_max=15)
-    # wingsys, T = main('/Design/Modified/TP_tip_high_02_kink0_ATRairfoil/original/Validation_data.mat', 3.25, viscous=False, skinf=False, props=['wt'], iter_max=15)
-    # Print execution time in minutes, seconds
+    wingsys, T = main(run_dir, alpha, viscous=False, skinf=False, props=['ib', 'wt'], iter_max=15, pg_correction=False)
     elapsed_time = time.time() - start_time
     minutes = int(elapsed_time // 60)
     seconds = elapsed_time % 60
-    print('--- Final Results ---\n')
-    print(f"Execution time: {minutes} minutes, {seconds:.2f} seconds")
-    # Save specific attributes of wingsys
+    print('\n--- Final Results ---')
+    print(f"Execution time: {minutes} minutes, {seconds:.2f} seconds\n")
+    save_data(wingsys, 'qvl_res_no_pg_weiss.mat', save_dir)
+
+    # # # Run clean wing analysis with pg
+    # start_time = time.time()
+    # wingsys_clean, T = main(run_dir, alpha, viscous=False, skinf=False, props=[], iter_max=15, pg_correction=True)
+    # elapsed_time = time.time() - start_time
+    # minutes = int(elapsed_time // 60)
+    # seconds = elapsed_time % 60
+    # print('\n--- Clean Wing Results ---')
+    # print(f"Execution time: {minutes} minutes, {seconds:.2f} seconds\n")
+    # save_data(wingsys_clean, 'qvl_res_clean_pg_rot.mat', save_dir)
     
-    strip = wingsys.vlm.Strip
-    wingsys_data = {
-        'CL_wing': wingsys.vlm.res['CL'],
-        'CD_wing': wingsys.vlm.res['CD'],
-        'CDp_wing': wingsys.vlm.res['CDp'],
-        'CDi_wing': wingsys.vlm.res['CDi'],
-        'alpha': wingsys.vlm.res['alpha'],
-        'rho': wingsys.vlm.res['rho'],
-        'S': wingsys.vlm.res['S'],
-        'Vinf': wingsys.vlm.res['Vinf'],
-        'L_wing': wingsys.vlm.res['L'],
-        'D_wing': wingsys.vlm.res['D'],
-        'M_wing': wingsys.vlm.res['M'],
-        'Strip': wingsys.vlm.Strip.to_dict('list'),
-        'y_strip': wingsys.vlm.Strip.index.to_list(),
-        'prop_res': [prop.bem.res.to_dict('list') for prop in wingsys.propellers],
-        'prop_res_sum': [prop.bem.res_sum for prop in wingsys.propellers],
-        'thrust': T,
-        'run_time': elapsed_time,
-    }
-    scipy.io.savemat(save_dir + 'QvL_AP_cruise_corrected.mat', wingsys_data)
-    print(f'Saved wingsys data to {save_dir}QvL_AP_cruise_corrected.mat')
+    # Run main analysis with pg
+    start_time = time.time()
+    wingsys, T = main(run_dir, alpha, viscous=False, skinf=False, props=['ib', 'wt'], iter_max=15, pg_correction=True)
+    elapsed_time = time.time() - start_time
+    minutes = int(elapsed_time // 60)
+    seconds = elapsed_time % 60
+    print('\n--- Final Results ---')
+    print(f"Execution time: {minutes} minutes, {seconds:.2f} seconds\n")
+    save_data(wingsys, 'qvl_res_pg_weiss.mat', save_dir)
+

@@ -112,6 +112,7 @@ class WingSys(object):
         vlm.ib_loc = ib.loc
         vlm.ib_R = ib.R
         vlm.alpha = wing_ang
+        vlm.pg_correction = options.pg_corr
 
         # -----------------  Settings --------------------------------------------------
         settings = options.settings
