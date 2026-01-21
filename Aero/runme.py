@@ -221,20 +221,20 @@ def main(matfile='ATR72.mat', alpha=0, viscous=False, skinf=True, iter_max=1, pr
     if 'ib' in props and 'wt' in props:
         propellers = [ib, wt]  # propellers to be taken into account
         wing.m = np.array([9, 29, 9, 30, 16]) #np.array([12, 33, 12, 22, 16])
-        wing.n = np.array([1, 1, 1, 1, 1])#np.array([36, 36, 36, 36, 36])
+        wing.n = np.array([24, 24, 24, 24, 24])#np.array([36, 36, 36, 36, 36])
         wing.opt = ['nsin', 'uni', 'sin', 'nsin', 'uni']
     elif 'wt' in props:
         propellers = [wt]
-        wing.n = np.array([1,1])
+        wing.n = np.array([24,24])
         wing.m = np.array([22,7])
         wing.opt = ['uni', 'uni']
     elif 'ib' in props:
         propellers = [ib]
-        wing.n = np.array([1,1,1,1])
+        wing.n = np.array([24,24,24,24])
         wing.m = np.array([10,11,10,15])
         wing.opt = ['nsin', 'uni', 'sin', 'nsin']
     elif props ==[]:
-        wing.n = np.array([1])
+        wing.n = np.array([24])
         wing.m = np.array([25])
         wing.opt = ['uni']
         propellers = []
@@ -306,46 +306,27 @@ if __name__ == '__main__':
     
     # res = main('Temp/Temp_design.mat', 3, viscous=False, skinf=False, props=['ib', 'wt'], iter_max=1)
     # wingsys, T = main('/Design/Modified/TP_tip_high_02_kink0_ATRairfoil/original/TP_tip_high_02_kink0_ATRairfoil_corrected.mat', 2.68526, viscous=False, skinf=False, props=['ib', 'wt'], iter_max=15)
-    save_dir = '../../propwingaircraftinteraction/APS/Verification/Results/TP_tip_high_02_kink0_ATRairfoil/'
-    run_dir = '/Design/Validation/TP_tip_high_02_kink0_ATRairfoil_cruise_data.mat'
-    alpha = 2.68526
-    # # Run clean wing analysis no pg
-    # start_time = time.time()
-    # wingsys_clean, T = main(run_dir, 3.25, viscous=False, skinf=False, props=[], iter_max=15, pg_correction=False)
-    # elapsed_time = time.time() - start_time
-    # minutes = int(elapsed_time // 60)
-    # seconds = elapsed_time % 60
-    # print('\n--- Clean Wing Results ---')
-    # print(f"Execution time: {minutes} minutes, {seconds:.2f} seconds\n")
-    # save_data(wingsys_clean, 'qvl_res_clean_no_pg_rot.mat', save_dir)
-    
-    # Run main analysis no pg
+    # save_dir = '../../propwingaircraftinteraction/APS/Verification/Results/TP_tip_high_02_kink0_ATRairfoil/'
+    save_dir = '../../propwingaircraftinteraction/APS/Verification/Results/CFD/'
+    run_dir = '/Design/Validation/validation_design_data.mat'
+    alpha = 3.19
+    # Run clean wing analysis with pg
     start_time = time.time()
-    wingsys, T = main(run_dir, alpha, viscous=False, skinf=False, props=['ib', 'wt'], iter_max=15, pg_correction=False)
+    wingsys_clean, T = main(run_dir, alpha, viscous=False, skinf=False, props=[], iter_max=15, pg_correction=True)
     elapsed_time = time.time() - start_time
     minutes = int(elapsed_time // 60)
     seconds = elapsed_time % 60
-    print('\n--- Final Results ---')
+    print('\n--- Clean Wing Results ---')
     print(f"Execution time: {minutes} minutes, {seconds:.2f} seconds\n")
-    save_data(wingsys, 'qvl_res_no_pg_weiss.mat', save_dir)
+    save_data(wingsys_clean, 'willemsen_res_clean.mat', save_dir)
 
-    # # # Run clean wing analysis with pg
-    # start_time = time.time()
-    # wingsys_clean, T = main(run_dir, alpha, viscous=False, skinf=False, props=[], iter_max=15, pg_correction=True)
-    # elapsed_time = time.time() - start_time
-    # minutes = int(elapsed_time // 60)
-    # seconds = elapsed_time % 60
-    # print('\n--- Clean Wing Results ---')
-    # print(f"Execution time: {minutes} minutes, {seconds:.2f} seconds\n")
-    # save_data(wingsys_clean, 'qvl_res_clean_pg_rot.mat', save_dir)
-    
     # Run main analysis with pg
     start_time = time.time()
-    wingsys, T = main(run_dir, alpha, viscous=False, skinf=False, props=['ib', 'wt'], iter_max=15, pg_correction=True)
+    wingsys, T = main(run_dir, alpha, viscous=False, skinf=False, props=['wt'], iter_max=15, pg_correction=True)
     elapsed_time = time.time() - start_time
     minutes = int(elapsed_time // 60)
     seconds = elapsed_time % 60
     print('\n--- Final Results ---')
     print(f"Execution time: {minutes} minutes, {seconds:.2f} seconds\n")
-    save_data(wingsys, 'qvl_res_pg_weiss.mat', save_dir)
+    save_data(wingsys, 'willemsen_res.mat', save_dir)
 
